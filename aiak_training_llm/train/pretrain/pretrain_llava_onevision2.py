@@ -2,7 +2,6 @@
 
 import os
 from functools import partial
-from typing import Optional, Tuple
 
 import torch
 from megatron.core import mpu, tensor_parallel
@@ -19,7 +18,7 @@ from aiak_training_llm.models.qwen_vl.utils import get_inputs_on_this_cp_rank
 from aiak_training_llm.train.megatron_trainer import MegatronTrainer
 from aiak_training_llm.train.sft.utils import build_sft_data_collator
 from aiak_training_llm.train.trainer_builder import register_model_trainer
-from aiak_training_llm.utils import constants, get_args, get_tokenizer, print_rank_0
+from aiak_training_llm.utils import constants, get_args
 from transformers import DataCollatorForSeq2Seq
 
 
@@ -292,7 +291,7 @@ def train_valid_test_dataset_provider(train_val_test_num_samples):
 
 
 @register_model_trainer(
-    model_family=[constants.VisionLanguageModelFamilies.LlavaOnevision2],
+    model_family=[constants.VisionLanguageModelFamilies.LLAVA_ONEVISION2],
     training_phase=constants.TrainingPhase.PRETRAIN,
 )
 def default_pretrain_trainer(train_args):

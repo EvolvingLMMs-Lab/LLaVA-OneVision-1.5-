@@ -49,7 +49,7 @@ class LlavaOnevision2Config:
     moe_ffn_hidden_size: int = None
 
 
-@register_model_config(model_family=VisionLanguageModelFamilies.LlavaOnevision2, model_arch="llava-onevision2-2b")
+@register_model_config(model_family=VisionLanguageModelFamilies.LLAVA_ONEVISION2, model_arch="llava-onevision2-2b")
 def llava_onevision2_2b():
     """llava-onevision2-2b"""
     return LlavaOnevision2Config(
@@ -68,7 +68,7 @@ def llava_onevision2_2b():
     )
 
 
-@register_model_config(model_family=VisionLanguageModelFamilies.LlavaOnevision2, model_arch="llava-onevision2-3b")
+@register_model_config(model_family=VisionLanguageModelFamilies.LLAVA_ONEVISION2, model_arch="llava-onevision2-3b")
 def llava_onevision2_3b():
     """llava-onevision2-3b"""
     return LlavaOnevision2Config(
@@ -84,7 +84,7 @@ def llava_onevision2_3b():
     )
 
 
-@register_model_config(model_family=VisionLanguageModelFamilies.LlavaOnevision2, model_arch="llava-onevision2-4b")
+@register_model_config(model_family=VisionLanguageModelFamilies.LLAVA_ONEVISION2, model_arch="llava-onevision2-4b")
 def llava_onevision2_4b():
     """llava-onevision2-4b"""
     return LlavaOnevision2Config(
@@ -103,7 +103,9 @@ def llava_onevision2_4b():
     )
 
 
-@register_model_config(model_family=VisionLanguageModelFamilies.LlavaOnevision2, model_arch="llava-onevision2-30b-a3b")
+@register_model_config(
+    model_family=VisionLanguageModelFamilies.LLAVA_ONEVISION2, model_arch="llava-onevision2-30b-a3b"
+)
 def llava_onevision2_30b_a3b():
     """llava-onevision2-30b-a3b"""
     return LlavaOnevision2Config(
@@ -124,7 +126,7 @@ def llava_onevision2_30b_a3b():
     )
 
 
-@register_model_config(model_family=VisionLanguageModelFamilies.LlavaOnevision2, model_arch="llava-onevision2-8b")
+@register_model_config(model_family=VisionLanguageModelFamilies.LLAVA_ONEVISION2, model_arch="llava-onevision2-8b")
 def llava_onevision2_8b():
     """llava-onevision2-8b"""
     return LlavaOnevision2Config(
@@ -143,7 +145,7 @@ def llava_onevision2_8b():
     )
 
 
-@register_model_config(model_family=VisionLanguageModelFamilies.LlavaOnevision2, model_arch="llava-onevision2-32b")
+@register_model_config(model_family=VisionLanguageModelFamilies.LLAVA_ONEVISION2, model_arch="llava-onevision2-32b")
 def llava_onevision2_32b():
     """llava-onevision2-32b"""
     return LlavaOnevision2Config(
@@ -162,7 +164,7 @@ def llava_onevision2_32b():
     )
 
 
-@register_model_config(model_family=VisionLanguageModelFamilies.LlavaOnevision2, model_arch="llava-onevision2-14b")
+@register_model_config(model_family=VisionLanguageModelFamilies.LLAVA_ONEVISION2, model_arch="llava-onevision2-14b")
 def llava_onevision2_14b():
     """llava-onevision2-14b"""
     return LlavaOnevision2Config(

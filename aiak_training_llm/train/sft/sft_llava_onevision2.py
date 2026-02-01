@@ -5,7 +5,7 @@ from aiak_training_llm.train.trainer_builder import register_model_trainer
 from aiak_training_llm.utils.constants import TrainingPhase, VisionLanguageModelFamilies
 
 
-@register_model_trainer(model_family=[VisionLanguageModelFamilies.LlavaOnevision2], training_phase=TrainingPhase.SFT)
+@register_model_trainer(model_family=[VisionLanguageModelFamilies.LLAVA_ONEVISION2], training_phase=TrainingPhase.SFT)
 def default_pretrain_trainer(train_args):
     """build trainer"""
     from aiak_training_llm.train.pretrain import pretrain_llava_onevision2

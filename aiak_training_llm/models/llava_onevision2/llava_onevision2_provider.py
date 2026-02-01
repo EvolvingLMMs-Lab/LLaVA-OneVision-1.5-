@@ -16,7 +16,7 @@ from aiak_training_llm.utils import build_transformer_config, get_args, print_ra
 from aiak_training_llm.utils.constants import VisionLanguageModelFamilies
 
 
-@register_model_provider(model_family=[VisionLanguageModelFamilies.LlavaOnevision2])
+@register_model_provider(model_family=[VisionLanguageModelFamilies.LLAVA_ONEVISION2])
 def llavaov_2_model_provider(
     pre_process: bool = True,
     post_process: bool = True,
@@ -66,9 +66,9 @@ def llavaov_2_model_provider(
         add_encoder = mpu.is_pipeline_first_stage()
         add_decoder = True
     else:
-        assert (
-            args.encoder_pipeline_model_parallel_size == 1
-        ), "vision model and projection can only live on 1 pipeline stage."
+        assert args.encoder_pipeline_model_parallel_size == 1, (
+            "vision model and projection can only live on 1 pipeline stage."
+        )
         vision_config.pipeline_model_parallel_size = args.encoder_pipeline_model_parallel_size
         if args.encoder_tensor_model_parallel_size > 0:
             vision_config.tensor_model_parallel_size = args.encoder_tensor_model_parallel_size
