@@ -76,9 +76,9 @@ And unlike most "open" releases, *everything* ships alongside them: encoder weig
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="asset/llava_onevision2_5_performance_dark_anim.svg">
-    <source media="(prefers-color-scheme: light)" srcset="asset/llava_onevision2_5_performance_light_anim.svg">
-    <img src="asset/llava_onevision2_5_performance_light_anim.svg" width="980" alt="LLaVA-OneVision-2.5 Benchmark Comparison (9B and 4B)">
+    <source media="(prefers-color-scheme: dark)" srcset="asset/llava_onevision2_5_performance_dark_anim.svg?v=2">
+    <source media="(prefers-color-scheme: light)" srcset="asset/llava_onevision2_5_performance_light_anim.svg?v=2">
+    <img src="asset/llava_onevision2_5_performance_light_anim.svg?v=2" width="980" alt="LLaVA-OneVision-2.5 Benchmark Comparison (9B and 4B)">
   </picture>
 </p>
 
