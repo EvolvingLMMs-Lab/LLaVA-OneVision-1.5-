@@ -1,11 +1,11 @@
 {
   "owner": "EvolvingLMMs-Lab",
   "repo": "LLaVA-OneVision-2.5",
-  "generated_at": "2026-12-01T13:09:51.914554+00:00",
+  "generated_at": "2026-12-18T09:06:56.350984+00:00",
   "contributors": [
     {
       "login": "anxiangsir",
-      "contributions": 208,
+      "contributions": 209,
       "avatar_url": "https://avatars.githubusercontent.com/u/31175974?v=4",
       "weekly_activity": [
         {
@@ -385,6 +385,24 @@
           "commits": 0,
           "additions": 0,
           "deletions": 0
+        },
+        {
+          "week": "2026-11-29",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-06",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-13",
+          "commits": 1,
+          "additions": 11602,
+          "deletions": 3687
         }
       ]
     },
@@ -767,6 +785,24 @@
         },
         {
           "week": "2026-11-22",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-11-29",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-06",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-13",
           "commits": 0,
           "additions": 0,
           "deletions": 0
@@ -1155,6 +1191,24 @@
           "commits": 0,
           "additions": 0,
           "deletions": 0
+        },
+        {
+          "week": "2026-11-29",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-06",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-13",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
         }
       ]
     },
@@ -1537,6 +1591,24 @@
         },
         {
           "week": "2026-11-22",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-11-29",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-06",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-13",
           "commits": 0,
           "additions": 0,
           "deletions": 0
@@ -1925,6 +1997,24 @@
           "commits": 0,
           "additions": 0,
           "deletions": 0
+        },
+        {
+          "week": "2026-11-29",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-06",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-13",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
         }
       ]
     },
@@ -2307,6 +2397,24 @@
         },
         {
           "week": "2026-11-22",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-11-29",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-06",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-13",
           "commits": 0,
           "additions": 0,
           "deletions": 0
@@ -2695,6 +2803,24 @@
           "commits": 0,
           "additions": 0,
           "deletions": 0
+        },
+        {
+          "week": "2026-11-29",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-06",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-13",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
         }
       ]
     },
@@ -3077,6 +3203,24 @@
         },
         {
           "week": "2026-11-22",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-11-29",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-06",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-13",
           "commits": 0,
           "additions": 0,
           "deletions": 0
@@ -3465,6 +3609,24 @@
           "commits": 0,
           "additions": 0,
           "deletions": 0
+        },
+        {
+          "week": "2026-11-29",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-06",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-13",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
         }
       ]
     },
@@ -3847,6 +4009,24 @@
         },
         {
           "week": "2026-11-22",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-11-29",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-06",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-13",
           "commits": 0,
           "additions": 0,
           "deletions": 0
@@ -4235,6 +4415,24 @@
           "commits": 0,
           "additions": 0,
           "deletions": 0
+        },
+        {
+          "week": "2026-11-29",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-06",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-13",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
         }
       ]
     },
@@ -4617,6 +4815,24 @@
         },
         {
           "week": "2026-11-22",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-11-29",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-06",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-13",
           "commits": 0,
           "additions": 0,
           "deletions": 0
@@ -5005,6 +5221,24 @@
           "commits": 0,
           "additions": 0,
           "deletions": 0
+        },
+        {
+          "week": "2026-11-29",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-06",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-13",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
         }
       ]
     },
@@ -5387,6 +5621,24 @@
         },
         {
           "week": "2026-11-22",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-11-29",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-06",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-13",
           "commits": 0,
           "additions": 0,
           "deletions": 0
@@ -5775,6 +6027,24 @@
           "commits": 0,
           "additions": 0,
           "deletions": 0
+        },
+        {
+          "week": "2026-11-29",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-06",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-13",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
         }
       ]
     },
@@ -6157,6 +6427,24 @@
         },
         {
           "week": "2026-11-22",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-11-29",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-06",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-13",
           "commits": 0,
           "additions": 0,
           "deletions": 0
@@ -6545,6 +6833,24 @@
           "commits": 0,
           "additions": 0,
           "deletions": 0
+        },
+        {
+          "week": "2026-11-29",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-06",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-13",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
         }
       ]
     },
@@ -6927,6 +7233,24 @@
         },
         {
           "week": "2026-11-22",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-11-29",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-06",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-13",
           "commits": 0,
           "additions": 0,
           "deletions": 0
@@ -12531,11 +12855,6 @@
       "avatar_url": "https://avatars.githubusercontent.com/u/8177170?v=4"
     },
     {
-      "login": "Yicooong",
-      "starred_at": "2026-07-03T03:17:42Z",
-      "avatar_url": "https://avatars.githubusercontent.com/u/54353406?v=4"
-    },
-    {
       "login": "KiloKosma",
       "starred_at": "2026-07-03T03:38:24Z",
       "avatar_url": "https://avatars.githubusercontent.com/u/149133382?v=4"
@@ -12564,11 +12883,6 @@
       "login": "acechan18-crypto",
       "starred_at": "2026-07-08T12:37:13Z",
       "avatar_url": "https://avatars.githubusercontent.com/u/301306513?v=4"
-    },
-    {
-      "login": "Yusen-Peng",
-      "starred_at": "2026-07-10T21:31:19Z",
-      "avatar_url": "https://avatars.githubusercontent.com/u/125777793?v=4"
     },
     {
       "login": "xhh890921",
@@ -13234,6 +13548,96 @@
       "login": "ddz16",
       "starred_at": "2026-12-01T06:21:45Z",
       "avatar_url": "https://avatars.githubusercontent.com/u/45875562?v=4"
+    },
+    {
+      "login": "amalsu0",
+      "starred_at": "2026-12-03T11:11:00Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/73324153?v=4"
+    },
+    {
+      "login": "shaoting",
+      "starred_at": "2026-12-08T02:49:09Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/2166425?v=4"
+    },
+    {
+      "login": "YunyaoYan",
+      "starred_at": "2026-12-09T09:22:06Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/109638667?v=4"
+    },
+    {
+      "login": "jetteezhou",
+      "starred_at": "2026-12-09T13:39:29Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/21120666?v=4"
+    },
+    {
+      "login": "seeyou2n1ght",
+      "starred_at": "2026-12-11T01:32:09Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/48310303?v=4"
+    },
+    {
+      "login": "passion3394",
+      "starred_at": "2026-12-11T02:10:03Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/14256482?v=4"
+    },
+    {
+      "login": "KevinFun",
+      "starred_at": "2026-12-11T03:42:35Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/14340557?v=4"
+    },
+    {
+      "login": "Liarzzzz",
+      "starred_at": "2026-12-11T11:36:02Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/17475136?v=4"
+    },
+    {
+      "login": "yuanqiying",
+      "starred_at": "2026-12-14T06:12:31Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/57630303?v=4"
+    },
+    {
+      "login": "whycantfindaname",
+      "starred_at": "2026-12-15T02:19:42Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/151391824?v=4"
+    },
+    {
+      "login": "luokairo",
+      "starred_at": "2026-12-15T07:46:45Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/151052774?v=4"
+    },
+    {
+      "login": "lan-kehan",
+      "starred_at": "2026-12-15T10:23:13Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/192713526?v=4"
+    },
+    {
+      "login": "rankleaves",
+      "starred_at": "2026-12-16T09:26:41Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/123091007?v=4"
+    },
+    {
+      "login": "wmj9346464543",
+      "starred_at": "2026-12-17T01:37:13Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/50093386?v=4"
+    },
+    {
+      "login": "houxuedong",
+      "starred_at": "2026-12-17T04:07:13Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/24507979?v=4"
+    },
+    {
+      "login": "xiejiapeng-pophie",
+      "starred_at": "2026-12-17T08:18:34Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/318917579?v=4"
+    },
+    {
+      "login": "luqinlive",
+      "starred_at": "2026-12-18T02:31:17Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/3870924?v=4"
+    },
+    {
+      "login": "SunHao-AI",
+      "starred_at": "2026-12-18T02:39:15Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/59189425?v=4"
     }
   ]
 }
