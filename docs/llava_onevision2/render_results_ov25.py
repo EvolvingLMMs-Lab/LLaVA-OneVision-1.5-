@@ -1,51 +1,82 @@
 #!/usr/bin/env python
 """Render the LLaVA-OneVision-2.5 benchmark figure for the README.
 
-Same look as render_results.py, but the 2.5 results come as three tables with
-different columns (video, streaming video, image), so they are stacked as three
-blocks inside one figure. Input is the long-format docs/page/assets/results_ov25.csv
+Video and streaming tables follow the paper layout (9B / 8B+ and 4B column
+groups, 24 offline-video and 14 streaming benchmarks), and the image block
+reproduces the paper's grouped horizontal bar chart with 9B and 4B panels.
+Input is the long-format docs/page/assets/results_ov25.csv
 (table, category, benchmark, model, score, best).
 """
 from __future__ import annotations
 
 import argparse
 import csv
+import re
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 from matplotlib import rcParams
 
-from render_results import (
-    DARK,
-    GID_BEST_PREFIX,
-    GID_HEADER,
-    GID_OURS_COL,
-    GID_ROW_PREFIX,
-    LIGHT,
-    Theme,
-    inject_animation_css,
-    round_box,
-    sanitize_svg_for_github,
-)
+from render_results import DARK, LIGHT, Theme, sanitize_svg_for_github
 
 
 OURS_PREFIX = "OV2.5"
-TITLE = "Benchmark comparison of LLaVA-OneVision-2.5-4B."
+TITLE = "Benchmark comparison of LLaVA-OneVision-2.5."
+# Intrinsic CSS width of the exported SVGs: at 980 px the 17-unit table
+# labels land at ~15.9 CSS px, matching GitHub's 16 px body text size.
+DISPLAY_WIDTH_PX = 980
 
-BENCH_W = 6.4
-MODEL_W = 3.6
-INNER_W = BENCH_W + 3 * MODEL_W
-HALF_GAP = 0.8
-HALF_BENCH_W = 4.4
-HALF_MODEL_W = ((INNER_W - HALF_GAP) / 2 - HALF_BENCH_W) / 2
-
-ROW_H = 0.65
-HEADER_H = 1.05
-BLOCK_TITLE_H = 0.70
-BLOCK_GAP = 0.55
+INNER_W = 17.2
 PAD_X = 0.65
-PAD_TOP = 1.75
-PAD_BOT = 0.90
+PAD_TOP = 1.05
+PAD_BOT = 0.50
+ROW_H = 0.50
+BLOCK_TITLE_H = 0.55
+BLOCK_GAP = 0.32
+TABLE_HEADER_H = 1.30
+HEADER_H = 0.90
+
+CAT_W = 1.75
+MODEL_COL_W = 2.4
+HALF_GAP = 0.45
+
+# Image block: paper-style grouped horizontal bar chart (9B + 4B panels).
+IMAGE_LABEL_X = 2.25
+IMAGE_PANEL_X = 2.35
+IMAGE_PANEL_W = (INNER_W - IMAGE_PANEL_X - HALF_GAP) / 2
+BAR_W = 5.65
+BAR_SCORE_X = (6.0, 6.68)
+BAR_H = 0.12
+IMAGE_AXIS_H = 0.30
+
+TABLE_GROUPS = {
+    "Video": [
+        ("9B", ["OV2.5-9B", "Qwen3.5-9B"]),
+        ("4B", ["OV2.5-4B", "Qwen3.5-4B", "VideoChat3-4B"]),
+    ],
+    "Streaming video": [
+        ("8B+", ["OV2.5-9B", "MOSS-VL-11B", "JoyAI-VL-8B"]),
+        ("4B", ["OV2.5-4B", "VideoChat3-4B"]),
+    ],
+}
+
+MODEL_LABELS = {
+    "OV2.5-9B": "OV2.5",
+    "OV2.5-4B": "OV2.5",
+    "Qwen3.5-9B": "Qwen3.5",
+    "Qwen3.5-4B": "Qwen3.5",
+    "MOSS-VL-11B": "MOSS-VL",
+    "JoyAI-VL-8B": "JoyAI-VL",
+    "VideoChat3-4B": "VideoChat3",
+}
+
+CAT_WRAP = {
+    "General video": "General\nvideo",
+    "High-FPS video": "High-FPS\nvideo",
+    "Long video": "Long\nvideo",
+    "Temporal grounding": "Temporal\ngrounding",
+    "Proactive & interactive": "Proactive &\ninteractive",
+}
 
 
 def load(path: Path):
@@ -65,95 +96,188 @@ def load(path: Path):
     return tables
 
 
-def split_header(name: str):
-    """'OV2.5-4B (codec, 24 fps)' -> ('OV2.5-4B', '(codec, 24 fps)')."""
-    base, sep, rest = name.partition(" (")
-    return base, (sep.strip() + rest) if sep else ""
+def image_bar_colors(theme: Theme) -> dict:
+    if theme.name == "dark":
+        return {
+            "ours": "#2b9e88",
+            "other": "#7ea4d8",
+            "ours_best": "#6ee7d0",
+            "other_best": "#b3ceff",
+            "score": "#c9d1d9",
+            "label": theme.fg,
+            "grid": "#30363d",
+            "axis": theme.dim_fg,
+            "cat": "#c4b5fd",
+        }
+    return {
+        "ours": "#178a74",
+        "other": "#a9c4e4",
+        "ours_best": "#086b5d",
+        "other_best": "#385d91",
+        "score": "#51647a",
+        "label": "#192f49",
+        "grid": "#e3e9f0",
+        "axis": "#51647a",
+        "cat": "#6b50a5",
+    }
 
 
 class Canvas:
-    def __init__(self, ax, theme: Theme, animate: bool):
-        self.ax, self.theme, self.animate = ax, theme, animate
-        self.n_rows = 0
-        self.best_ids: list[str] = []
+    def __init__(self, ax, theme: Theme):
+        self.ax, self.theme = ax, theme
 
-    def gid(self, artist, gid):
-        if self.animate:
-            artist.set_gid(gid)
-        return artist
+    def text(self, x, y, s, **kw):
+        return self.ax.text(x, y, s, va=kw.pop("va", "center"), **kw)
 
-    def text(self, x, y, s, gid=None, **kw):
-        a = self.ax.text(x, y, s, va=kw.pop("va", "center"), **kw)
-        return self.gid(a, gid) if gid else a
+    def rule(self, x0, x1, y, **kw):
+        return self.ax.plot([x0, x1], [y, y], solid_capstyle="butt", **kw)[0]
 
-    def rule(self, x0, x1, y, gid=None, **kw):
-        a = self.ax.plot([x0, x1], [y, y], solid_capstyle="butt", **kw)[0]
-        return self.gid(a, gid) if gid else a
-
-    def header(self, x0, y, first, models, bench_w, model_w):
-        """Header band of one sub-table; returns the x extents of the 'ours' columns."""
+    def paper_table(self, x0, top, groups, table):
         th = self.theme
-        width = bench_w + model_w * len(models)
-        self.rule(x0, x0 + width, y, GID_HEADER, color=th.rule, linewidth=1.0)
-        self.rule(x0, x0 + width, y + HEADER_H, GID_HEADER, color=th.dim_fg, linewidth=0.5)
-        self.text(x0 + 0.05, y + HEADER_H / 2, first, GID_HEADER, ha="left",
-                  fontsize=17, fontweight="bold", color=th.fg)
-        ours = []
-        for i, m in enumerate(models):
-            cx = x0 + bench_w + model_w * (i + 0.5)
-            base, note = split_header(m)
-            if note:
-                self.text(cx, y + HEADER_H * 0.34, base, GID_HEADER, ha="center",
-                          fontsize=15, fontweight="bold", color=th.fg)
-                self.text(cx, y + HEADER_H * 0.70, note, GID_HEADER, ha="center",
-                          fontsize=13, color=th.dim_fg)
-            else:
-                self.text(cx, y + HEADER_H / 2, base, GID_HEADER, ha="center",
-                          fontsize=15, fontweight="bold", color=th.fg)
-            if m.startswith(OURS_PREFIX):
-                ours.append((cx - model_w / 2, cx + model_w / 2))
-        return ours
+        models = [m for _, ms in groups for m in ms]
+        col_w = MODEL_COL_W
+        bench_w = INNER_W - CAT_W - col_w * len(models)
 
-    def tint(self, spans, y0, y1):
-        for a, b in spans:
-            p = self.ax.fill_between([a, b], y0, y1, color=self.theme.ours_tint, linewidth=0, zorder=0.5)
-            p.set_gid(GID_OURS_COL)
+        self.rule(x0, x0 + INNER_W, top, color=th.rule, linewidth=1.0)
+        self.text(x0 + 0.05, top + TABLE_HEADER_H * 0.52, "Benchmark", ha="left",
+                  fontsize=17, color=th.fg)
+        mx = x0 + CAT_W + bench_w
+        for gname, ms in groups:
+            if len(ms) > 1:
+                self.text(mx + col_w * len(ms) / 2, top + TABLE_HEADER_H * 0.27, gname, ha="center",
+                          fontsize=16, color=th.fg)
+            self.rule(mx + 0.10, mx + col_w * len(ms) - 0.10, top + TABLE_HEADER_H * 0.52,
+                      color=th.dim_fg, linewidth=0.6)
+            for j, m in enumerate(ms):
+                self.text(mx + col_w * (j + 0.5), top + TABLE_HEADER_H * 0.75,
+                          MODEL_LABELS.get(m, m), ha="center", fontsize=16, color=th.fg)
+            mx += col_w * len(ms)
+        self.rule(x0, x0 + INNER_W, top + TABLE_HEADER_H, color=th.rule, linewidth=0.6)
 
-    def row(self, x0, y, zebra, bench, models, scores, bench_w, model_w, row_gid):
+        flat = []
+        spans = []
+        for cat, rows in table["groups"]:
+            start = len(flat)
+            for bench, scores in rows:
+                flat.append((cat, bench, scores))
+            spans.append((cat, start, len(flat)))
+        rows_top = top + TABLE_HEADER_H
+        rows_bottom = rows_top + ROW_H * len(flat)
+
+        for cat, a, b in spans:
+            y_mid = rows_top + ROW_H * (a + b) / 2
+            self.text(x0 + 0.05, y_mid, CAT_WRAP.get(cat, cat), ha="left", va="center",
+                      fontsize=15, color=th.fg, linespacing=1.25)
+            if a:
+                self.rule(x0, x0 + INNER_W, rows_top + ROW_H * a,
+                          color=th.rule, linewidth=0.4)
+
+        for ri, (cat, bench, scores) in enumerate(flat):
+            y = rows_top + ROW_H * ri
+            if bench == "Overall":
+                self.rule(x0 + CAT_W, x0 + INNER_W, y, color=th.rule, linewidth=0.4)
+            self.text(x0 + CAT_W + 0.08, y + ROW_H / 2, bench, ha="left",
+                      fontsize=17, color=th.fg)
+            for j, m in enumerate(models):
+                if m not in scores:
+                    continue
+                score, best = scores[m]
+                cx = x0 + CAT_W + bench_w + col_w * (j + 0.5)
+                self.text(cx, y + ROW_H / 2, score, ha="center", fontsize=17,
+                          fontweight="bold" if best else "normal",
+                          color=th.dim_fg if score == "--" else th.fg)
+
+        self.rule(x0, x0 + INNER_W, rows_bottom, color=th.rule, linewidth=1.0)
+        return rows_bottom
+
+    def image_panel_legend(self, fig, right_x, y, palette):
+        lx = right_x
+        for label, color in reversed([("OV2.5", palette["ours"]), ("Qwen3.5", palette["other"])]):
+            t = self.text(lx, y, label, ha="right", va="center", fontsize=14, color=self.theme.fg)
+            bbox = t.get_window_extent(renderer=fig.canvas.get_renderer()).transformed(
+                self.ax.transData.inverted())
+            sq = 0.20
+            sq_right = min(bbox.x0, bbox.x1) - 0.10
+            self.ax.fill_between([sq_right - sq, sq_right], y - sq / 2, y + sq / 2,
+                                 color=color, linewidth=0, zorder=3)
+            lx = sq_right - sq - 0.32
+
+    def image_chart(self, x0, top, table, fig, palette):
         th = self.theme
-        if zebra:
-            self.ax.fill_between([x0, x0 + bench_w + model_w * len(models)], y, y + ROW_H,
-                                 color=th.zebra_bg, linewidth=0, zorder=0.3)
-        self.text(x0 + 0.05, y + ROW_H / 2, bench, row_gid, ha="left", fontsize=20, color=th.fg)
-        for i, m in enumerate(models):
-            score, best = scores[m]
-            cx0 = x0 + bench_w + model_w * i
-            if best:
-                gid = f"{GID_BEST_PREFIX}{len(self.best_ids)}"
-                round_box(self.ax, cx0 + 0.10, y + 0.06, model_w - 0.20, ROW_H - 0.12, radius=0.10,
-                          facecolor=th.best_bg, edgecolor=th.best_edge,
-                          linewidth=0.6 if th.best_edge != "none" else 0,
-                          gid=gid if self.animate else None)
-                self.best_ids.append(gid)
-            weight = "bold" if best or m.startswith(OURS_PREFIX) else "normal"
-            self.text(cx0 + model_w / 2, y + ROW_H / 2, score, row_gid, ha="center",
-                      fontsize=20, fontweight=weight, color=th.fg if score != "--" else th.dim_fg)
-
-    def next_row_gid(self):
-        gid = f"{GID_ROW_PREFIX}{self.n_rows}"
-        self.n_rows += 1
-        return gid
+        self.rule(x0, x0 + INNER_W, top, color=th.rule, linewidth=1.0)
+        self.rule(x0, x0 + INNER_W, top + HEADER_H, color=th.dim_fg, linewidth=0.5)
+        models_9b = [m for m in table["models"] if m.endswith("9B")]
+        models_4b = [m for m in table["models"] if m.endswith("4B")]
+        models_9b.sort(key=lambda m: not m.startswith(OURS_PREFIX))
+        models_4b.sort(key=lambda m: not m.startswith(OURS_PREFIX))
+        panels = [("(a)  9B", models_9b), ("(b)  4B", models_4b)]
+        panel_xs = [x0 + IMAGE_PANEL_X, x0 + IMAGE_PANEL_X + IMAGE_PANEL_W + HALF_GAP]
+        for (title, models), px in zip(panels, panel_xs):
+            self.text(px, top + HEADER_H / 2, title, ha="left", fontsize=16,
+                      fontweight="bold", color=th.fg)
+            self.image_panel_legend(fig, px + IMAGE_PANEL_W, top + HEADER_H / 2, palette)
+        flat = []
+        spans = []
+        for cat, rows in table["groups"]:
+            start = len(flat)
+            for bench, scores in rows:
+                flat.append((cat, bench, scores))
+            spans.append((cat, start, len(flat)))
+        rows_top = top + HEADER_H
+        rows_bottom = rows_top + ROW_H * len(flat)
+        for px in panel_xs:
+            for tick in (0, 25, 50, 75, 100):
+                gx = px + BAR_W * tick / 100.0
+                self.ax.plot([gx, gx], [rows_top, rows_bottom], color=palette["grid"],
+                             linewidth=0.4, zorder=0.2)
+        for si, (cat, a, b) in enumerate(spans):
+            y_mid = rows_top + ROW_H * (a + b) / 2
+            self.text(x0 + 0.28, y_mid, cat, ha="center", va="center",
+                      rotation=90, fontsize=16, style="italic", color=palette["cat"])
+            if si:
+                self.rule(x0, x0 + INNER_W, rows_top + ROW_H * a,
+                          color=th.rule, linewidth=0.5)
+        for ri, (cat, bench, scores) in enumerate(flat):
+            y = rows_top + ROW_H * ri
+            self.text(x0 + IMAGE_LABEL_X, y + ROW_H / 2, bench, ha="right",
+                      fontsize=18, color=palette["label"])
+            for (title, models), px in zip(panels, panel_xs):
+                for mi, m in enumerate(models):
+                    if m not in scores:
+                        continue
+                    score, best = scores[m]
+                    ours = m.startswith(OURS_PREFIX)
+                    val = float(score) if score != "--" else 0.0
+                    w = BAR_W * max(0.0, min(100.0, val)) / 100.0
+                    yc = y + ROW_H * (0.32 if ours else 0.68)
+                    self.ax.barh(yc, w, height=BAR_H, left=px,
+                                 color=palette["ours"] if ours else palette["other"],
+                                 linewidth=0, zorder=2)
+                    if best:
+                        color = palette["ours_best"] if ours else palette["other_best"]
+                        weight = "bold"
+                    else:
+                        color = palette["score"]
+                        weight = "normal"
+                    self.text(px + BAR_SCORE_X[mi], y + ROW_H / 2, score, ha="center",
+                              fontsize=17, fontweight=weight, color=color)
+        self.rule(x0, x0 + INNER_W, rows_bottom, color=th.rule, linewidth=0.8)
+        for px in panel_xs:
+            for tick in (0, 25, 50, 75, 100):
+                gx = px + BAR_W * tick / 100.0
+                self.text(gx, rows_bottom + 0.20, str(tick), ha="center",
+                          fontsize=11, color=palette["axis"])
 
 
 def block_height(table, name):
     if name == "Image":
-        n = max(len(rows) for _, rows in table["groups"])
-    else:
-        n = sum(len(rows) + 1 for _, rows in table["groups"])
-    return BLOCK_TITLE_H + HEADER_H + ROW_H * n
+        n = sum(len(rows) for _, rows in table["groups"])
+        return BLOCK_TITLE_H + HEADER_H + ROW_H * n + IMAGE_AXIS_H
+    n = sum(len(rows) for _, rows in table["groups"])
+    return BLOCK_TITLE_H + TABLE_HEADER_H + ROW_H * n
 
 
-def render(csv_path: Path, out_path: Path, theme: Theme, animate: bool = True) -> None:
+def render(csv_path: Path, out_path: Path, theme: Theme) -> None:
     rcParams["font.family"] = "serif"
     rcParams["font.serif"] = ["DejaVu Serif", "Nimbus Roman", "Times New Roman", "Times"]
     rcParams["mathtext.fontset"] = "dejavuserif"
@@ -170,66 +294,49 @@ def render(csv_path: Path, out_path: Path, theme: Theme, animate: bool = True) -
     ax.set_ylim(0, fig_h)
     ax.invert_yaxis()
     ax.axis("off")
-    c = Canvas(ax, theme, animate)
-
-    label = ax.text(PAD_X, 0.36, "Table 1: ", ha="left", va="top",
-                    fontsize=22, fontweight="bold", color=theme.dim_fg)
-    fig.canvas.draw()
-    bbox = label.get_window_extent(renderer=fig.canvas.get_renderer()).transformed(ax.transData.inverted())
-    ax.text(bbox.x1 + 0.16, 0.36, TITLE, ha="left", va="top",
+    c = Canvas(ax, theme)
+    ax.text(PAD_X, 0.36, TITLE, ha="left", va="top",
             fontsize=22, fontweight="bold", color=theme.fg)
-    sw_w, sw_h, legend_y = 0.32, 0.30, 1.18
-    round_box(ax, PAD_X, legend_y - sw_h / 2 - 0.05, sw_w, sw_h, radius=0.06,
-              facecolor=theme.best_bg, edgecolor=theme.best_edge,
-              linewidth=0.6 if theme.best_edge != "none" else 0)
-    ax.text(PAD_X + sw_w + 0.12, legend_y, "Best", ha="left", va="center", fontsize=17, color=theme.fg)
+    fig.canvas.draw()
 
     y = PAD_TOP
     for name, table in tables.items():
-        models = table["models"]
-        c.text(PAD_X + 0.05, y + BLOCK_TITLE_H / 2, name.upper(), GID_HEADER, ha="left",
+        c.text(PAD_X + 0.05, y + BLOCK_TITLE_H / 2, name.upper(), ha="left",
                fontsize=16, fontweight="bold", color=theme.cat_fg)
         y += BLOCK_TITLE_H
         top = y
-
         if name == "Image":
-            # two sub-tables side by side, one per category
-            half_w = HALF_BENCH_W + HALF_MODEL_W * len(models)
-            n = max(len(rows) for _, rows in table["groups"])
-            row_gids = [c.next_row_gid() for _ in range(n)]
-            for gi, (cat, rows) in enumerate(table["groups"]):
-                x0 = PAD_X + gi * (half_w + HALF_GAP)
-                ours = c.header(x0, top, cat, models, HALF_BENCH_W, HALF_MODEL_W)
-                c.tint(ours, top, top + HEADER_H + ROW_H * n)
-                for ri, (bench, scores) in enumerate(rows):
-                    c.row(x0, top + HEADER_H + ROW_H * ri, ri % 2 == 1, bench, models, scores,
-                          HALF_BENCH_W, HALF_MODEL_W, row_gids[ri])
-                c.rule(x0, x0 + half_w, top + HEADER_H + ROW_H * n, GID_HEADER, color=theme.rule, linewidth=1.0)
-            y = top + HEADER_H + ROW_H * n
+            n = sum(len(rows) for _, rows in table["groups"])
+            c.image_chart(PAD_X, top, table, fig, image_bar_colors(theme))
+            y = top + HEADER_H + ROW_H * n + IMAGE_AXIS_H
         else:
-            ours = c.header(PAD_X, top, "Benchmark", models, BENCH_W, MODEL_W)
-            y = top + HEADER_H
-            n = sum(len(rows) + 1 for _, rows in table["groups"])
-            c.tint(ours, top, y + ROW_H * n)
-            for gi, (cat, rows) in enumerate(table["groups"]):
-                gid = c.next_row_gid()
-                if gi:
-                    c.rule(PAD_X, PAD_X + INNER_W, y, gid, color=theme.rule, linewidth=0.4, linestyle=(0, (2, 2)))
-                c.text(PAD_X + 0.05, y + ROW_H / 2, cat, gid, ha="left",
-                       fontsize=16, fontweight="bold", color=theme.cat_fg)
-                y += ROW_H
-                for ri, (bench, scores) in enumerate(rows):
-                    c.row(PAD_X, y, ri % 2 == 1, bench, models, scores, BENCH_W, MODEL_W, c.next_row_gid())
-                    y += ROW_H
-            c.rule(PAD_X, PAD_X + INNER_W, y, GID_HEADER, color=theme.rule, linewidth=1.0)
+            rows_bottom = c.paper_table(PAD_X, top, TABLE_GROUPS[name], table)
+            y = rows_bottom
         y += BLOCK_GAP
 
     plt.savefig(out_path, bbox_inches="tight", facecolor=theme.page_bg, format="svg")
     plt.close(fig)
     sanitize_svg_for_github(out_path)
-    if animate:
-        inject_animation_css(out_path, c.n_rows, c.best_ids, [], ours_present=True, pulse_color=theme.pulse)
+    set_svg_display_width(out_path, DISPLAY_WIDTH_PX)
     print(f"Saved: {out_path}")
+
+
+def set_svg_display_width(svg_path: Path, width_px: int) -> None:
+    """Scale the SVG's intrinsic display size without changing its layout."""
+    svg = svg_path.read_text()
+    m = re.search(r"<svg[^>]*>", svg)
+    if not m:
+        return
+    tag = m.group(0)
+    mw = re.search(r'width="([\d.]+)pt"', tag)
+    mh = re.search(r'height="([\d.]+)pt"', tag)
+    if not (mw and mh):
+        return
+    height_px = round(width_px * float(mh.group(1)) / float(mw.group(1)))
+    new_tag = re.sub(r'width="[^"]+"', f'width="{width_px}"', tag, count=1)
+    new_tag = re.sub(r'height="[^"]+"', f'height="{height_px}"', new_tag, count=1)
+    svg = svg.replace(tag, new_tag, 1)
+    svg_path.write_text(svg)
 
 
 def main() -> None:

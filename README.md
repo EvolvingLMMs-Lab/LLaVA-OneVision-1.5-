@@ -6,12 +6,12 @@
   </picture>
 </p>
 
-**Fully Open Framework for Democratized Multimodal Training**
+**A Unified Vision Multimodal Model — Fully Open: Data, Code, and Weights**
 
 > 🌟 The core work on this project is led by [Glint Lab](https://www.glint-mvt.com).
 
 <p>
-🤗 <samp><b>2.5</b></samp> <a href="https://huggingface.co/lmms-lab-encoder/LLaVA-OneVision-2.5-4B-Instruct">Models</a> · Technical Report (coming soon) · <a href="asset/xiaohongshu_group.jpeg">Xiaohongshu Group</a><br>
+🤗 <samp><b>2.5</b></samp> <a href="https://huggingface.co/lmms-lab-encoder/LLaVA-OneVision-2.5-4B-Instruct">4B Models</a> · <a href="https://huggingface.co/lmms-lab-encoder/LLaVA-OneVision-2.5-9B-Instruct">9B Models</a> · <a href="https://huggingface.co/datasets/mvp-lab/LLaVA-OneVision-2.5-Streaming-Data">Datasets</a> · <a href="https://evolvinglmms-lab.github.io/LLaVA-OneVision-2.5/">Technical Report</a> · <a href="https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5">Code</a> · <a href="https://evolvinglmms-lab.github.io/LLaVA-OneVision-2.5/">HomePage</a> · <a href="asset/xiaohongshu_group.jpeg">Xiaohongshu Group</a><br>
 🤗 <samp><b>2.0</b></samp> <a href="https://huggingface.co/lmms-lab-encoder/LLaVA-OneVision-2-8B-Instruct">Models</a> · <a href="https://huggingface.co/datasets/mvp-lab/LLaVA-OneVision-2-Data">Datasets</a> · <a href="https://arxiv.org/pdf/2605.25979">Technical Report</a> · <a href="https://evolvinglmms-lab.github.io/LLaVA-OneVision-2.5/">HomePage</a> · <a href="https://huggingface.co/spaces/FeilongTang/OneVision-Encoder-Codec-View">Codec&nbsp;Playground</a> · <a href="https://docs.vllm.ai/en/latest/api/vllm/model_executor/models/llava_onevision2/">vLLM</a> · <a href="https://discord.gg/PmdGHMFNP">Discord</a><br>
 🤗 <samp><b>1.5</b></samp> <a href="https://huggingface.co/collections/lmms-lab/llava-onevision-15-68d385fe73b50bd22de23713">Models</a> · <a href="https://huggingface.co/collections/lmms-lab/llava-onevision-15-68d385fe73b50bd22de23713">Datasets</a> · <a href="https://arxiv.org/abs/2509.23661">Technical Report</a> · <a href="https://docs.nvidia.com/nemo/automodel/nightly/model-coverage/vlm/lmms-lab/llava-onevision.html">NeMo</a> · <a href="https://discord.gg/PmdGHMFNP">Discord</a>
 </p>
@@ -19,7 +19,7 @@
 ---
 
 ## NEWS
-- 2026-11-18: Released [LLaVA-OneVision-2.5-4B-Instruct](https://huggingface.co/lmms-lab-encoder/LLaVA-OneVision-2.5-4B-Instruct) — one 4B model for offline and streaming video, with its training code.
+- 2026-12-20: Released the LLaVA-OneVision-2.5 technical report, models, and training code.
 - 2026-11-05: Thanks to [ResearchBoost-Agent](https://github.com/DAGroup-PKU/ResearchBoost-Agent) for making [LLaVA-OneVision-2-4B](examples/llava_onevision2/quick_start_4b/quick_start.sh) SFT 2.2–3.0× faster! See [Training Acceleration](#training-acceleration) for details.
 - 2026-04-30: Released LLaVA-OneVision-2 — next-generation multimodal model, with new [LLaVA-OneVision-2-VideoCaption](#datasets) and [LLaVA-OneVision-2-Spatial](#datasets) datasets.
 - 2026-02-10: Released [OneVision-Encoder](https://huggingface.co/collections/lmms-lab-encoder/onevision-encoder-6978aeb2bbe1aa13fad12d4c) — codec-aligned vision encoders, with [Technical Report](https://arxiv.org/abs/2602.08683).
@@ -36,38 +36,41 @@
 - [Datasets](#datasets)
 - [Training Acceleration](#training-acceleration)
 - [Citation](#citation)
+- [License](#license)
 - [Acknowledgement](#acknowledgement)
+- [LLaVA-OneVision-2.0](https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2/tree/2.0)
 - [LLaVA-OneVision-1.5](https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-1.5/tree/1.5)
 
 
 ## Introduction
 
-**LLaVA-OneVision-2.5** is the latest release of the family. [LLaVA-OneVision-2.5-4B-Instruct](https://huggingface.co/lmms-lab-encoder/LLaVA-OneVision-2.5-4B-Instruct) is a 4B model for single-image, multi-image and video input that is also trained for **streaming** video: frames arrive one at a time, and at every step the model decides whether to stay silent or speak. The same weights and the same chat template serve both modes.
+**LLaVA-OneVision-2.5** is the latest release of the family. [LLaVA-OneVision-2.5-4B-Instruct](https://huggingface.co/lmms-lab-encoder/LLaVA-OneVision-2.5-4B-Instruct) and [LLaVA-OneVision-2.5-9B-Instruct](https://huggingface.co/lmms-lab-encoder/LLaVA-OneVision-2.5-9B-Instruct) are 4B and 9B models for single-image, multi-image and video input, trained for full-frame-rate **streaming** video at up to 30 fps: frames arrive one at a time, and at every step the model decides whether to stay silent or speak. The same weights and the same chat template serve both offline and streaming modes.
 
 **LLaVA-OneVision-2** is the next-generation release of the LLaVA-OneVision family — a fully open 8B multimodal model that unifies image, long-form video, and spatial understanding under a single architecture, with the entire pipeline (data, encoders, training, checkpoints, logs) released end-to-end.
 
-### 🎬 Codec-Aligned Vision Encoders
+### 🎬 Codec-Native Visual Tokenization
 
-Beyond uniform patchification. **OneVision-Encoder** and **OneVision-Encoder-Lang** are HEVC-style vision transformers that add a codec-stream input mode alongside image and uniform-frame video — selecting only motion- and residual-rich patches and sampling dense frames sparsely instead of sparse frames densely. The result is dramatically longer temporal coverage under the same token budget, where prior ViT backbones simply run out of context.
+**Video is not a uniformly sampled image sequence — it is a codec bitstream.** OneVision-Encoder and OneVision-Encoder-Lang expose a codec-stream interface, and OV2.5 builds **Adaptive Peak-Canvas (APC)** on top: decoder motion-vector and residual bit-costs drive exact-budget temporal allocation and per-location peak-frame selection, removing duplicated hotspots and spatial blind spots. Offline APC allocates adaptively; online APC runs causally per second at up to 30 fps with a fixed `2N_v` tokens/s — one tokenization for both offline and streaming video.
 
-### 🧊 One Model, Every Modality
+### 🧊 One Model, Watching While Answering
 
-Most open multimodal models still live in a 2D, single-image world. **LLaVA-OneVision-2.5-4B-Instruct** breaks out of it — one model, native resolution, no task-specific adapters, no hidden tricks.
+**Same weights, same chat template — offline video, streaming video, and images in one 4B/9B model family**, with native resolution and no task-specific adapters.
 
-- **Long video** — multi-frame reasoning with efficient codec-aligned inference
-- **Streaming video** — frames arrive one at a time, and the model decides at every step whether to stay silent or speak
-- **3D-aware spatial reasoning** — depth, layout, object relations
+- **Fork-and-commit duplex inference** — the parent keeps perceiving at up to 30 fps while a forked child generates the complete answer; finished answers are committed back as memory
+- **Unified offline–online training** — offline QA and streaming episodes share one sequence format and are jointly packed with SBFL
+- **Full visual scope** — long video, images, document OCR, and 3D-aware spatial reasoning
 
 ### 🚀 Fully Open, Reproducible from Day One
 
-Four datasets ship with the LLaVA-OneVision family — two new for 2, two carried forward from 1.5:
+Five datasets ship with the LLaVA-OneVision family — one new for 2.5, two new for 2, and two carried forward from 1.5:
 
+- **LLaVA-OneVision-2.5-Streaming-Data** — timestamped streaming QA over full-length videos
 - **LLaVA-OneVision-2-VideoCaption** — extremely dense video captions
 - **LLaVA-OneVision-2-Spatial** — 3D-aware spatial reasoning
 - **LLaVA-OneVision-1.5-Mid-Training-85M** — 85M concept-balanced mid-training corpus
 - **LLaVA-OneVision-1.5-Instruct** — full instruction-tuning mixture
 
-And unlike most "open" releases, *everything* ships alongside them: encoder weights, training code, configs, and full training logs. Reproducible end to end.
+And unlike most "open" releases, *everything* ships alongside them: encoder weights, training code, configs, and data. Reproducible end to end.
 
 ## Evaluation Results
 
@@ -75,79 +78,62 @@ And unlike most "open" releases, *everything* ships alongside them: encoder weig
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="asset/llava_onevision2_5_performance_dark_anim.svg">
     <source media="(prefers-color-scheme: light)" srcset="asset/llava_onevision2_5_performance_light_anim.svg">
-    <img src="asset/llava_onevision2_5_performance_light_anim.svg" width="100%" alt="LLaVA-OneVision-2.5-4B Benchmark Comparison">
+    <img src="asset/llava_onevision2_5_performance_light_anim.svg" width="980" alt="LLaVA-OneVision-2.5 Benchmark Comparison (9B and 4B)">
   </picture>
 </p>
-
-<sub>Compared with Qwen3.5-4B, thinking disabled; `--` means not available. VideoMME is the mean over the short, medium and long splits. Each side reports its best score over the settings tried, from single runs; the setting behind each video score is listed in the [model card](https://huggingface.co/lmms-lab-encoder/LLaVA-OneVision-2.5-4B-Instruct#performance). The image block shows selected benchmarks; full results, settings and protocol will be given in the technical report.</sub>
 
 ## Method
 
-### Codec-Style Patch Selection
+### Adaptive Peak-Canvas (APC) Codec-Stream Tokenization
 
 <p align="left">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="asset/method_codec_selection_dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="asset/method_codec_selection_light.svg">
-    <img src="asset/method_codec_selection_light.svg" alt="Codec-Style Patch Selection: same 54-token budget, 3× more temporal range than uniform sampling" width="88%">
-  </picture>
+  <img src="asset/method_apc.svg" alt="Overview of Adaptive Peak-Canvas (APC): adaptive temporal allocation, per-window peak selection, and P-canvas packing" width="1000">
 </p>
 
-Standard video pipelines uniformly sample a handful of frames and process **every** patch — most of it static background. We borrow from HEVC: keep **I-frames** dense, keep only **motion- and residual-rich patches** from **P-frames**. Same 54-token budget, **18 frames** instead of 6 — 3× the temporal range, no extra LLM context, no input-type adapters.
+**Adaptive Peak-Canvas (APC)** replaces OV2.0's threshold-based *Readiness* with an exact budget of `C` canvases (`C · N_v` visual tokens): **I-canvases** keep full RGB anchors, while **P-canvases** pack motion-selected `3×3` blocks into `N_v = Q` tokens.
 
-### One Encoder, Every Modality
+- **Bitstream-driven allocation** — motion-vector and residual bit-costs allocate adaptive P-windows within the exact `C` budget.
+- **Peak-frame selection** — each spatial grid location takes its single peak frame `t_q* = argmax_t s_{t,q}`, giving complete `Q/Q` coverage without duplicated hotspots or spatial blind spots.
+- **One causal tokenizer** — packed blocks keep source coordinates for ViT 3D RoPE and LLM M-RoPE; offline uses adaptive windows, while online runs causally per second at up to 30 fps with fixed `2N_v` tokens/s.
+
+### Duplex Streaming with Fork-and-Commit
 
 <p align="left">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="asset/method_unified_encoder_dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="asset/method_unified_encoder_light.svg">
-    <img src="asset/method_unified_encoder_light.svg" alt="Multi-modal vision input: image, uniform frames, or codec-aligned tokens all feed the same OneVision-Encoder with shared (t, h, w) positions" width="66%">
-  </picture>
+  <img src="asset/method_duplex.svg" alt="Duplex streaming: codec canvases and fork-and-commit inference" width="1000">
 </p>
 
-Most multimodal stacks ship a different tokenizer per input type — one path for images, another for video, a third for multi-image. We don't. **Image, uniform frames, and codec-aligned tokens** all flow into the **same OneVision-Encoder** under a shared `(t, h, w)` position scheme. No task-specific tokenizers, no per-modality routing.
+Live video is processed in one-second steps. The parent predicts `⟨s⟩` (silence) or `⟨R⟩` (respond). On `⟨R⟩`, it **forks a child decoder** from snapshot `S_t = H_t ⊕ ⟨R⟩`, sharing parameters `θ`, KV cache, and recurrent states. The child generates a complete answer while the parent keeps ingesting frames; finished answers are committed back as memory blocks `M`. No trigger module, no paused perception, no split answer.
 
-### Four-Stage Training Curriculum
+### Unified Offline–Online Training
 
-We train LLaVA-OneVision-2 in four compact stages:
+<p align="left">
+  <img src="asset/method_training.svg" alt="Unified offline and online training in LLaVA-OneVision-2.5" width="1000">
+</p>
 
-1. **Bootstrap video ability** from LLaVA-OneVision-1.5 with short 30s video captions.
-2. **Instruction tune** with large multimodal instruction data and 30–180s video captions.
-3. **Extend to long videos** with 10–15 min captions and public video instruction data.
-4. **Refine codec, spatial, and tracking skills** with denser long-video sampling, point tracking, and 4M spatial samples.
-
-The curriculum mixes LLaVA-OneVision-1.5 data, FineVision, and new in-house video caption/spatial datasets; we do not synthesize any video instruction data.
-
+Training needs no runtime forking: offline and online samples are packed as standard autoregressive sequences in the same batches. **Offline QVA** places the question before the video's APC canvases and trains answer `A` with cross-entropy. **Online response-ended sample** `X_k` ends at response time `τ_k`, matching the inference snapshot `S_{τ_k}`; earlier responses appear only as `⟨R⟩` plus memory `M_j`, and unfinished ones are omitted. Loss covers only `A_k` and active-segment `W_k` control tokens. **SBFL** adds class-balanced focal loss (`γ = 2`) on `⟨s⟩`/`⟨R⟩` to answer cross-entropy; one sample per `τ_k` prevents future-frame leakage.
 
 ## Models
 
-| Model                           | HF Link                                                                                                                                                                                                                                                       | Training Log                                                                                                                                                                                                                                                                              |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| LLaVA-OneVision-2.5-4B-Instruct | [![HF / 2.5-4B-Instruct](https://img.shields.io/badge/%F0%9F%A4%97_HF-2.5--4B--Instruct-FF9D00?style=for-the-badge&labelColor=2D2D2D)](https://huggingface.co/lmms-lab-encoder/LLaVA-OneVision-2.5-4B-Instruct) | ![Coming soon](https://img.shields.io/badge/Coming_soon-9CA3AF?style=for-the-badge) |
-| LLaVA-OneVision-2-8B-Instruct | [![HF / 8B-Instruct](https://img.shields.io/badge/%F0%9F%A4%97_HF-8B--Instruct-FF9D00?style=for-the-badge&labelColor=2D2D2D)](https://huggingface.co/lmms-lab-encoder/LLaVA-OneVision-2-8B-Instruct)                                                         | ![Coming soon](https://img.shields.io/badge/Coming_soon-9CA3AF?style=for-the-badge)                                                                                                                                                                                                       |
-| LLaVA-OneVision-2-4B-Instruct | ![Coming soon](https://img.shields.io/badge/Coming_soon-9CA3AF?style=for-the-badge)                                                                                                                                                                           | ![Coming soon](https://img.shields.io/badge/Coming_soon-9CA3AF?style=for-the-badge)                                                                                                                                                                                                       |
-| LLaVA-OneVision-1.5-4B-Instruct | [![HF / 4B-Instruct](https://img.shields.io/badge/%F0%9F%A4%97_HF-4B--Instruct-FF9D00?style=for-the-badge&labelColor=2D2D2D)](https://huggingface.co/lmms-lab/LLaVA-OneVision-1.5-4B-Instruct)                                                                 | [![TensorBoard](https://img.shields.io/badge/%F0%9F%93%88_TensorBoard-4B--Instruct-FF6F00?style=for-the-badge&labelColor=2D2D2D)](https://huggingface.co/lmms-lab/LLaVA-OneVision-1.5-4B-Instruct/tensorboard)                                                                             |
-| LLaVA-OneVision-1.5-8B-Instruct | [![HF / 8B-Instruct](https://img.shields.io/badge/%F0%9F%A4%97_HF-8B--Instruct-FF9D00?style=for-the-badge&labelColor=2D2D2D)](https://huggingface.co/lmms-lab/LLaVA-OneVision-1.5-8B-Instruct)                                                                 | [![TensorBoard](https://img.shields.io/badge/%F0%9F%93%88_TensorBoard-8B--Instruct-FF6F00?style=for-the-badge&labelColor=2D2D2D)](https://huggingface.co/lmms-lab/LLaVA-OneVision-1.5-8B-Instruct/tensorboard)                                                                             |
-| OneVision-Encoder               | [![HF / OneVision-Encoder](https://img.shields.io/badge/%F0%9F%A4%97_HF-OneVision--Encoder-FF9D00?style=for-the-badge&labelColor=2D2D2D)](https://huggingface.co/lmms-lab-encoder/onevision-encoder-large)                                                     | ![Coming soon](https://img.shields.io/badge/Coming_soon-9CA3AF?style=for-the-badge)                                                                                                                                                                                                       |
-| OneVision-Encoder-Lang          | [![HF / OneVision-Encoder-Lang](https://img.shields.io/badge/%F0%9F%A4%97_HF-OneVision--Encoder--Lang-FF9D00?style=for-the-badge&labelColor=2D2D2D)](https://huggingface.co/lmms-lab-encoder/onevision-encoder-large-lang)                                     | ![Coming soon](https://img.shields.io/badge/Coming_soon-9CA3AF?style=for-the-badge)                                                                                                                                                                                                       |
+| Model                           | HF Link                                                                                                                                                                                                                                                       |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| LLaVA-OneVision-2.5-4B-Instruct | [![HF / 2.5-4B-Instruct](https://img.shields.io/badge/%F0%9F%A4%97_HF-2.5--4B--Instruct-FF9D00?style=for-the-badge&labelColor=2D2D2D)](https://huggingface.co/lmms-lab-encoder/LLaVA-OneVision-2.5-4B-Instruct) |
+| LLaVA-OneVision-2.5-9B-Instruct | [![HF / 2.5-9B-Instruct](https://img.shields.io/badge/%F0%9F%A4%97_HF-2.5--9B--Instruct-FF9D00?style=for-the-badge&labelColor=2D2D2D)](https://huggingface.co/lmms-lab-encoder/LLaVA-OneVision-2.5-9B-Instruct) |
+| LLaVA-OneVision-2-8B-Instruct | [![HF / 8B-Instruct](https://img.shields.io/badge/%F0%9F%A4%97_HF-8B--Instruct-FF9D00?style=for-the-badge&labelColor=2D2D2D)](https://huggingface.co/lmms-lab-encoder/LLaVA-OneVision-2-8B-Instruct)                                                         |
+| Mage-VL-4B | [![HF / Mage-VL-4B](https://img.shields.io/badge/%F0%9F%A4%97_HF-Mage--VL--4B-FF9D00?style=for-the-badge&labelColor=2D2D2D)](https://huggingface.co/microsoft/Mage-VL) |
+| LLaVA-OneVision-1.5-4B-Instruct | [![HF / 4B-Instruct](https://img.shields.io/badge/%F0%9F%A4%97_HF-4B--Instruct-FF9D00?style=for-the-badge&labelColor=2D2D2D)](https://huggingface.co/lmms-lab/LLaVA-OneVision-1.5-4B-Instruct)                                                                 |
+| LLaVA-OneVision-1.5-8B-Instruct | [![HF / 8B-Instruct](https://img.shields.io/badge/%F0%9F%A4%97_HF-8B--Instruct-FF9D00?style=for-the-badge&labelColor=2D2D2D)](https://huggingface.co/lmms-lab/LLaVA-OneVision-1.5-8B-Instruct)                                                                 |
+| OneVision-Encoder               | [![HF / OneVision-Encoder](https://img.shields.io/badge/%F0%9F%A4%97_HF-OneVision--Encoder-FF9D00?style=for-the-badge&labelColor=2D2D2D)](https://huggingface.co/lmms-lab-encoder/onevision-encoder-large)                                                     |
+| OneVision-Encoder-Lang          | [![HF / OneVision-Encoder-Lang](https://img.shields.io/badge/%F0%9F%A4%97_HF-OneVision--Encoder--Lang-FF9D00?style=for-the-badge&labelColor=2D2D2D)](https://huggingface.co/lmms-lab-encoder/onevision-encoder-large-lang)                                     |
 
 ## Datasets
 
 | Description                          | Link                                                                                                                                                                                                                                                                            | Status                                                                                                          |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| LLaVA-OneVision-2.5-Streaming-Data | [![HF / Streaming-Data](https://img.shields.io/badge/%F0%9F%A4%97_HF-Streaming--Data-FF9D00?style=for-the-badge&labelColor=2D2D2D)](https://huggingface.co/datasets/mvp-lab/LLaVA-OneVision-2.5-Streaming-Data)                                                      | ![Available](https://img.shields.io/badge/Available-22C55E?style=for-the-badge)                                  |
 | LLaVA-OneVision-2-VideoCaption     | [![HF / VideoCaption](https://img.shields.io/badge/%F0%9F%A4%97_HF-VideoCaption-FF9D00?style=for-the-badge&labelColor=2D2D2D)](https://huggingface.co/datasets/mvp-lab/LLaVA-OneVision-2-Data/tree/main/mid_training_video)                                                      | ![Available](https://img.shields.io/badge/Available-22C55E?style=for-the-badge)                                  |
 | LLaVA-OneVision-2-Spatial          | [![HF / Spatial](https://img.shields.io/badge/%F0%9F%A4%97_HF-Spatial-FF9D00?style=for-the-badge&labelColor=2D2D2D)](https://huggingface.co/datasets/mvp-lab/LLaVA-OneVision-2-Data/tree/main/spatial)                                                                           | ![Available](https://img.shields.io/badge/Available-22C55E?style=for-the-badge)                                  |
 | LLaVA-OneVision-1.5-Mid-Training-85M | [![HF / Mid-Training 85M](https://img.shields.io/badge/%F0%9F%A4%97_HF-Mid--Training_85M-FF9D00?style=for-the-badge&labelColor=2D2D2D)](https://huggingface.co/datasets/mvp-lab/LLaVA-OneVision-1.5-Mid-Training-85M)                                                            | ![Available](https://img.shields.io/badge/Available-22C55E?style=for-the-badge)                                  |
 | LLaVA-OneVision-1.5-Instruct         | [![HF / Instruct-Data](https://img.shields.io/badge/%F0%9F%A4%97_HF-Instruct--Data-FF9D00?style=for-the-badge&labelColor=2D2D2D)](https://huggingface.co/datasets/mvp-lab/LLaVA-OneVision-1.5-Instruct-Data)                                                                     | ![Available](https://img.shields.io/badge/Available-22C55E?style=for-the-badge)                                  |
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="asset/llava_onevision2_data_distribution_dark_anim.svg">
-    <source media="(prefers-color-scheme: light)" srcset="asset/llava_onevision2_data_distribution_light_anim.svg">
-    <img src="asset/llava_onevision2_data_distribution_light_anim.svg" width="100%" alt="LLaVA-OneVision Data Distribution">
-  </picture>
-</p>
-
 
 ## Training Acceleration
 
@@ -183,9 +169,17 @@ Thanks so much to all of our amazing contributors!
 
 ## Citation
 
-If you find LLaVA-OneVision-2 useful in your research, please cite the following paper:
+If you find LLaVA-OneVision-2.5 or LLaVA-OneVision-2 useful in your research, please cite the following papers:
 
 ```bibtex
+@misc{llavaonevision2026,
+  title         = {LLaVA-OneVision-2.5: Towards Codec-Native Full-Frame-Rate Streaming Intelligence},
+  author        = {{LLaVA-OneVision Contributors}},
+  year          = {2026},
+  note          = {Technical Report},
+  url           = {https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5}
+}
+
 @misc{an2026llavaonevision2nextgenerationperceptualintelligence,
   title         = {LLaVA-OneVision-2: Towards Next-Generation Perceptual Intelligence},
   author        = {Xiang An and Yin Xie and Feilong Tang and Yunyao Yan and Huajie Tan and Didi Zhu and Changrui Chen and Xiuwei Zhao and Bin Qin and Kaicheng Yang and Yifei Shen and Yuanhan Zhang and Kaichen Zhang and Wenkang Zhang and Zheng Cheng and Nansen Zhang and Chunsheng Wu and Chunjiang Ge and Zimin Ran and Dehua Song and Chunyuan Li and Shikun Feng and Ming Hu and Zhangquan Chen and Junbo Niu and Bo Li and Ziyong Feng and Ziwei Liu and Zongyuan Ge and Jiankang Deng},
@@ -224,6 +218,10 @@ If you find LLaVA-OneVision-2 useful in your research, please cite the following
   url           = {https://openreview.net/forum?id=zKv8qULV6n}
 }
 ```
+
+## License
+
+This project is released under the MIT License. See [LICENSE](LICENSE) for details.
 
 ## Acknowledgement
 
