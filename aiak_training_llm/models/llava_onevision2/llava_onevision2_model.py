@@ -784,6 +784,7 @@ class LlavaOnevision2(MegatronModule):
                 _imgs, _grid, _pp, self._encode_local,
                 merge=_vm.spatial_merge_size ** 2, out_dim=self.config.hidden_size,
                 group=vision_balance_group(),
+                frame_windows_size=getattr(_vm, "frame_windows_size", 0),
             )
             if images is None:
                 balance_anchor, image_embeddings = image_embeddings, None

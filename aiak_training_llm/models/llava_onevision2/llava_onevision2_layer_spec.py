@@ -15,6 +15,7 @@ from megatron.core.transformer.transformer_layer import TransformerLayer, Transf
 
 from aiak_training_llm.models.custom.common.local_norm import LocalNorm
 from aiak_training_llm.models.llava_onevision2.adapter import AdapterSubmodules, get_adapter_type
+from aiak_training_llm.models.llava_onevision2 import fused_vit_rope_bf16 as _fused_vit_rope_bf16
 from aiak_training_llm.utils import opt_switches
 from aiak_training_llm.models.llava_onevision1_5.llava_onevision1_5_layer_spec import (
     get_qwen_layer_with_te_spec,
@@ -97,6 +98,8 @@ def apply_rotary_pos_emb_vision(t, freqs, config, cu_seqlens=None, rotary_interl
         _ROPE_CACHE[key] = (cos_, sin_)
         cs = (cos_, sin_)
     cos_, sin_ = cs
+    if _fused_vit_rope_bf16.ENABLED and _fused_vit_rope_bf16.usable(t, cos_, sin_):
+        return _fused_vit_rope_bf16.fused_vision_rope(t, cos_, sin_)
     return (t * cos_) + (rotate_half(t) * sin_)
 
 
