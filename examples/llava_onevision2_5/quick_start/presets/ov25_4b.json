@@ -1,0 +1,28 @@
+{
+  "_comment": "LLaVA-OneVision-2.5 4B Dense long-sequence SFT preset for 8x B200 (examples/llava_onevision2_5/quick_start/quick_start_ov25.sh 4 1 131072 1 4). Verified 2.61x benchmark / 2.37x 1,000-iter E2E (24.05 -> 9.23 s/it; 18.51 -> 7.81 s/it, 1,000-iter loss parity, peak HBM 45.8 vs 48.2 GiB). All switches are opt-in under OV_2_5_OPT_*.",
+  "environment": {
+    "OV_2_5_OPT_VIT_LOCAL_TP": "1",
+    "OV_2_5_OPT_VIT_LOCAL_TP_MAX_PATCHES": "65536",
+    "OV_2_5_OPT_VIT_LOCAL_TP_MAX_ATTN_SQ": "120000000",
+    "OV_2_5_OPT_VIT_LOCAL_TP_RECOMPUTE_THRESH": "8192",
+    "OV_2_5_OPT_VIT_TP4_RECOMPUTE_THRESH": "65536",
+    "OV_2_5_OPT_VISION_BALANCE_QUAD": "1",
+    "OV_2_5_OPT_FUSED_VIT_ROPE": "1",
+    "OV_2_5_OPT_VIT_TRITON_ATTN": "1",
+    "OV_2_5_OPT_VIT_TRITON_MIN_PATCHES": "3000",
+    "OV_2_5_OPT_VIT_FUSE_ROW_BIAS": "1",
+    "OV_2_5_OPT_VIT_FUSED_QKV_ROPE": "1",
+    "OV_2_5_OPT_HOST_SYNC_FREE": "1",
+    "OV_2_5_OPT_DEFER_LOSS_REDUCE": "1",
+    "OV_2_5_OPT_DEVICE_CLIP": "1",
+    "OV_2_5_OPT_FLA_FIXED_NB": "1",
+    "OV_2_5_OPT_NO_BDA_FUSION": "1",
+    "OV_2_5_OPT_QUACK_CE": "1",
+    "OV_2_5_OPT_LM_TRITON_ATTN": "1",
+    "OV_2_5_OPT_LM_ATTN_DKDV_SPLIT": "1",
+    "OV_2_5_OPT_CACHE_LM_ATTN_FWD": "1",
+    "OV_2_5_OPT_GDN_FUSED_LAYOUT": "1",
+    "OV_2_5_OPT_EMPTY_CACHE_LEVEL": "0",
+    "OV_2_5_OPT_MANUAL_GC": "100"
+  }
+}

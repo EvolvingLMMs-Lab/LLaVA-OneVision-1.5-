@@ -1,4 +1,6 @@
-# Faster training for LLaVA-OneVision-2.5
+# Faster training for LLaVA-OneVision-2.0 (4B)
+
+> **Looking for LLaVA-OneVision-2.5 (4B Dense long-sequence & 35B-A3B MoE)?** See [`docs/faster_training_ov25.md`](faster_training_ov25.md) (`OV_2_5_PRESET` / `OV_2_5_OPT_*` under `examples/llava_onevision2_5/quick_start/`). The `OV2_PRESET` / `OV2_OPT_*` switches below apply to the OV2.0 4B quick-start recipe (`examples/llava_onevision2/quick_start_4b/quick_start.sh`).
 
 We provide opt-in speedups for the 4B quick-start SFT recipe ([`quick_start.sh`](../examples/llava_onevision2/quick_start_4b/quick_start.sh)). Every speedup is an environment variable switch that is off by default; with none set, training runs exactly as before. A preset contains a set of speedup switches that `quick_start.sh` loads when `OV2_PRESET` points to it.
 

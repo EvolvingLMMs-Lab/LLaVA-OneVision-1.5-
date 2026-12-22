@@ -115,6 +115,23 @@ MBS="${4:-1}"
 GBS="${5:-4}"
 EPOCHS="${6:-1}"
 
+# Optional OV2.5 speed-up preset (docs/faster_training_ov25.md):
+#   OV_2_5_PRESET=ov25_4b bash examples/llava_onevision2_5/quick_start/quick_start_ov25.sh 4 1 131072 1 4
+# Unset = baseline behavior unchanged. Explicit exports override preset entries.
+if [ -n "${OV_2_5_PRESET:-}" ]; then
+    PRESET_FILE="$OV_2_5_PRESET"
+    [ -f "$PRESET_FILE" ] || PRESET_FILE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/presets/${OV_2_5_PRESET}.json"
+    [ -f "$PRESET_FILE" ] || { echo "OV_2_5_PRESET=${OV_2_5_PRESET}: no such preset" >&2; exit 1; }
+    PRESET_EXPORTS="$(python3 -c 'import json, os, shlex, sys
+p = json.load(open(sys.argv[1]))
+for k, v in p["environment"].items():
+    if k in os.environ:
+        continue
+    print(f"export {k}={shlex.quote(str(v))}")' "$PRESET_FILE")" || exit 1
+    eval "$PRESET_EXPORTS"
+    echo "OV_2_5_PRESET: ${PRESET_FILE}"
+fi
+
 BUNDLE_DIR="${BUNDLE_DIR:-./ov25_quickstart}"
 DATA_PATH="${DATA_PATH:-${BUNDLE_DIR}/packed_mixed_sft_cap_v30s/dataset.yaml}"
 TOKENIZER_PATH="${TOKENIZER_PATH:-${BUNDLE_DIR}/llava_onevision2_5_4b_streaming_tokenizer}"

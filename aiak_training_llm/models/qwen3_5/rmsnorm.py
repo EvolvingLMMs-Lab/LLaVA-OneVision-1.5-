@@ -24,6 +24,9 @@ import torch.nn.functional as F
 
 from megatron.core.transformer import TransformerConfig
 
+# OV_2_5_OPT_FUSED_RMSNORM=1: one Triton kernel per direction for zero-centered RMSNorm (fused_rmsnorm.py).
+_FUSED = __import__('os').environ.get('OV_2_5_OPT_FUSED_RMSNORM') == '1'
+
 
 class Qwen3NextRMSNormGated(nn.Module):
     """
@@ -72,6 +75,9 @@ class Qwen3NextRMSNorm(torch.nn.Module):
 
     def forward(self, hidden_states):
         """forward"""
+        if _FUSED and hidden_states.is_cuda:
+            from .fused_rmsnorm import fused_rmsnorm_zero_centered
+            return fused_rmsnorm_zero_centered(hidden_states, self.weight, self.eps)
         output = self._norm(hidden_states.float())
         # Zero-Centered: use (1 + weight) instead of weight
         # This matches HuggingFace's Qwen3NextRMSNorm exactly

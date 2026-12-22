@@ -176,6 +176,7 @@ PYTHONPATH=aiak_megatron:. python \
 |---|---|---|
 | **OV2.5-4B** (Full SFT + Streaming) | [`quick_start_ov25.sh`](examples/llava_onevision2_5/quick_start/quick_start_ov25.sh) | 8 GPUs · `TP4 PP1 DP2` · Muon · SBFL · packed |
 | **OV2.5-9B** (Full SFT + Streaming) | [`quick_start_ov25_9b.sh`](examples/llava_onevision2_5/quick_start/quick_start_ov25_9b.sh) | 8 GPUs · `TP4 PP1 DP2` · `VISION_RECOMPUTE=1` · Muon · SBFL |
+| **OV2.5-35B-A3B** (MoE Stage-3 SFT) | [`quick_start_ov25_35b_a3b.sh`](examples/llava_onevision2_5/quick_start/quick_start_ov25_35b_a3b.sh) | 8 GPUs · `TP1 EP8 DP8` · 256 experts top-8 · Muon · packed |
 | **OV2.5-4B** (Stage 0 / Stage 1 / 64k) | [`ov25_stage_1_alignment_adapter_only.sh`](examples/llava_onevision2_5/quick_start/ov25_stage_1_alignment_adapter_only.sh), [`ov25_stage_vit_adapter_packed_muon.sh`](examples/llava_onevision2_5/quick_start/ov25_stage_vit_adapter_packed_muon.sh), [`ov25_packed64k_tp4_sp.sh`](examples/llava_onevision2_5/quick_start/ov25_packed64k_tp4_sp.sh) | 8 GPUs (`localhost`) · adapter-only / ViT+adapter / 64k packed |
 | **OV2.5-2B** (Stage 0 / Stage 1) | [`ov25_2b_stage_1_alignment_adapter_only.sh`](examples/llava_onevision2_5/quick_start/ov25_2b_stage_1_alignment_adapter_only.sh), [`ov25_2b_stage_vit_adapter_packed_muon.sh`](examples/llava_onevision2_5/quick_start/ov25_2b_stage_vit_adapter_packed_muon.sh) | 8 GPUs (`localhost`) · adapter-only / ViT+adapter packed |
 | **OV2.5-4B** (1-GPU Smoke) | [`smoke_stage1_ov25_1gpu.sh`](examples/llava_onevision2_5/quick_start/smoke_stage1_ov25_1gpu.sh), [`smoke_stage1_ov25_packed_1gpu.sh`](examples/llava_onevision2_5/quick_start/smoke_stage1_ov25_packed_1gpu.sh) | 1 GPU · 5-step smoke test (unpacked / packed) |
@@ -190,9 +191,32 @@ After training, convert checkpoints back to HuggingFace format with `examples/ll
 
 ## Training Acceleration
 
+Opt-in training infrastructure optimizations by [ResearchBoost-Agent](https://github.com/DAGroup-PKU/ResearchBoost-Agent) accelerate both **LLaVA-OneVision-2.5** (`OV_2_5_PRESET` / `OV_2_5_OPT_*`) and **LLaVA-OneVision-2.0** (`OV2_PRESET` / `OV2_OPT_*`). Without a preset, training runs the baseline path unchanged.
+
+### LLaVA-OneVision-2.5 (4B Dense & 35B-A3B MoE)
+
+The OV2.5 quick-start scripts under [`examples/llava_onevision2_5/quick_start/`](examples/llava_onevision2_5/quick_start/) (`quick_start_ov25.sh`, `quick_start_ov25_35b_a3b.sh`, `quick_start_ov25_9b.sh`) accept `OV_2_5_PRESET=<preset>`:
+
+| Model | Preset (`OV_2_5_PRESET`) | Hardware | Peak HBM (Baseline → Preset) | Speed-up (Bench / 1k-iter E2E) |
+|---|---|---|---|---|
+| **OV2.5-4B Dense** (131k packed) | `ov25_4b` | 8× B200 | 48.2 → 45.8 GiB | **2.61× / 2.37×** |
+| **OV2.5-35B-A3B MoE** (102k packed) | `ov25_35b_a3b` | 8× B200 | 146.1 → 141.2 GiB | **2.53× / 2.55×** |
+
+```bash
+# OV2.5-4B Dense long-sequence SFT
+OV_2_5_PRESET=ov25_4b bash examples/llava_onevision2_5/quick_start/quick_start_ov25.sh 4 1 131072 1 4
+
+# OV2.5-35B-A3B MoE stage-3 SFT
+OV_2_5_PRESET=ov25_35b_a3b bash examples/llava_onevision2_5/quick_start/quick_start_ov25_35b_a3b.sh
+```
+
+See [docs/faster_training_ov25.md](docs/faster_training_ov25.md) for benchmark breakdowns, 1,000-iteration parity curves, and the full `OV_2_5_OPT_*` switch reference.
+
+### LLaVA-OneVision-2.0 (4B Quick-Start)
+
 Training infrastructure optimizations by [ResearchBoost-Agent](https://github.com/DAGroup-PKU/ResearchBoost-Agent) make the OV2.0 4B quick-start SFT (`llava-onevision2-4b-p14m2`) 2.2–3.0× faster. Pick the preset that matches your GPUs:
 
-| Preset | GPU Architecture | Peak memory per GPU | Speed-up |
+| Preset (`OV2_PRESET`) | GPU Architecture | Peak memory per GPU | Speed-up |
 |---|---|---|---|
 | `blackwell` | Blackwell | 157.6 GiB | 3.0× |
 | `hopper_80g` | Hopper | 74.8 GiB | 2.2× |
@@ -201,7 +225,7 @@ Training infrastructure optimizations by [ResearchBoost-Agent](https://github.co
 OV2_PRESET=blackwell bash examples/llava_onevision2/quick_start_4b/quick_start.sh
 ```
 
-Without a preset, training runs exactly as before. See [docs/faster_training.md](docs/faster_training.md) for how to set up the environment for accelerated training and for details on each speed-up switch.
+See [docs/faster_training.md](docs/faster_training.md) for OV2.0 setup and switch details.
 
 ## Contributors
 Thanks so much to all of our amazing contributors!

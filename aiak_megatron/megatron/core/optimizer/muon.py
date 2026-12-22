@@ -201,6 +201,12 @@ class Muon(torch.optim.Optimizer):
 
     def step(self, origin_params_map=None):
         """Performs optimization step."""
+        if (self.distributed_mode and origin_params_map is None
+                and __import__('os').environ.get('OV_2_5_OPT_MUON_FAST') == '1'):
+            from .muon_fast import muon_step, muon_step_a2a
+            if __import__('os').environ.get('OV_2_5_OPT_MUON_A2A') == '1':
+                return muon_step_a2a(self)
+            return muon_step(self)
 
         dtype = torch.bfloat16
         device = torch.cuda.current_device()

@@ -3,6 +3,8 @@ from collections import OrderedDict
 from typing import Dict, Literal, Optional
 
 import torch
+_CE_INT32_CHUNKS = __import__("os").environ.get("OV_2_5_OPT_CE_INT32_CHUNKS") == "1"
+_QUACK_CE = __import__("os").environ.get("OV_2_5_OPT_QUACK_CE") == "1"
 from torch import Tensor
 
 from megatron.core import InferenceParams, tensor_parallel
@@ -358,8 +360,10 @@ class QwenModel(LanguageModule):
         # reduce-scatter backward sums exactly ONCE -- identical to the unchunked output_layer
         # (using the SP=False module path instead would insert a second all-reduce and double
         # the grad). Full logits are never materialized. Verified fwd+grad identical.
-        _ce_chunks = int(__import__('os').environ.get('CE_SEQ_CHUNKS', '1'))
+        _ce_chunks = int(__import__('os').environ.get('OV_2_5_OPT_CE_SEQ_CHUNKS')
+                         or __import__('os').environ.get('CE_SEQ_CHUNKS', '1'))
         _chunked = labels is not None and _ce_chunks > 1
+        _ce_recompute = __import__('os').environ.get('CE_CHUNK_RECOMPUTE', '0') == '1'
 
         if not _chunked:
             logits, _ = self.output_layer(
@@ -390,11 +394,34 @@ class QwenModel(LanguageModule):
             )
             _w = output_weight if output_weight is not None else self.output_layer.weight
             _hs = _gather_sp(hidden_states) if self.config.sequence_parallel else hidden_states
+            if (
+                _QUACK_CE
+                and _hs.is_cuda
+                and _w.is_cuda
+                and (self.config.tensor_model_parallel_size == 1 or self.config.sequence_parallel)
+                and _hs.dtype == torch.bfloat16
+                and _w.dtype == torch.bfloat16
+                and getattr(self.output_layer, "bias", None) is None
+            ):
+                from .quack_ce import masked_quack_linear_ce
+                return masked_quack_linear_ce(_hs, _w, labels)
             _s = _hs.shape[0]
             _c = (_s + _ce_chunks - 1) // _ce_chunks
+            if _CE_INT32_CHUNKS:
+                # OV_2_5_OPT_CE_INT32_CHUNKS=1: cap chunk token count at (2**31 - 1) // vocab so every chunk's
+                # [tokens, vocab] fp32 logits fit 32-bit indexing in torch.compile'd fused cross-entropy.
+                _c = max(1, min(_c, (2 ** 31 - 1) // _w.shape[0]))
+            from torch.utils.checkpoint import checkpoint as _checkpoint
+
+            def _chunk_loss(_h, _lab):
+                return self.compute_language_model_loss(_lab, _F.linear(_h, _w))
+
             _parts = []
             for _st in range(0, _s, _c):
                 _en = min(_st + _c, _s)
+                if _ce_recompute:
+                    _parts.append(_checkpoint(_chunk_loss, _hs[_st:_en], labels[:, _st:_en], use_reentrant=False))
+                    continue
                 _lg = _F.linear(_hs[_st:_en], _w)
                 _parts.append(self.compute_language_model_loss(labels[:, _st:_en], _lg))
             loss = __import__('torch').cat(_parts, dim=1)

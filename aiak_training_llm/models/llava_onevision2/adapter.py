@@ -106,6 +106,16 @@ class Adapter(MegatronModule):
                 skip_weight_param_allocation=False,
             )
 
+        if self.adapter_type == "LINEAR":
+            # Transformer Engine tags every Linear weight as tensor-parallel
+            # (partition_dim 0), also with parallel_mode=None, but these weights are
+            # full copies on every TP rank.  Untag them so that the gradient norm used
+            # for clipping counts them once and Muon orthogonalizes the full matrix
+            # instead of TP stacked copies (whose update and lr scaling depend on TP).
+            for linear in (self.linear_fc1, self.linear_fc2):
+                linear.weight.tensor_model_parallel = False
+                linear.weight.partition_dim = -1
+
         if self.adapter_type == "TP_LINEAR" and not isinstance(self.linear_fc1, TEColumnParallelLinear):
             raise TypeError("ADAPTER_TYPE=TP_LINEAR requires linear_fc1 to be TEColumnParallelLinear.")
         if self.adapter_type == "TP_LINEAR" and not isinstance(self.linear_fc2, TERowParallelLinear):

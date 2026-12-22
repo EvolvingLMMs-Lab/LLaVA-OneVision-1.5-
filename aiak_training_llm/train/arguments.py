@@ -665,7 +665,11 @@ def _validata_extra_video_args(args):
 
 def _validata_extra_parallel_args(args):
     """Validate parallel arguments"""
-    if getattr(args, "vision_dp_balance", False) and args.overlap_grad_reduce:
+    if (
+        getattr(args, "vision_dp_balance", False)
+        and args.overlap_grad_reduce
+        and os.environ.get("OV_2_5_OPT_OVERLAP_GRAD") != "1"
+    ):
         # Its backward all_to_all runs on the DP group and must not interleave with bucketed async
         # DP grad reductions on the same group.
         args.vision_dp_balance = False

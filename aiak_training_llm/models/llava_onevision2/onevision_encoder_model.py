@@ -842,7 +842,15 @@ class OneVisionEncoderModel(VisionModule):
             Tensor of shape ``[total_tokens, 1, hidden]``.
         """
         if self.config.sequence_parallel:
-            x = tensor_parallel.gather_from_sequence_parallel_region(x)
+            # The adapter and the fusion into the language-model embeddings run
+            # replicated on every TP rank, so every rank already holds the full
+            # gradient of the gathered output.  The backward must therefore take
+            # this rank's slice of it (tensor_parallel_output_grad=False) instead
+            # of reduce-scattering, which would sum TP identical copies and scale
+            # every vision-tower gradient by the TP size.
+            x = tensor_parallel.gather_from_sequence_parallel_region(
+                x, tensor_parallel_output_grad=False
+            )
             if sp_pad_size > 0:
                 x = x[:total_tokens]
         return x
@@ -868,10 +876,13 @@ class OneVisionEncoderModel(VisionModule):
         host_thw = getattr(grid_thw, "_ov2_host", None) if opt_switches.flag("HOST_SYNC_FREE") else None
         if host_thw is not None and not _SCATTER_BEFORE_PATCH_EMBED and not self.config.sequence_parallel:
             return self._forward_host_meta(x, host_thw, patch_positions)
+        _gh = getattr(grid_thw, "_opt_host", None)
+        _use_hsf = _gh is not None or os.environ.get("OV_2_5_OPT_HOST_SYNC_FREE") == "1"
+        grid_rows = (_gh.tolist() if _gh is not None else grid_thw.tolist()) if _use_hsf else None
         if self.frame_windows_size > 0:
             expanded_grid_thw = []
-            for idx in range(len(grid_thw)):
-                t_val, h_val, w_val = grid_thw[idx].tolist()
+            _iter_rows = grid_rows if _use_hsf else (grid_thw[idx].tolist() for idx in range(len(grid_thw)))
+            for t_val, h_val, w_val in _iter_rows:
                 if t_val > self.frame_windows_size:
                     # Split t into chunks of frame_windows_size
                     num_full_windows = t_val // self.frame_windows_size
@@ -886,7 +897,13 @@ class OneVisionEncoderModel(VisionModule):
                 else:
                     expanded_grid_thw.append([t_val, h_val, w_val])
 
-            grid_thw = torch.tensor(expanded_grid_thw, dtype=torch.int64, device=grid_thw.device)
+            grid_thw = torch.tensor(
+                expanded_grid_thw,
+                dtype=torch.int64,
+                device="cpu" if _gh is not None else grid_thw.device,
+            )
+            if _use_hsf:
+                grid_rows = expanded_grid_thw
 
         # Record original token count before any padding/scatter.
         total_tokens = x.shape[0]
@@ -933,27 +950,35 @@ class OneVisionEncoderModel(VisionModule):
         if patch_positions is not None:
             # Use provided patch positions (already in block layout from task_encoder)
             # patch_positions is [total_patches, 3] with (t, h, w) per patch
+            if _use_hsf:
+                for t, h, w in grid_rows:
+                    tokens_per_sample.append(int(t) * int(h) * int(w))
+                all_rotary_pos_emb.append(
+                    self.video_rope.forward_from_positions(patch_positions[: sum(tokens_per_sample)])
+                )
+            else:
+                offset = 0
+                for i in range(batch_size):
+                    t, h, w = grid_thw[i]
+                    t, h, w = t.item(), h.item(), w.item()
+                    num_patches = t * h * w
+                    tokens_per_sample.append(num_patches)
 
-            offset = 0
-            for i in range(batch_size):
-                t, h, w = grid_thw[i]
-                t, h, w = t.item(), h.item(), w.item()
-                num_patches = t * h * w
-                tokens_per_sample.append(num_patches)
+                    # Extract this sample's positions (already in block layout)
+                    sample_positions = patch_positions[offset : offset + num_patches]
 
-                # Extract this sample's positions (already in block layout)
-                sample_positions = patch_positions[offset : offset + num_patches]
+                    # Compute RoPE directly from block-layout positions
+                    sample_freqs = self.video_rope.forward_from_positions(sample_positions)
+                    all_rotary_pos_emb.append(sample_freqs)
 
-                # Compute RoPE directly from block-layout positions
-                sample_freqs = self.video_rope.forward_from_positions(sample_positions)
-                all_rotary_pos_emb.append(sample_freqs)
-
-                offset += num_patches
+                    offset += num_patches
         else:
             # Generate positions from grid_thw (original behavior)
-            for i in range(batch_size):
-                t, h, w = grid_thw[i]
-                t, h, w = t.item(), h.item(), w.item()
+            _iter = grid_rows if _use_hsf else (
+                (grid_thw[i][0].item(), grid_thw[i][1].item(), grid_thw[i][2].item()) for i in range(batch_size)
+            )
+            for t, h, w in _iter:
+                t, h, w = int(t), int(h), int(w)
                 tokens_per_sample.append(t * h * w)
 
                 # Generate RoPE in row-major order (original 1x1 layout)
@@ -976,11 +1001,15 @@ class OneVisionEncoderModel(VisionModule):
             cumulative_length += int(length)
             cu_seqlens.append(cumulative_length)
 
-        cu_seqlens = torch.tensor(
-            cu_seqlens,
-            device=x.device,
-            dtype=grid_thw.dtype if torch.jit.is_tracing() else torch.int32,
-        )
+        if _gh is not None:
+            _cu = torch.tensor(cu_seqlens, dtype=torch.int32).pin_memory()
+            cu_seqlens = _cu.to(x.device, non_blocking=True)
+        else:
+            cu_seqlens = torch.tensor(
+                cu_seqlens,
+                device=x.device,
+                dtype=grid_thw.dtype if torch.jit.is_tracing() else torch.int32,
+            )
 
         if _SCATTER_BEFORE_PATCH_EMBED:
             # ── Optimized path (continued) ──────────────────────────────

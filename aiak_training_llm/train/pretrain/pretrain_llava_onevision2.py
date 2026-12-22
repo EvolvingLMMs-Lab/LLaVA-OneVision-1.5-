@@ -294,9 +294,128 @@ def _sample_state_token_alpha(
     return alpha
 
 
+_OV25_HOST_SYNC_FREE = os.environ.get("OV_2_5_OPT_HOST_SYNC_FREE") == "1"
+_OV25_DEFER_LOSS_REDUCE = os.environ.get("OV_2_5_OPT_DEFER_LOSS_REDUCE") == "1"
+_OV25_EXACT_LOG_LOSS = os.environ.get("OV_2_5_OPT_EXACT_LOG_LOSS") == "1"
+
+
+def _ov25_to_device_async(t):
+    """Host tensor -> current GPU without a host synchronization (pinned staging, non-blocking copy)."""
+    t = t.contiguous()
+    if not t.is_pinned():
+        t = t.pin_memory()
+    return t.to(torch.cuda.current_device(), non_blocking=True)
+
+
+def _get_batch_host_ov25(data_iterator, args):
+    """get_batch() with every decision taken on the host copy of the micro-batch (OV_2_5_OPT_HOST_SYNC_FREE=1).
+
+    Every tensor-parallel rank of a data-parallel replica reads the same packed sequence from its own loader (they
+    are built with the same worker configuration, so they yield the same sequences) instead of tensor-parallel rank 0
+    broadcasting it, so the flags, lengths and boundaries upstream reads back from the GPU (.item(), `in`, .cpu(),
+    the broadcast's size exchange) are known on the host. The GPU tensors are the same values, dtypes and shapes as
+    upstream's; host copies the model needs are attached to them (`_opt_host`)."""
+    data = next(data_iterator)
+    if isinstance(data.get("tokens"), torch.Tensor) and data["tokens"].dtype != torch.long:
+        print(f"[WARN] tokens dtype {data['tokens'].dtype} -> force cast to torch.long; "
+              f"shape={tuple(data['tokens'].shape)}")
+        data["tokens"] = data["tokens"].to(torch.long)
+    if isinstance(data.get("labels"), torch.Tensor) and data["labels"].dtype != torch.long:
+        data["labels"] = data["labels"].to(torch.long)
+
+    def move(key, dtype):
+        assert data[key].dtype == dtype, "{} has data type {} which is different than {}".format(
+            key, data[key].dtype, dtype)
+        return _ov25_to_device_async(data[key])
+
+    if getattr(args, "language_model_type", None) == "qwen3_5":
+        _img_tok, _vid_tok = 248056, 248057
+    else:
+        _img_tok, _vid_tok = image_token_id, video_token_id
+    tokens_h = data["tokens"]
+    labels_h = torch.roll(data["labels"], shifts=-1, dims=1)
+    tokens = move("tokens", torch.int64)
+    labels = move("labels", torch.int64)
+    assert data["attn_mask"].dtype == torch.bool
+    cu_h = data["cu_lengths"]
+    assert cu_h.dtype == torch.int32
+    max_h = data["max_lengths"]
+    assert max_h.dtype == torch.int32
+    cu_lengths = move("cu_lengths", torch.int32)
+
+    has_video = bool((tokens_h == _vid_tok).any())
+    has_image = bool((tokens_h == _img_tok).any())
+    thw = video_grid_thw = imgs = pixel_values_videos = patch_positions = None
+    if has_image:
+        imgs = move("imgs", torch.float32)
+        thw = move("image_grid_thw", torch.int32)
+        thw._opt_host = data["image_grid_thw"]
+        if data.get("patch_positions") is not None:
+            patch_positions = move("patch_positions", torch.int64)
+            patch_positions._opt_host = data["patch_positions"]
+    if has_video:
+        pixel_values_videos = move("pixel_values_videos", torch.float32)
+        video_grid_thw = move("video_grid_thw", torch.int32)
+
+    labels = torch.roll(labels, shifts=-1, dims=1)
+    loss_mask = (labels != -100).long()
+    assert cu_h.shape != torch.Size([1, 1]) and cu_h.shape[0] == 1, "OV_2_5_OPT_HOST_SYNC_FREE: packed micro-batches only"
+    cu_list = cu_h[0].tolist()
+    max_seqlen = int(max_h[0])
+    if args.sequence_parallel or args.context_parallel_size > 1:
+        phys_len = tokens_h.shape[1]
+        if cu_list[-1] < phys_len:
+            tail_len = phys_len - cu_list[-1]
+            cu_list.append(cu_list[-1] + tail_len)
+            max_seqlen = max(max_seqlen, tail_len)
+            loss_mask[:, -tail_len:] = 0
+
+    state_focal_alpha = None
+    if getattr(args, "state_token_focal_loss", False):
+        state_focal_alpha = _sample_state_token_alpha(
+            labels, loss_mask, cu_lengths, _state_token_ids(),
+            response_alpha_max=args.state_token_response_alpha_max,
+        )
+
+    if args.sequence_parallel:
+        tp_size = args.tensor_model_parallel_size
+        cp_size = args.context_parallel_size
+        padding_factor = tp_size * cp_size * 2 if cp_size > 1 else tp_size
+        seq_len = tokens.shape[1]
+        if seq_len % padding_factor != 0:
+            padded_len = (seq_len + padding_factor - 1) // padding_factor * padding_factor
+            pad_size = padded_len - seq_len
+            pad_token_id = getattr(args, "pad_token_id", 0)
+            tokens = F.pad(tokens, (0, pad_size), value=pad_token_id)
+            tokens_h = F.pad(tokens_h, (0, pad_size), value=pad_token_id)
+            labels = F.pad(labels, (0, pad_size), value=-100)
+            labels_h = F.pad(labels_h, (0, pad_size), value=-100)
+            loss_mask = F.pad(loss_mask, (0, pad_size))
+            if state_focal_alpha is not None:
+                state_focal_alpha = F.pad(state_focal_alpha, (0, pad_size))
+            cu_list.append(cu_list[-1] + pad_size)
+            max_seqlen = max(max_seqlen, pad_size)
+    cu_cpu = torch.tensor(cu_list, dtype=torch.int32)
+    cu_dev = _ov25_to_device_async(cu_cpu)
+    packed_seq_params = PackedSeqParams(
+        qkv_format="thd", cu_seqlens_q=cu_dev, cu_seqlens_kv=cu_dev,
+        max_seqlen_q=max_seqlen, max_seqlen_kv=max_seqlen,
+    )
+    packed_seq_params.cu_seqlens_cpu = cu_cpu
+    tokens._opt_host = tokens_h
+    labels._opt_host = labels_h
+    assert args.context_parallel_size == 1
+    return (
+        imgs, thw, pixel_values_videos, video_grid_thw, tokens, None, None, labels, loss_mask,
+        AttnMaskType.causal, packed_seq_params, patch_positions, state_focal_alpha,
+    )
+
+
 def get_batch(data_iterator):
     """Generate a batch"""
     args = get_args()
+    if _OV25_HOST_SYNC_FREE and data_iterator is not None:
+        return _get_batch_host_ov25(data_iterator, args)
     if (
         opt_switches.flag('HOST_SYNC_FREE')
         and data_iterator is not None
@@ -571,7 +690,17 @@ def loss_func(loss_mask: torch.Tensor, output_tensor: torch.Tensor, state_focal_
 
     is_log_step = ((args.curr_iteration + 1) % args.log_interval == 0)
 
-    if is_log_step:
+    if is_log_step and _OV25_DEFER_LOSS_REDUCE and torch.is_grad_enabled():
+        # OV_2_5_OPT_DEFER_LOSS_REDUCE=1: defer the DP all-reduces of logged loss and token count
+        # to flush_deferred_loss_reduce() after the last backward.
+        reporting_loss = loss.clone().detach()
+        loss_reduced_dict = {"lm loss": (reporting_loss[0], reporting_loss[1])}
+        input_tokens = None
+        if args.variable_seq_lengths:
+            num_input_tokens = output_tensor.shape[0] * output_tensor.shape[1]
+            input_tokens = torch.full((), num_input_tokens, dtype=torch.int, device=output_tensor.device)
+        _DEFERRED_LOSS_REDUCE.append((reporting_loss, input_tokens, loss_reduced_dict))
+    elif is_log_step:
         reporting_loss = loss.clone().detach()
         torch.distributed.all_reduce(reporting_loss, group=mpu.get_data_parallel_group())
         loss_reduced_dict = {"lm loss": (reporting_loss[0], reporting_loss[1])}
@@ -584,6 +713,11 @@ def loss_func(loss_mask: torch.Tensor, output_tensor: torch.Tensor, state_focal_
             # sum across all dp ranks
             torch.distributed.all_reduce(input_tokens, group=mpu.get_data_parallel_group())
             loss_reduced_dict["total_inputs"] = input_tokens.item() * args.context_parallel_size
+    elif _OV25_DEFER_LOSS_REDUCE and _OV25_EXACT_LOG_LOSS and torch.is_grad_enabled():
+        # OV_2_5_OPT_EXACT_LOG_LOSS=1 (logging only): report DP average on non-log steps too.
+        reporting_loss = loss.clone().detach()
+        loss_reduced_dict = {"lm loss": (reporting_loss[0], reporting_loss[1])}
+        _DEFERRED_LOSS_REDUCE.append((reporting_loss, None, loss_reduced_dict))
     else:
         loss_reduced_dict = {"lm loss": (loss[0].detach(), local_num_tokens)}
 

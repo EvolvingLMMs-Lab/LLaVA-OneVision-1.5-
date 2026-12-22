@@ -15,6 +15,8 @@ from megatron.core.transformer.transformer_layer import TransformerLayer, Transf
 
 from aiak_training_llm.models.custom.common.local_norm import LocalNorm
 from aiak_training_llm.models.llava_onevision2.adapter import AdapterSubmodules, get_adapter_type
+from aiak_training_llm.models.llava_onevision2 import fused_vit_rope_bf16 as _fused_vit_rope_bf16
+from aiak_training_llm.models.llava_onevision2 import vit_local_tp
 from aiak_training_llm.utils import opt_switches
 from aiak_training_llm.models.llava_onevision1_5.llava_onevision1_5_layer_spec import (
     get_qwen_layer_with_te_spec,
@@ -97,21 +99,69 @@ def apply_rotary_pos_emb_vision(t, freqs, config, cu_seqlens=None, rotary_interl
         _ROPE_CACHE[key] = (cos_, sin_)
         cs = (cos_, sin_)
     cos_, sin_ = cs
+    if _fused_vit_rope_bf16.ENABLED and _fused_vit_rope_bf16.usable(t, cos_, sin_):
+        return _fused_vit_rope_bf16.fused_vision_rope(t, cos_, sin_)
     return (t * cos_) + (rotate_half(t) * sin_)
+
+
+_VIT_CUDNN_ATTN = __import__("os").environ.get("OV_2_5_OPT_VIT_CUDNN_ATTN") == "1"
+_TE_ATTN_ENV = ("NVTE_FLASH_ATTN", "NVTE_FUSED_ATTN", "NVTE_UNFUSED_ATTN")
+
+
+class VitCudnnTEDotProductAttention(TEDotProductAttention):
+    """OV_2_5_OPT_VIT_CUDNN_ATTN=1: run the ViT's packed (THD, no mask, head_dim=64) attention on Transformer Engine's
+    FusedAttention (cuDNN) backend instead of flash-attn 2 while keeping the LM's attention backend untouched."""
+
+    def forward(self, *args, **kwargs):
+        import os
+        from transformer_engine.pytorch.attention.dot_product_attention import dot_product_attention as _dpa
+        saved = {k: os.environ.get(k) for k in _TE_ATTN_ENV}
+        try:
+            os.environ.update(NVTE_FLASH_ATTN="0", NVTE_FUSED_ATTN="1", NVTE_UNFUSED_ATTN="0")
+            _dpa._attention_backends["backend_selection_requires_update"] = True
+            try:
+                return super().forward(*args, **kwargs)
+            except ValueError as e:
+                if "No dot product attention backend" not in str(e):
+                    raise
+                for k, v in saved.items():
+                    if v is None:
+                        os.environ.pop(k, None)
+                    else:
+                        os.environ[k] = v
+                _dpa._attention_backends["backend_selection_requires_update"] = True
+                return super().forward(*args, **kwargs)
+        finally:
+            for k, v in saved.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+            _dpa._attention_backends["backend_selection_requires_update"] = True
 
 
 def get_vision_layer_with_spec() -> ModuleSpec:
     """Use this spec for an implementation using transformer, local or multi-accel engine."""
+    _local_tp = vit_local_tp.is_enabled()
+    _attn_cls = vit_local_tp.LocalTPVisionSelfAttention if _local_tp else SelfAttention
+    _col_cls = vit_local_tp.LocalTPLayerNormColLinear if _local_tp else TELayerNormColumnParallelLinear
+    _row_cls = vit_local_tp.LocalTPRowLinear if _local_tp else TERowParallelLinear
+    _core_attn_cls = TEDotProductAttention
+    if __import__("os").environ.get("OV_2_5_OPT_VIT_TRITON_ATTN") == "1":
+        from .vit_triton_attn_d64 import make_vit_triton_d64_attention_class
+        _core_attn_cls = make_vit_triton_d64_attention_class()
+    elif _VIT_CUDNN_ATTN:
+        _core_attn_cls = VitCudnnTEDotProductAttention
     return ModuleSpec(
         module=TransformerLayer,
         submodules=TransformerLayerSubmodules(
             self_attention=ModuleSpec(
-                module=SelfAttention,
+                module=_attn_cls,
                 params={"attn_mask_type": AttnMaskType.no_mask},
                 submodules=SelfAttentionSubmodules(
-                    linear_qkv=TELayerNormColumnParallelLinear,
-                    core_attention=TEDotProductAttention,
-                    linear_proj=TERowParallelLinear,
+                    linear_qkv=_col_cls,
+                    core_attention=_core_attn_cls,
+                    linear_proj=_row_cls,
                     apply_rotary_fn=apply_rotary_pos_emb_vision,
                 ),
             ),
@@ -119,8 +169,8 @@ def get_vision_layer_with_spec() -> ModuleSpec:
             mlp=ModuleSpec(
                 module=MLP,
                 submodules=MLPSubmodules(
-                    linear_fc1=TELayerNormColumnParallelLinear,
-                    linear_fc2=TERowParallelLinear,
+                    linear_fc1=_col_cls,
+                    linear_fc2=_row_cls,
                 ),
             ),
             mlp_bda=get_bias_dropout_add,

@@ -15,7 +15,27 @@ from aiak_training_llm.models.llava_onevision2.onevision_encoder_model import On
 from aiak_training_llm.models.qwen import QwenModel
 from aiak_training_llm.models.llava_onevision2.adapter import Adapter
 from aiak_training_llm.models.llava_onevision2 import vision_balance
+from aiak_training_llm.models.llava_onevision2 import vit_local_tp
 from aiak_training_llm.models.qwen_vl.utils import get_inputs_on_this_cp_rank
+
+
+def _host(t):
+    """The host copy of a GPU tensor attached by the host-sync-free get_batch (OV_2_5_OPT_HOST_SYNC_FREE), or None."""
+    return getattr(t, "_opt_host", None) if t is not None else None
+
+
+def _to_device_async(t, device=None):
+    """Host tensor -> GPU without a host synchronization (pinned staging, non-blocking copy)."""
+    t = t.contiguous()
+    if not t.is_pinned():
+        t = t.pin_memory()
+    return t.to(device if device is not None else torch.cuda.current_device(), non_blocking=True)
+
+
+def _with_host(t, host):
+    if host is not None:
+        t._opt_host = host
+    return t
 
 
 def vision_balance_group():
@@ -638,7 +658,9 @@ class LlavaOnevision2(MegatronModule):
         max_patches = int(os.environ.get("VISION_CHUNK_PATCHES", "0"))
         if max_patches <= 0 or image_grid_thw is None or image_grid_thw.shape[0] <= 1:
             return 0
-        n_patches = int((image_grid_thw[:, 0] * image_grid_thw[:, 1] * image_grid_thw[:, 2]).sum())
+        _g = _host(image_grid_thw)
+        _g = _g if _g is not None else image_grid_thw
+        n_patches = int((_g[:, 0] * _g[:, 1] * _g[:, 2]).sum())
         if n_patches != images.shape[0]:
             return 0
         if patch_positions is not None and patch_positions.shape[0] != images.shape[0]:
@@ -654,7 +676,9 @@ class LlavaOnevision2(MegatronModule):
         same inputs as the unchunked call; the chunk outputs are concatenated in order.
         An image larger than max_patches gets a chunk of its own.
         """
-        sizes = (image_grid_thw[:, 0] * image_grid_thw[:, 1] * image_grid_thw[:, 2]).tolist()
+        grid_h = _host(image_grid_thw)
+        _g = grid_h if grid_h is not None else image_grid_thw
+        sizes = (_g[:, 0] * _g[:, 1] * _g[:, 2]).tolist()
         merge = self.vision_model.spatial_merge_size ** 2
         outs = []
         img_start, patch_start = 0, 0
@@ -668,7 +692,7 @@ class LlavaOnevision2(MegatronModule):
                 continue
             emb = self._vision_adapter_maybe_ckpt(
                 images[patch_start:patch_start + n_patches],
-                image_grid_thw[img_start:img_end],
+                _with_host(image_grid_thw[img_start:img_end], grid_h[img_start:img_end] if grid_h is not None else None),
                 patch_positions[patch_start:patch_start + n_patches] if patch_positions is not None else None,
             )
             outs.append(emb[: n_patches // merge])  # drop per-chunk SP padding, if any
@@ -688,6 +712,15 @@ class LlavaOnevision2(MegatronModule):
         forward under no_grad, so with a grad-free input its output has no grad_fn and the tower
         would silently receive no gradient.
         """
+        if (vit_local_tp.is_enabled() and self.training and torch.is_grad_enabled()
+                and images.shape[0] > 0):
+            bwd_state = getattr(self, "_vit_local_tp_bwd_state", None)
+            if bwd_state is None:
+                bwd_state = [0]
+            return vit_local_tp.wrap_chunk_checkpoint(
+                lambda imgs: self._vision_adapter(imgs, image_grid_thw, patch_positions),
+                images, self.vision_model, bwd_state, grid_thw=image_grid_thw,
+            )
         if (os.environ.get("VISION_RECOMPUTE") == "1" and self.training and torch.is_grad_enabled()
                 and images.shape[0] > 0):
             from megatron.core import tensor_parallel as _tp
@@ -699,11 +732,19 @@ class LlavaOnevision2(MegatronModule):
 
     def _encode_local(self, images, image_grid_thw, patch_positions):
         """Vision tower + adapter on these images -> exactly n_patches // merge embeddings."""
-        vision_chunk = self._vision_chunk_patches(images, image_grid_thw, patch_positions)
-        if vision_chunk:
-            return self._encode_images_chunked(images, image_grid_thw, patch_positions, vision_chunk)
-        emb = self._vision_adapter_maybe_ckpt(images, image_grid_thw, patch_positions)
-        return emb[: images.shape[0] // self.vision_model.spatial_merge_size ** 2]
+        _local_tp = vit_local_tp.is_enabled()
+        if _local_tp:
+            self._vit_local_tp_bwd_state = [0]
+        try:
+            vision_chunk = self._vision_chunk_patches(images, image_grid_thw, patch_positions)
+            if vision_chunk:
+                return self._encode_images_chunked(images, image_grid_thw, patch_positions, vision_chunk)
+            emb = self._vision_adapter_maybe_ckpt(images, image_grid_thw, patch_positions)
+            return emb[: images.shape[0] // self.vision_model.spatial_merge_size ** 2]
+        finally:
+            if _local_tp:
+                self._vit_local_tp_bwd_state = None
+                vit_local_tp.release_vit_weights()
 
     def forward(
         self,
@@ -761,11 +802,16 @@ class LlavaOnevision2(MegatronModule):
                 _imgs, _grid, _pp, self._encode_local,
                 merge=_vm.spatial_merge_size ** 2, out_dim=self.config.hidden_size,
                 group=vision_balance_group(),
+                frame_windows_size=getattr(_vm, "frame_windows_size", 0),
             )
             if images is None:
                 balance_anchor, image_embeddings = image_embeddings, None
             else:
-                n_image_tokens = (input_ids == self.config.image_token_id).sum().item()
+                _ids_h = _host(input_ids)
+                if _ids_h is not None:
+                    n_image_tokens = int((_ids_h == self.config.image_token_id).sum())
+                else:
+                    n_image_tokens = (input_ids == self.config.image_token_id).sum().item()
                 if image_embeddings.shape[0] != n_image_tokens:
                     raise ValueError(f"Image features {image_embeddings.shape[0]} != image tokens {n_image_tokens}")
         elif self.add_encoder:
@@ -773,7 +819,7 @@ class LlavaOnevision2(MegatronModule):
                 _prof = __import__('os').environ.get('PROF_TAGS') == '1'
                 if _prof:
                     torch.cuda.synchronize(); _vt0 = __import__('time').perf_counter()
-                if __import__('os').environ.get('VISION_RECOMPUTE') == '1' and self.training:
+                if vit_local_tp.is_enabled() or (__import__('os').environ.get('VISION_RECOMPUTE') == '1' and self.training):
                     # per-chunk checkpointed tower + adapter (see _vision_adapter_maybe_ckpt)
                     image_embeddings = self._encode_local(images, image_grid_thw, patch_positions)
                 elif (vision_chunk := self._vision_chunk_patches(images, image_grid_thw, patch_positions)):
@@ -793,7 +839,11 @@ class LlavaOnevision2(MegatronModule):
 
                 n_image_tokens = getattr(input_ids, "_ov2_n_image_tokens", None)
                 if n_image_tokens is None:
-                    n_image_tokens = (input_ids == self.config.image_token_id).sum().item()
+                    _ids_h = _host(input_ids)
+                    if _ids_h is not None:
+                        n_image_tokens = int((_ids_h == self.config.image_token_id).sum())
+                    else:
+                        n_image_tokens = (input_ids == self.config.image_token_id).sum().item()
                 n_image_features = image_embeddings.shape[0]
                 if n_image_features > n_image_tokens:
                     # Trim any extra embeddings produced by ViT SP-padding tokens that
@@ -879,7 +929,12 @@ class LlavaOnevision2(MegatronModule):
                 if host_n_image_tokens is not None:
                     has_image_tokens = host_n_image_tokens > 0
                 else:
-                    has_image_tokens = self.config.image_token_id in input_ids
+                    _ids_h = _host(input_ids)
+                    has_image_tokens = (
+                        bool((_ids_h == self.config.image_token_id).any())
+                        if _ids_h is not None
+                        else self.config.image_token_id in input_ids
+                    )
                 if images is not None and has_image_tokens:
                     image_token_id = self.config.image_token_id
                     images_mask = (
@@ -952,19 +1007,31 @@ class LlavaOnevision2(MegatronModule):
                 # sequence length, matching the placeholder convention QwenModel
                 # / Qwen3_5RotaryEmbedding expect (SP gathers, CP-slice skipped in
                 # packed rope).
-                _mrope_pos = get_rope_index_packed(
-                    input_ids=input_ids,
-                    cu_seqlens=packed_seq_params.cu_seqlens_q,
-                    image_grid_thw=image_grid_thw,
-                    video_grid_thw=video_grid_thw,
-                    spatial_merge_size=getattr(self.config, "spatial_merge_size", 2),
-                    image_token_id=self.config.image_token_id,
-                    video_token_id=self.config.video_token_id,
-                    vision_start_token_id=getattr(self.config, "vision_start_token_id", 151652),
-                    tokens_per_second=getattr(self.config, "tokens_per_second", 2),
-                    patch_positions=patch_positions,
-                )
-                _mrope_pos = _mrope_pos.to(input_ids.device)
+                _host_rope = None
+                _ids_h, _pp_h = _host(input_ids), _host(patch_positions)
+                _cu_h = getattr(packed_seq_params, "cu_seqlens_cpu", None)
+                if _ids_h is not None and _pp_h is not None and _cu_h is not None:
+                    _ids1 = _ids_h[0] if _ids_h.dim() == 2 else _ids_h
+                    _host_rope = _rope_from_patch_positions(
+                        _ids1, _cu_h.long().tolist(), _pp_h, getattr(self.config, "spatial_merge_size", 2),
+                        self.config.image_token_id, self.config.video_token_id, "cpu", _ids1.shape[0],
+                    )
+                if _host_rope is not None:
+                    _mrope_pos = _to_device_async(_host_rope, input_ids.device)
+                else:
+                    _mrope_pos = get_rope_index_packed(
+                        input_ids=input_ids,
+                        cu_seqlens=packed_seq_params.cu_seqlens_q,
+                        image_grid_thw=image_grid_thw,
+                        video_grid_thw=video_grid_thw,
+                        spatial_merge_size=getattr(self.config, "spatial_merge_size", 2),
+                        image_token_id=self.config.image_token_id,
+                        video_token_id=self.config.video_token_id,
+                        vision_start_token_id=getattr(self.config, "vision_start_token_id", 151652),
+                        tokens_per_second=getattr(self.config, "tokens_per_second", 2),
+                        patch_positions=patch_positions,
+                    )
+                    _mrope_pos = _mrope_pos.to(input_ids.device)
             elif _has_vision and _simple and input_ids is not None:
                 _mrope_pos, _ = get_rope_index(
                     input_ids=input_ids,

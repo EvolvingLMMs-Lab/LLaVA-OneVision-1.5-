@@ -81,6 +81,13 @@ class ActivationFuncModule(MegatronModule):
                     self.activation_func_fp8_input_store,
                 )
         else:
+            if (
+                bias is not None
+                and self.bias_activation_func_impl is F.gelu
+                and __import__("os").environ.get("OV_2_5_OPT_VIT_FUSED_BIAS_GELU") == "1"
+            ):
+                from aiak_training_llm.models.llava_onevision2.vit_fused_bias_gelu import fused_bias_gelu_exact
+                return fused_bias_gelu_exact(intermediate, bias)
             if bias is not None:
                 intermediate = intermediate + bias
             intermediate = self.bias_activation_func_impl(intermediate)

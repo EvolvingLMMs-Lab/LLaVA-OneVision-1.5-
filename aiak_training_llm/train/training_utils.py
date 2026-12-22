@@ -540,9 +540,18 @@ def save_checkpoint_and_time(iteration, model, ema, optimizer, opt_param_schedul
     timers('interval-time', log_level=0).start(barrier=True)
 
 
+_OV25_HOST_SYNC_FREE = os.environ.get("OV_2_5_OPT_HOST_SYNC_FREE") == "1"
+
+
+def _constant_loss_scale(optimizer):
+    """True when no (underlying) optimizer has a grad scaler: the loss scale is then the constant 1.0."""
+    inner = getattr(optimizer, 'chained_optimizers', None) or [optimizer]
+    return all(getattr(o, 'grad_scaler', 'unknown') is None for o in inner)
+
+
 def _flush_deferred_loss_reduce():
-    """Data-parallel loss reductions deferred by the model's loss function (OV2_OPT_DEFER_LOSS_REDUCE)."""
-    if opt_switches.flag('DEFER_LOSS_REDUCE'):
+    """Data-parallel loss reductions deferred by the model's loss function (OV2_OPT_ or OV_2_5_OPT_DEFER_LOSS_REDUCE)."""
+    if opt_switches.flag('DEFER_LOSS_REDUCE') or os.environ.get('OV_2_5_OPT_DEFER_LOSS_REDUCE') == '1':
         from aiak_training_llm.train.pretrain import pretrain_llava_onevision2
         pretrain_llava_onevision2.flush_deferred_loss_reduce()
 
@@ -592,12 +601,21 @@ def train_step(forward_step_func, data_iterator, model, optimizer, opt_param_sch
 
     # when freezing sub-models we may have a mixture of successful and unsucessful ranks,
     # so we must gather across mp ranks
-    update_successful = logical_and_across_model_parallel_group(update_successful)
-    # grad_norm and num_zeros_in_grad will be None on ranks without trainable params,
-    # so we must gather across mp ranks
-    grad_norm = reduce_max_stat_across_model_parallel_group(grad_norm)
-    if args.log_num_zeros_in_grad:
-        num_zeros_in_grad = reduce_max_stat_across_model_parallel_group(num_zeros_in_grad)
+    if _OV25_HOST_SYNC_FREE:
+        # the same reductions over a gloo group: no synchronization with the GPU after the optimizer step
+        from aiak_training_llm.utils import host_groups as _hg
+        update_successful = _hg.logical_and_across_model_parallel_group(update_successful)
+        if not torch.is_tensor(grad_norm):  # OV_2_5_OPT_DEVICE_CLIP: already the global norm, kept on the device
+            grad_norm = _hg.reduce_max_stat_across_model_parallel_group(grad_norm)
+        if args.log_num_zeros_in_grad:
+            num_zeros_in_grad = _hg.reduce_max_stat_across_model_parallel_group(num_zeros_in_grad)
+    else:
+        update_successful = logical_and_across_model_parallel_group(update_successful)
+        # grad_norm and num_zeros_in_grad will be None on ranks without trainable params,
+        # so we must gather across mp ranks
+        grad_norm = reduce_max_stat_across_model_parallel_group(grad_norm)
+        if args.log_num_zeros_in_grad:
+            num_zeros_in_grad = reduce_max_stat_across_model_parallel_group(num_zeros_in_grad)
 
     # Vision momentum.
     if getattr(args, 'vision_pretraining', False) and args.vision_pretraining_type == "dino":
@@ -672,8 +690,12 @@ def training_log(loss_dict, total_loss_dict, learning_rate, decoupled_learning_r
     got_nan = False
     for key in loss_dict:
         if not skipped_iter:
-            total_loss_dict[key] = total_loss_dict.get(
-                key, torch.tensor([0.0], dtype=torch.float, device='cuda')) + loss_dict[key]
+            if _OV25_HOST_SYNC_FREE and key in total_loss_dict:
+                # the same sum, without building (and copying to the GPU) an unused default every iteration
+                total_loss_dict[key] = total_loss_dict[key] + loss_dict[key]
+            else:
+                total_loss_dict[key] = total_loss_dict.get(
+                    key, torch.tensor([0.0], dtype=torch.float, device='cuda')) + loss_dict[key]
         else:
             value = loss_dict[key].float().sum().item()
             is_nan = value == float('inf') or \
@@ -717,7 +739,11 @@ def training_log(loss_dict, total_loss_dict, learning_rate, decoupled_learning_r
     total_iterations = total_loss_dict[advanced_iters_key] + total_loss_dict[skipped_iters_key]
 
     # learning rate will be None on ranks without trainable params, so we must gather across mp ranks
-    learning_rate = reduce_max_stat_across_model_parallel_group(learning_rate)
+    if _OV25_HOST_SYNC_FREE:
+        from aiak_training_llm.utils import host_groups as _hg
+        learning_rate = _hg.reduce_max_stat_across_model_parallel_group(learning_rate)
+    else:
+        learning_rate = reduce_max_stat_across_model_parallel_group(learning_rate)
 
     # Tensorboard values.
     # Timer requires all the ranks to call.
@@ -983,7 +1009,7 @@ def train(forward_step_func, model, ema, optimizer, opt_param_scheduler,
         assert args.manual_gc_interval >= 0, 'Manual garbage collection interval should be laerger than or equal to 0.'
         gc.disable()
         gc.collect()
-        if opt_switches.flag('GC_SYNC'):
+        if opt_switches.flag('GC_SYNC') or os.environ.get("OV_2_5_OPT_MANUAL_GC"):
             # Objects alive at the start of training (model, optimizer, datasets, ...) never become garbage;
             # moving them to the permanent generation keeps the periodic collections below short.
             gc.freeze()
@@ -1081,7 +1107,8 @@ def train(forward_step_func, model, ema, optimizer, opt_param_scheduler,
         if args.log_detail and args.timing_log_level < 1 and (iteration + 1) % args.detail_log_interval == 0:
             timers.set_show_detail_log(True)
 
-        if (args.manual_gc and args.manual_gc_interval != 0 and opt_switches.flag('GC_SYNC')
+        if (args.manual_gc and args.manual_gc_interval != 0
+                and (opt_switches.flag('GC_SYNC') or os.environ.get("OV_2_5_OPT_MANUAL_GC"))
                 and iteration % args.manual_gc_interval == 0):
             # the same iteration on every rank: no rank is held up by another rank's collection
             gc.collect()
@@ -1148,7 +1175,14 @@ def train(forward_step_func, model, ema, optimizer, opt_param_scheduler,
 
         # Logging.
         if not optimizer.is_stub_optimizer:
-            loss_scale = optimizer.get_loss_scale().item()
+            if _OV25_HOST_SYNC_FREE and _constant_loss_scale(optimizer):
+                # no grad scaler: get_loss_scale() is the constant 1.0 tensor; read it once instead of
+                # synchronizing with the GPU (behind the optimizer step) every iteration
+                if not hasattr(optimizer, '_opt_loss_scale'):
+                    optimizer._opt_loss_scale = optimizer.get_loss_scale().item()
+                loss_scale = optimizer._opt_loss_scale
+            else:
+                loss_scale = optimizer.get_loss_scale().item()
         else:
             loss_scale = 1.0
         params_norm = None
