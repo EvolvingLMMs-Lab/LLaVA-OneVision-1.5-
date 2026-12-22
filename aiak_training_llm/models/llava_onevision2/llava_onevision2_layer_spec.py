@@ -111,6 +111,9 @@ def get_vision_layer_with_spec() -> ModuleSpec:
     _col_cls = vit_local_tp.LocalTPLayerNormColLinear if _local_tp else TELayerNormColumnParallelLinear
     _row_cls = vit_local_tp.LocalTPRowLinear if _local_tp else TERowParallelLinear
     _core_attn_cls = TEDotProductAttention
+    if __import__("os").environ.get("OV_2_5_OPT_VIT_TRITON_ATTN") == "1":
+        from .vit_triton_attn_d64 import make_vit_triton_d64_attention_class
+        _core_attn_cls = make_vit_triton_d64_attention_class()
     return ModuleSpec(
         module=TransformerLayer,
         submodules=TransformerLayerSubmodules(
