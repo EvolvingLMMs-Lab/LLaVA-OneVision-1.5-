@@ -116,6 +116,7 @@ python -m transformers_impl.merge_ov2 merge \
 |---|---|---|
 | `examples/llava_onevision2_5/quick_start/quick_start_ov25.sh` | **4B** (`llava-onevision2_5-4b`) | 单机 8 卡全模型 SFT + 流式 SBFL Demo（`TP4 PP1 DP2`、`--gdn-head-parallel`、Muon） |
 | `examples/llava_onevision2_5/quick_start/quick_start_ov25_9b.sh` | **9B** (`llava-onevision2_5-9b`) | 单机 8 卡 9B 全模型 SFT + 流式 SBFL Demo（`TP4 PP1 DP2`、`VISION_RECOMPUTE=1`、`--gdn-head-parallel`、Muon） |
+| `examples/llava_onevision2_5/quick_start/quick_start_ov25_35b_a3b.sh` | **35B-A3B** (`llava-onevision2_5-35b-a3b`) | 单机 8 卡 35B-A3B MoE Stage-3 SFT Demo（`TP1 EP8 DP8`、256 专家 top-8、Muon、102k packed） |
 | `examples/llava_onevision2_5/quick_start/ov25_stage_1_alignment_adapter_only.sh` | **4B** | s0 对齐 Demo：非 packed、仅 adapter、Adam、TP1、seq32k、GBS256 |
 | `examples/llava_onevision2_5/quick_start/ov25_stage_vit_adapter_packed_muon.sh` | **4B** | s1 续训 Demo：packed + Muon、`adapter vision_model`、TP1、GBS8 |
 | `examples/llava_onevision2_5/quick_start/ov25_packed64k_tp4_sp.sh` | **4B** | TP4 + SP + packed 64k Demo（GBS4） |
@@ -128,6 +129,10 @@ python -m transformers_impl.merge_ov2 merge \
 # 4B / 9B 全模型 + 流式 Demo（默认单机 8 卡，TP4 PP1 DP2）
 bash examples/llava_onevision2_5/quick_start/quick_start_ov25.sh
 bash examples/llava_onevision2_5/quick_start/quick_start_ov25_9b.sh
+
+# 开启 OV2.5 Blackwell 训练加速（OV_2_5_PRESET / OV_2_5_OPT_*，详见 docs/faster_training_ov25.md）
+OV_2_5_PRESET=ov25_4b bash examples/llava_onevision2_5/quick_start/quick_start_ov25.sh 4 1 131072 1 4
+OV_2_5_PRESET=ov25_35b_a3b bash examples/llava_onevision2_5/quick_start/quick_start_ov25_35b_a3b.sh
 
 # 多机训练时覆盖节点列表（首节点为 master）：
 LIST_IP="ip1 ip2 ..." bash examples/llava_onevision2_5/quick_start/ov25_stage_vit_adapter_packed_muon.sh

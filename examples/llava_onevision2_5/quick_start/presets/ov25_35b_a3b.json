@@ -1,0 +1,31 @@
+{
+  "_comment": "LLaVA-OneVision-2.5 35B-A3B MoE stage-3 Blackwell (sm100 / B200 & GB200) preset (examples/llava_onevision2_5/quick_start/quick_start_ov25_35b_a3b.sh): verified 2.53x benchmark / 2.55x 1,000-iter E2E on 8x B200 (17.42 -> 6.90 s/it; 16.55 -> 6.48 s/it, 1,000-iter loss/grad parity, peak HBM 141.2 vs 146.1 GiB). All switches are opt-in under OV_2_5_OPT_*.",
+  "environment": {
+    "OV_2_5_OPT_FUSED_VIT_ROPE": "1",
+    "OV_2_5_OPT_VIT_CUDNN_ATTN": "1",
+    "OV_2_5_OPT_MUON_FAST": "1",
+    "OV_2_5_OPT_MUON_A2A": "1",
+    "OV_2_5_OPT_MUON_LEAN": "1",
+    "OV_2_5_OPT_HOST_SYNC_FREE": "1",
+    "OV_2_5_OPT_DEFER_LOSS_REDUCE": "1",
+    "OV_2_5_OPT_FLA_FIXED_NB": "1",
+    "OV_2_5_OPT_DEVICE_CLIP": "1",
+    "OV_2_5_OPT_FUSED_RMSNORM": "1",
+    "OV_2_5_OPT_MOE_SYNC_FREE_SELECT": "1",
+    "OV_2_5_OPT_MOE_GATHER_FUSION": "1",
+    "OV_2_5_OPT_MOE_FAST_TOPK": "1",
+    "OV_2_5_OPT_CE_INT32_CHUNKS": "1",
+    "OV_2_5_OPT_QUACK_CE": "1",
+    "OV_2_5_OPT_VISION_BALANCE": "1",
+    "OV_2_5_OPT_VISION_BALANCE_QUAD": "1",
+    "OV_2_5_OPT_VISION_EXPAND_FRAMES": "1",
+    "OV_2_5_OPT_VIT_FUSED_BIAS_GELU": "1",
+    "OV_2_5_OPT_LM_TRITON_ATTN": "1",
+    "OV_2_5_OPT_LM_ATTN_DKDV_SPLIT": "1",
+    "OV_2_5_OPT_CACHE_LM_ATTN_FWD": "1",
+    "OV_2_5_OPT_LM_ATTN_DP_BALANCE": "1",
+    "OV_2_5_OPT_FLA_SM100_TUNED": "1",
+    "OV_2_5_OPT_GDN_FUSED_LAYOUT": "1",
+    "OV_2_5_OPT_CACHE_GDN_FWD": "1"
+  }
+}
