@@ -605,6 +605,35 @@ def make_lm_triton_d256_attention_class():
                 scale = getattr(self, "softmax_scale", None)
                 if scale is None:
                     scale = 1.0 / math.sqrt(256)
+                if (
+                    os.environ.get("OV_2_5_OPT_LM_ATTN_DP_BALANCE") == "1"
+                    and query.shape[1] == 16
+                    and key.shape[1] == 2
+                ):
+                    from aiak_training_llm.models.qwen3_5.lm_attn_balance import (
+                        get_lm_attn_balance_plan,
+                        balanced_lm_attn_fwd_raw,
+                        _BalancedLmAttnCachedFn,
+                        _BalancedLmAttnFn,
+                    )
+                    plan = get_lm_attn_balance_plan(packed_seq_params, query.shape[0], query.device)
+                    if plan is not None:
+                        if os.environ.get("OV_2_5_OPT_CACHE_LM_ATTN_FWD") == "1" and self.training:
+                            if not torch.is_grad_enabled():
+                                o_loc, o_r, lse_r, cu_r = balanced_lm_attn_fwd_raw(query, key, value, plan, scale)
+                                self._cached_lm_attn_bal = (o_r.detach(), lse_r.detach(), cu_r, plan)
+                                return o_loc.reshape(o_loc.shape[0], -1)
+                            cached_b = getattr(self, "_cached_lm_attn_bal", None)
+                            if cached_b is not None:
+                                self._cached_lm_attn_bal = None
+                                o_r, lse_r, cu_r, plan_c = cached_b
+                                if plan_c.T_local == query.shape[0]:
+                                    out = _BalancedLmAttnCachedFn.apply(
+                                        query, key, value, o_r.detach(), lse_r.detach(), cu_r, plan_c, scale,
+                                    )
+                                    return out.reshape(out.shape[0], -1)
+                        out = _BalancedLmAttnFn.apply(query, key, value, plan, scale)
+                        return out.reshape(out.shape[0], -1)
                 if os.environ.get("OV_2_5_OPT_CACHE_LM_ATTN_FWD") == "1" and self.training:
                     if not torch.is_grad_enabled():
                         # Forward pass inside activation checkpoint: compute and stash (o, lse).

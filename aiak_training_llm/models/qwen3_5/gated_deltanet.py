@@ -79,6 +79,9 @@ except ImportError:
     HAVE_FLA = False
 
 
+_CACHE_GDN_FWD = __import__("os").environ.get("OV_2_5_OPT_CACHE_GDN_FWD") == "1"
+
+
 @dataclass
 class GatedDeltaNetSubmodules:
     """
@@ -315,18 +318,25 @@ class GatedDeltaNet(HuggingFaceModule):
             )[0]
             query, key, value = gdn_unpack_conv_qkv(conv_out, self.num_key_heads)
             g, beta = gdn_gate_beta(projected_states_ba, self.A_log, self.dt_bias, self.num_value_heads)
-            core_attn_out, _ = chunk_gated_delta_rule(
-                query,
-                key,
-                value,
-                g=g,
-                beta=beta,
-                initial_state=None,
-                output_final_state=False,
-                use_qk_l2norm_in_kernel=self.use_qk_l2norm,
-                cu_seqlens=cu_seqlens,
-                cu_seqlens_cpu=cu_seqlens_cpu,
-            )
+            if _CACHE_GDN_FWD and self.training:
+                from .gdn_fwd_cache import cached_chunk_gated_delta_rule
+                core_attn_out = cached_chunk_gated_delta_rule(
+                    self, query, key, value, g, beta,
+                    self.use_qk_l2norm, cu_seqlens, cu_seqlens_cpu, chunk_gated_delta_rule,
+                )
+            else:
+                core_attn_out, _ = chunk_gated_delta_rule(
+                    query,
+                    key,
+                    value,
+                    g=g,
+                    beta=beta,
+                    initial_state=None,
+                    output_final_state=False,
+                    use_qk_l2norm_in_kernel=self.use_qk_l2norm,
+                    cu_seqlens=cu_seqlens,
+                    cu_seqlens_cpu=cu_seqlens_cpu,
+                )
             z_shape_og = z.shape
             norm_out = self.out_norm(
                 core_attn_out.reshape(-1, core_attn_out.shape[-1]),
@@ -383,18 +393,25 @@ class GatedDeltaNet(HuggingFaceModule):
         nvtx_range_pop(suffix="g_and_beta")
 
         nvtx_range_push(suffix="gated_delta_rule")
-        core_attn_out, _ = chunk_gated_delta_rule(
-            query,
-            key,
-            value,
-            g=g,
-            beta=beta,
-            initial_state=None,
-            output_final_state=False,
-            use_qk_l2norm_in_kernel=self.use_qk_l2norm,
-            cu_seqlens=cu_seqlens,
-            cu_seqlens_cpu=cu_seqlens_cpu,
-        )
+        if _CACHE_GDN_FWD and self.training:
+            from .gdn_fwd_cache import cached_chunk_gated_delta_rule
+            core_attn_out = cached_chunk_gated_delta_rule(
+                self, query, key, value, g, beta,
+                self.use_qk_l2norm, cu_seqlens, cu_seqlens_cpu, chunk_gated_delta_rule,
+            )
+        else:
+            core_attn_out, _ = chunk_gated_delta_rule(
+                query,
+                key,
+                value,
+                g=g,
+                beta=beta,
+                initial_state=None,
+                output_final_state=False,
+                use_qk_l2norm_in_kernel=self.use_qk_l2norm,
+                cu_seqlens=cu_seqlens,
+                cu_seqlens_cpu=cu_seqlens_cpu,
+            )
         nvtx_range_pop(suffix="gated_delta_rule")
 
         # RMSNorm
