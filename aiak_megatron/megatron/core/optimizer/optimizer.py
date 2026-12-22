@@ -194,6 +194,8 @@ class MegatronOptimizer(ABC):
 
     def clip_grad_norm(self, clip_grad: float) -> float:
         """Compute and return grad norm, also clip grads."""
+        if __import__('os').environ.get('OV_2_5_OPT_DEVICE_CLIP') == '1':
+            return self._clip_grad_norm_on_device(clip_grad)
         params = self.get_parameters()
         if params:
             grads_for_norm = self.get_main_grads_for_grad_norm()
@@ -211,6 +213,37 @@ class MegatronOptimizer(ABC):
                 self.config.use_precision_aware_optimizer_no_fp8_or_ds_fp8
             )
         return grad_norm
+
+    def _clip_grad_norm_on_device(self, clip_grad: float):
+        """OV_2_5_OPT_DEVICE_CLIP=1: upstream's L2 gradient norm and clipping (get_grad_norm_fp32 with norm type 2,
+        clip_grad_by_total_norm_fp32) without reading the norm back to the host: the sum of squares is all-reduced
+        as before, its square root and the clip coefficient max_norm / (norm + 1e-6) are computed in fp64 on the
+        device, and the gradients are multiplied by the coefficient converted to fp32 when it is below 1 (by 1.0,
+        an identity, otherwise). Returns the norm as a 0-dim fp64 CUDA tensor (read by logging only)."""
+        from .clip_grads import multi_tensor_applier, l2_norm_impl
+        params = self.get_parameters()
+        grads_for_norm = self.get_main_grads_for_grad_norm() if params else []
+        dummy_overflow_buf = torch.zeros([1], dtype=torch.int, device='cuda')
+        if grads_for_norm:
+            grad_norm, _ = multi_tensor_applier(l2_norm_impl, dummy_overflow_buf, [grads_for_norm], False)
+        else:
+            grad_norm = torch.zeros([1], dtype=torch.float, device='cuda')
+        total_norm = grad_norm ** 2.0
+        torch.distributed.all_reduce(
+            total_norm, op=torch.distributed.ReduceOp.SUM, group=self.get_grad_stats_parallel_group()
+        )
+        norm = total_norm.double().sqrt().reshape(())
+        if params:
+            grads = []
+            for param in params:
+                if param.grad is not None:
+                    assert param.grad.type() == 'torch.cuda.FloatTensor'
+                    grads.append(param.grad.detach())
+            coeff = clip_grad / (norm + 1.0e-6)
+            scale = torch.where(coeff < 1.0, coeff, torch.ones_like(coeff)).float()
+            if grads:
+                torch._foreach_mul_(grads, scale)
+        return norm
 
     def count_zeros(self) -> float:
         """Count number of zeros in model's gradients."""

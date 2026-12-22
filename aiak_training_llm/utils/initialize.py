@@ -47,6 +47,10 @@ def parse_arguments(
 ):
     """Parse arguments."""
     args = parse_args(extra_args_provider, ignore_unknown_args)
+
+    # OV2.5 opt-in argument-level performance switches (OV_2_5_OPT_*).
+    from .opt_switches_ov25 import apply_arg_switches
+    apply_arg_switches(args)
     
     # Prep for checkpoint conversion.
     if args.ckpt_convert_format is not None:

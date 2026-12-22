@@ -63,6 +63,13 @@ try:
     from fla.ops.gated_delta_rule import chunk_gated_delta_rule
 
     HAVE_FLA = True
+    if __import__("os").environ.get("OV_2_5_OPT_HOST_SYNC_FREE") == "1":
+        from .fla_patches import apply_host_sync_free as _apply_hsf
+        print(f"[OV_2_5_OPT_HOST_SYNC_FREE] non-blocking prepare_chunk_indices in {_apply_hsf()} fla modules", flush=True)
+    if __import__("os").environ.get("OV_2_5_OPT_FLA_FIXED_NB") == "1":
+        from .fla_patches import apply as _apply_fla_patches
+        _patched = _apply_fla_patches()
+        print(f"[OV_2_5_OPT_FLA_FIXED_NB] fixed NB for {len(_patched)} fla kernels", flush=True)
 except ImportError:
     FusedRMSNormGated = None
     causal_conv1d = None
