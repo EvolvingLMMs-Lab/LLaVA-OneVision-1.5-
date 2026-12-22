@@ -138,6 +138,11 @@ def get_qwen3_5_transformer_layer_spec(config, vp_stage=None):
             layer_spec.submodules.self_attention.submodules.linear_qkv = TEColumnParallelLinear
             layer_spec.submodules.self_attention.module = Qwen3NextSelfAttention
             layer_spec.submodules.self_attention.params = {"attn_mask_type": AttnMaskType.causal}
+            if __import__("os").environ.get("OV_2_5_OPT_LM_TRITON_ATTN") == "1":
+                from .fused_lm_attn_d256 import make_lm_triton_d256_attention_class
+                layer_spec.submodules.self_attention.submodules.core_attention = (
+                    make_lm_triton_d256_attention_class()
+                )
             # Cos/sin-cached RoPE wrapper for the unfused path. When
             # apply_rope_fusion=True (default for Qwen3.5 LLM backbone),
             # the wrapper just delegates to the mcore fused kernel; when
