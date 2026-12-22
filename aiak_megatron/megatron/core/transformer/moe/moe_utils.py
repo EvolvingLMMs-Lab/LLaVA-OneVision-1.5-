@@ -215,6 +215,37 @@ class MoEAuxLossAutoScaler(torch.autograd.Function):
         MoEAuxLossAutoScaler.main_loss_backward_scale = scale
 
 
+# OV_2_5_OPT_MOE_SYNC_FREE_SELECT=1: the unfused dropless permute / unpermute select their indices with
+# torch.nonzero_static (size = num_tokens * topk, known on the host) instead of masked_select, whose nonzero has to read
+# the output size back to the host: two host synchronizations fewer per MoE layer and pass (forward, recompute), the
+# same indices in the same order, the same token gather, and the probs gradient through the same masked_scatter_ as
+# masked_select's backward (bitwise the same).
+_SYNC_FREE_SELECT = __import__("os").environ.get("OV_2_5_OPT_MOE_SYNC_FREE_SELECT") == "1"
+from megatron.core.transformer.moe import fused_moe_gather as _fused_moe_gather  # noqa: E402
+
+
+def _static_true_positions(mask_2d: torch.Tensor, count: int) -> torch.Tensor:
+    """Flat row-major positions of the True entries of a contiguous bool mask (exactly `count` of them)."""
+    return torch.nonzero_static(mask_2d.reshape(-1), size=count).reshape(-1)
+
+
+class _MaskedSelectStatic(torch.autograd.Function):
+    """masked_select(input, mask) for a contiguous input / mask of the same shape whose True positions `flat` are
+    already known: the same values in the same order; backward as masked_select's (zeros.masked_scatter_)."""
+
+    @staticmethod
+    def forward(ctx, inp, mask, flat):
+        ctx.save_for_backward(mask)
+        ctx.inp_meta = (inp.shape, inp.dtype, inp.device)
+        return inp.reshape(-1).index_select(0, flat)
+
+    @staticmethod
+    def backward(ctx, grad):
+        (mask,) = ctx.saved_tensors
+        shape, dtype, device = ctx.inp_meta
+        return torch.zeros(shape, dtype=dtype, device=device).masked_scatter_(mask, grad), None, None
+
+
 def permute(
     tokens,
     routing_map,
@@ -264,11 +295,22 @@ def permute(
         # mask [num_tokens, num_experts] -> [num_experts, num_tokens]
         routing_map = routing_map.bool().T.contiguous()
 
-        # Create a dense expert-to-token mapping from the sparse token-to-expert mapping
-        token_indices = (
-            torch.arange(num_tokens, device=routing_map.device).unsqueeze(0).expand(num_experts, -1)
-        )
-        sorted_indices = token_indices.masked_select(routing_map)
+        if _SYNC_FREE_SELECT and isinstance(num_out_tokens, int):
+            # token index of the k-th True of the [num_experts, num_tokens] map (row-major) = flat position % tokens
+            sorted_indices = _static_true_positions(routing_map, num_out_tokens).remainder(num_tokens)
+            if (_fused_moe_gather.ENABLED and _fused_moe_gather.usable(tokens) and num_tokens
+                    and num_out_tokens % num_tokens == 0):
+                # OV_2_5_OPT_MOE_GATHER_FUSION: the same gather, a gather-sum backward (fused_moe_gather.py)
+                inv = _fused_moe_gather.inverse_positions(sorted_indices, num_tokens, num_out_tokens // num_tokens)
+                permuted_input = _fused_moe_gather.GatherPermute.apply(tokens, sorted_indices, inv)
+                sorted_indices._moe_inv = inv
+                return permuted_input, sorted_indices
+        else:
+            # Create a dense expert-to-token mapping from the sparse token-to-expert mapping
+            token_indices = (
+                torch.arange(num_tokens, device=routing_map.device).unsqueeze(0).expand(num_experts, -1)
+            )
+            sorted_indices = token_indices.masked_select(routing_map)
 
     # use the mapping to permute the tokens
     permuted_input = tokens.index_select(0, sorted_indices)
@@ -334,6 +376,15 @@ def unpermute(
 
             # get probs from indices
             permuted_probs = probs_T_1D.index_select(0, indices_1D)
+        elif _SYNC_FREE_SELECT:
+            mask_t = routing_map.T.contiguous()
+            flat = _static_true_positions(mask_t, sorted_indices.numel())
+            permuted_probs = _MaskedSelectStatic.apply(probs.T.contiguous(), mask_t, flat)
+            inv = getattr(sorted_indices, "_moe_inv", None)
+            if (inv is not None and _fused_moe_gather.usable(permuted_tokens)
+                    and permuted_probs.dtype == permuted_tokens.dtype):
+                return _fused_moe_gather.GatherUnpermute.apply(
+                    permuted_tokens, permuted_probs, sorted_indices, inv, tuple(restore_shape))
         else:
             permuted_probs = probs.T.contiguous().masked_select(routing_map.T.contiguous())
         permuted_tokens = permuted_tokens * permuted_probs.unsqueeze(-1)
@@ -502,6 +553,20 @@ def topk_softmax_with_capacity(
     """
     assert logits.dim() == 2, f"Expected 2D logits [num_tokens, num_experts], got {logits.dim()}."
     num_tokens, num_experts = logits.shape
+
+    if (
+        __import__("os").environ.get("OV_2_5_OPT_MOE_FAST_TOPK") == "1"
+        and logits.is_cuda
+        and num_experts == 256
+        and topk == 8
+        and capacity_factor is None
+        and score_function == "softmax"
+        and not num_groups
+        and not group_topk
+        and expert_bias is None
+    ):
+        from megatron.core.transformer.moe.moe_fast_topk import fast_topk256_k8_softmax
+        return fast_topk256_k8_softmax(logits, ori_dtype, use_pre_softmax, scaling_factor)
 
     def compute_topk(scores, topk, num_groups=None, group_topk=None):
         if group_topk:
