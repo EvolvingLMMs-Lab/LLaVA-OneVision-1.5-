@@ -1,11 +1,11 @@
 {
   "owner": "EvolvingLMMs-Lab",
   "repo": "LLaVA-OneVision-2.5",
-  "generated_at": "2026-12-21T16:26:24.025414+00:00",
+  "generated_at": "2026-12-22T07:42:24.734833+00:00",
   "contributors": [
     {
       "login": "anxiangsir",
-      "contributions": 210,
+      "contributions": 211,
       "avatar_url": "https://avatars.githubusercontent.com/u/31175974?v=4",
       "weekly_activity": [
         {
@@ -414,7 +414,7 @@
     },
     {
       "login": "yiyexy",
-      "contributions": 182,
+      "contributions": 186,
       "avatar_url": "https://avatars.githubusercontent.com/u/35927125?v=4",
       "weekly_activity": [
         {
@@ -815,9 +815,9 @@
         },
         {
           "week": "2026-12-20",
-          "commits": 0,
-          "additions": 0,
-          "deletions": 0
+          "commits": 3,
+          "additions": 2992,
+          "deletions": 2671
         }
       ]
     },
@@ -13761,6 +13761,16 @@
       "login": "idootop",
       "starred_at": "2026-12-21T02:02:40Z",
       "avatar_url": "https://avatars.githubusercontent.com/u/35302658?v=4"
+    },
+    {
+      "login": "leon-cas",
+      "starred_at": "2026-12-22T06:56:43Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/5744496?v=4"
+    },
+    {
+      "login": "boice-girl",
+      "starred_at": "2026-12-22T07:42:14Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/24286528?v=4"
     }
   ]
 }
