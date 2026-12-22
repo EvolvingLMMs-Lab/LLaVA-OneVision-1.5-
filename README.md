@@ -11,7 +11,7 @@
 > 🌟 The core work on this project is led by [Glint Lab](https://www.glint-mvt.com).
 
 <p>
-🤗 <samp><b>2.5</b></samp> <a href="https://huggingface.co/collections/lmms-lab-encoder/llava-onevision-25-6b27bbad092425b27f7ead22">Models</a> · <a href="https://huggingface.co/datasets/mvp-lab/LLaVA-OneVision-2.5-Streaming-Data">Datasets</a> · <a href="https://evolvinglmms-lab.github.io/LLaVA-OneVision-2.5/">Technical Report</a> · <a href="https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5">Code</a> · <a href="https://evolvinglmms-lab.github.io/LLaVA-OneVision-2.5/">HomePage</a> · <a href="asset/xiaohongshu_group.jpeg">Xiaohongshu Group</a><br>
+🤗 <samp><b>2.5</b></samp> <a href="https://huggingface.co/collections/lmms-lab-encoder/llava-onevision-25-6b27bbad092425b27f7ead22">Models</a> · <a href="https://huggingface.co/datasets/mvp-lab/LLaVA-OneVision-2.5-Streaming-Data">Datasets</a> · <a href="paper/LLaVA-OneVision-2.5_Towards_Codec-Native_Full-Frame-Rate_Streaming_Intelligence.pdf">Technical Report</a> · <a href="https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5">Code</a> · <a href="https://evolvinglmms-lab.github.io/LLaVA-OneVision-2.5/">HomePage</a> · <a href="asset/xiaohongshu_group.jpeg">Xiaohongshu Group</a><br>
 🤗 <samp><b>2.0</b></samp> <a href="https://huggingface.co/lmms-lab-encoder/LLaVA-OneVision-2-8B-Instruct">Models</a> · <a href="https://huggingface.co/datasets/mvp-lab/LLaVA-OneVision-2-Data">Datasets</a> · <a href="https://arxiv.org/pdf/2605.25979">Technical Report</a> · <a href="https://evolvinglmms-lab.github.io/LLaVA-OneVision-2.5/">HomePage</a> · <a href="https://huggingface.co/spaces/FeilongTang/OneVision-Encoder-Codec-View">Codec&nbsp;Playground</a> · <a href="https://docs.vllm.ai/en/latest/api/vllm/model_executor/models/llava_onevision2/">vLLM</a> · <a href="https://discord.gg/PmdGHMFNP">Discord</a><br>
 🤗 <samp><b>1.5</b></samp> <a href="https://huggingface.co/collections/lmms-lab/llava-onevision-15-68d385fe73b50bd22de23713">Models</a> · <a href="https://huggingface.co/collections/lmms-lab/llava-onevision-15-68d385fe73b50bd22de23713">Datasets</a> · <a href="https://arxiv.org/abs/2509.23661">Technical Report</a> · <a href="https://docs.nvidia.com/nemo/automodel/nightly/model-coverage/vlm/lmms-lab/llava-onevision.html">NeMo</a> · <a href="https://discord.gg/PmdGHMFNP">Discord</a>
 </p>
@@ -19,7 +19,7 @@
 ---
 
 ## NEWS
-- 2026-12-20: Released the LLaVA-OneVision-2.5 technical report, models, and training code.
+- 2026-12-20: Released the LLaVA-OneVision-2.5 [Technical Report](paper/LLaVA-OneVision-2.5_Towards_Codec-Native_Full-Frame-Rate_Streaming_Intelligence.pdf), models, and training code.
 - 2026-11-05: Thanks to [ResearchBoost-Agent](https://github.com/DAGroup-PKU/ResearchBoost-Agent) for making [LLaVA-OneVision-2-4B](examples/llava_onevision2/quick_start_4b/quick_start.sh) SFT 2.2–3.0× faster! See [Training Acceleration](#training-acceleration) for details.
 - 2026-04-30: Released LLaVA-OneVision-2 — next-generation multimodal model, with new [LLaVA-OneVision-2-VideoCaption](#datasets) and [LLaVA-OneVision-2-Spatial](#datasets) datasets.
 - 2026-02-10: Released [OneVision-Encoder](https://huggingface.co/collections/lmms-lab-encoder/onevision-encoder-6978aeb2bbe1aa13fad12d4c) — codec-aligned vision encoders, with [Technical Report](https://arxiv.org/abs/2602.08683).
