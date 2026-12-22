@@ -842,7 +842,15 @@ class OneVisionEncoderModel(VisionModule):
             Tensor of shape ``[total_tokens, 1, hidden]``.
         """
         if self.config.sequence_parallel:
-            x = tensor_parallel.gather_from_sequence_parallel_region(x)
+            # The adapter and the fusion into the language-model embeddings run
+            # replicated on every TP rank, so every rank already holds the full
+            # gradient of the gathered output.  The backward must therefore take
+            # this rank's slice of it (tensor_parallel_output_grad=False) instead
+            # of reduce-scattering, which would sum TP identical copies and scale
+            # every vision-tower gradient by the TP size.
+            x = tensor_parallel.gather_from_sequence_parallel_region(
+                x, tensor_parallel_output_grad=False
+            )
             if sp_pad_size > 0:
                 x = x[:total_tokens]
         return x
