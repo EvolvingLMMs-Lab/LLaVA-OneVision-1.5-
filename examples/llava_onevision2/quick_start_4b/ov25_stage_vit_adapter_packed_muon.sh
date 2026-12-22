@@ -25,7 +25,7 @@ TP="${1:-1}"
 PP="${2:-1}"
 SEQ_LEN="${3:-32000}"
 MBS="${4:-1}"
-GBS="${5:-8}"   # 6 nodes x8 = DP48 @ TP1 (1 microbatch/DP)
+GBS="${5:-8}"    # single-node demo: 1 node x8 = DP8 @ TP1 (1 microbatch/DP)
 TRAINABLE="${TRAINABLE:-adapter vision_model}"
 # Activation recompute: none | full | block:<N>. Measured on 6xA800 GBS48:
 # none OOMs (GatedDeltaNet qkvz/chunk intermediates too big even with frozen
@@ -52,14 +52,14 @@ CHECKPOINT_PATH=${CHECKPOINT_PATH:-"./checkpoints/ov25_stage_1_alignment_adapter
 
 export OFFLINE_PACKING_BMR=1
 export OFFLINE_PACKED_DATA=1
+export MROPE_PACKED_FIX=1
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export CUDA_DEVICE_MAX_CONNECTIONS=1
 
 if [[ -n "${LIST_IP:-}" ]]; then
     read -ra list_ip <<< "$LIST_IP"
 else
-    # declare -a list_ip=( "192.0.2.11" "192.0.2.12" "192.0.2.13" "192.0.2.14" "192.0.2.15" "192.0.2.16" )
-    declare -a list_ip=(localhost)
+    declare -a list_ip=( "localhost" )
 fi
 
 CURRENT_IP=$(hostname -I | awk '{print $1}')

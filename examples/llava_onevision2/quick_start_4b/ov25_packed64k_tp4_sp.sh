@@ -39,7 +39,7 @@ TP="${1:-4}"
 PP="${2:-1}"
 SEQ_LEN="${3:-65536}"
 MBS="${4:-1}"
-GBS="${5:-32}"
+GBS="${5:-4}"    # single-node demo: 8 GPUs / TP4 = DP2, 2 microbatches/DP
 TRAINABLE="${TRAINABLE:-adapter}"
 TOTAL_SAMPLES="${TOTAL_SAMPLES:-350100}"
 EPOCHS="${EPOCHS:-1}"
@@ -56,6 +56,7 @@ CHECKPOINT_PATH=${CHECKPOINT_PATH:-"/models/llava_onevision2_5_4b_p16m3_mcore_tp
 
 export OFFLINE_PACKING_BMR=1
 export OFFLINE_PACKED_DATA=1
+export MROPE_PACKED_FIX=1
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export CUDA_DEVICE_MAX_CONNECTIONS=1
 

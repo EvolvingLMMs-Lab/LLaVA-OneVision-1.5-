@@ -40,15 +40,15 @@ AIAK_MAGATRON_PATH="${AIAK_MAGATRON_PATH:-${AIAK_TRAINING_PATH%/}/aiak_megatron}
 
 OUTPUT_DIR="${OUTPUT_DIR:-/workspace/LLaVA-OneVision-2.5/tmp_smoke_ov25}"
 DATA_PATH="${DATA_PATH:-/data/sft_packed_8k/dataset.yaml}"
-# p16m3 tokenizer (Qwen2.5-VL token space: image_token_id=151655), consistent
-# with the packed p16m3 data AND the provider's image/video token ids.
-TOKENIZER_PATH="${TOKENIZER_PATH:-/models/lmms-lab/LLaVA-OneVision-2-4B-p16m33}"
+# OV2.5 Qwen3.5 processor (vocab 248320, image_token_id=248056, video_token_id=248057).
+TOKENIZER_PATH="${TOKENIZER_PATH:-/models/llava_onevision2_5_processor}"
 # Converted Qwen3.5-backbone mcore checkpoint (TP1/PP1, loads 0 missing/0 unexpected).
 CHECKPOINT_PATH="${CHECKPOINT_PATH:-/models/llava_onevision2_5_4b_p16m3_mcore_tp1pp1}"
 
 # Offline-packed data (both required for correct THD attention isolation).
 export OFFLINE_PACKING_BMR=1
-export OFFLINE_PACKED_DATA=1  # PACKED: get_batch builds THD PackedSeqParams -> gated-deltanet varlen path + packed 3D M-RoPE.
+export OFFLINE_PACKED_DATA=1
+export MROPE_PACKED_FIX=1  # PACKED: get_batch builds THD PackedSeqParams -> gated-deltanet varlen path + packed 3D M-RoPE.
 
 # Memory: avoid fragmentation OOM at cross-entropy on the padded vocab.
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True

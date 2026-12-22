@@ -108,21 +108,32 @@ python -m transformers_impl.merge_ov2 merge \
 
 ---
 
-## 6. 训练脚本
+## 6. 训练 Demo 脚本（均默认单机可跑）
 
-| 脚本 | 用途 |
-|---|---|
-| `examples/.../quick_start_4b/ov25_stage_1_alignment_adapter_only.sh` | stage-1 对齐：非 packed、仅 adapter、adam、TP1、seq32k、GBS256、lr2e-5 |
-| `examples/.../quick_start_4b/ov25_stage_vit_adapter_packed_muon.sh` | 续训练：**packed + muon**，`--trainable-modules adapter vision_model`，`--finetune` 从 step 0 载 stage-1 权重 |
-| `examples/.../quick_start_4b/ov25_packed64k_tp4_sp.sh` | TP4+SP+packed 64k 模板 |
+仓库内所有训练启动脚本均为**单机 Demo 脚本**（默认 `localhost` 单机 8 卡，或 1 卡冒烟）；多机训练只需通过 `LIST_IP="ip1 ip2 ..."`（或 `NNODES`/`NODE_RANK`/`MASTER_ADDR`）覆盖。
 
-启动（双机示例，容器内）：
+| 脚本 | 模型 | 用途（单机 Demo 默认配置） |
+|---|---|---|
+| `examples/.../quick_start_4b/quick_start_ov25.sh` | **4B** (`llava-onevision2_5-4b`) | 单机 8 卡全模型 SFT + 流式 SBFL Demo（`TP4 PP1 DP2`、`--gdn-head-parallel`、Muon） |
+| `examples/.../quick_start_4b/quick_start_ov25_9b.sh` | **9B** (`llava-onevision2_5-9b`) | 单机 8 卡 9B 全模型 SFT + 流式 SBFL Demo（`TP4 PP1 DP2`、`VISION_RECOMPUTE=1`、`--gdn-head-parallel`、Muon） |
+| `examples/.../quick_start_4b/ov25_stage_1_alignment_adapter_only.sh` | **4B** | s0 对齐 Demo：非 packed、仅 adapter、Adam、TP1、seq32k、GBS256 |
+| `examples/.../quick_start_4b/ov25_stage_vit_adapter_packed_muon.sh` | **4B** | s1 续训 Demo：packed + Muon、`adapter vision_model`、TP1、GBS8 |
+| `examples/.../quick_start_4b/ov25_packed64k_tp4_sp.sh` | **4B** | TP4 + SP + packed 64k Demo（GBS4） |
+| `examples/.../quick_start_4b/ov25_2b_stage_1_alignment_adapter_only.sh` | **2B** (`llava-onevision2_5-2b`) | 2B s0 对齐 Demo（单机 `localhost`） |
+| `examples/.../quick_start_4b/ov25_2b_stage_vit_adapter_packed_muon.sh` | **2B** | 2B s1 packed + Muon Demo（单机 `localhost`、GBS8） |
+| `examples/.../quick_start_4b/smoke_stage1_ov25_1gpu.sh` / `smoke_stage1_ov25_packed_1gpu.sh` | **4B** | 单卡 5 步冒烟 Demo（非 packed / packed） |
+
+单机启动示例（容器内）：
 ```bash
-# 每台节点各执行（脚本按本机 IP 自动定 node_rank）
-docker exec -w /workspace/LLaVA-OneVision-2.5 llava_megatron_container \
-  bash examples/llava_onevision2/quick_start_4b/ov25_stage_vit_adapter_packed_muon.sh
+# 4B / 9B 全模型 + 流式 Demo（默认单机 8 卡，TP4 PP1 DP2）
+bash examples/llava_onevision2/quick_start_4b/quick_start_ov25.sh
+bash examples/llava_onevision2/quick_start_4b/quick_start_ov25_9b.sh
+
+# 多机训练时覆盖节点列表（首节点为 master）：
+LIST_IP="ip1 ip2 ..." bash examples/llava_onevision2/quick_start_4b/ov25_stage_vit_adapter_packed_muon.sh
 ```
-默认节点 `LIST_IP="192.0.2.11 192.0.2.12"`，可用环境变量覆盖：`LIST_IP="ip1 ip2 ..."`。
+
+> **9B 转换与显存说明**：`convert_4b_ov25_hf_to_mcore.sh` 与 `convert_4b_ov25_mcore_to_hf.sh` 同样适用于 **9B**（32 层、untied `lm_head` 会自动识别保留）；启用 `--gdn-head-parallel` 前需额外执行一次 `qwen3_5_gdn_head_tp.py shard`（反转回 HF 前执行 `unshard`）。9B 在 80 GB 显卡长序列下必须开启 `VISION_RECOMPUTE=1`（`quick_start_ov25_9b.sh` 已默认开启），且因 `num_query_groups=4`，`TP` 上限为 4。
 
 关键 CLI（Qwen3.5 专有,脚本已内置）：
 ```
@@ -141,7 +152,7 @@ docker exec -w /workspace/LLaVA-OneVision-2.5 llava_megatron_container \
 ## 7. 必须知道的坑
 
 1. **vision token id**：Qwen3.5 是 image `248056` / video `248057` / start `248053` / end `248054`（Qwen3 是 151655/…）。任何硬编码 151655 的地方会导致「图像没被识别 → adapter 无梯度、grad norm=0」。已在 provider 与 `get_batch` 修正（按 `language_model_type` 选 id）。
-2. **packed M-RoPE(用真实 patch_positions,对齐 Qwen3.5)**：Qwen3.5 的 temporal = **帧序号** arange×1(非秒、非源帧号),真实时序由 `<X.X seconds>` 时间戳文本承载(数据已插)。`get_rope_index_packed` 用 `patch_position.npy`(已铺到 forward、编码器已 block-layout)降到 per-merged-token `(t, h//merge, w//merge)`：temporal=每视觉体内真实 t 的 dense-rank(0/30/60→0/1/2),h/w=merged 网格,每视觉体共享 base,文本顺序位置。断言 `总patch/9==image_pad数`。patch_positions 缺失时回退到 grid 展开路径。
+2. **packed M-RoPE（`MROPE_PACKED_FIX=1` 已默认开启，对齐 Qwen3.5）**：Qwen3.5 的 temporal = **帧序号** arange×1(非秒、非源帧号),真实时序由 `<X.X seconds>` 时间戳文本承载(数据已插)。`get_rope_index_packed` 用 `patch_position.npy`(已铺到 forward、编码器已 block-layout)降到 per-merged-token `(t, h//merge, w//merge)`：temporal=每视觉体内真实 t 的 dense-rank(0/30/60→0/1/2),h/w=merged 网格,每视觉体共享 base,文本顺序位置。断言 `总patch/9==image_pad数`。patch_positions 缺失时回退到 grid 展开路径。
 3. **续训 step 归零**：用 `--finetune`（只载权重、iteration=0、fresh 优化器/LR），而非仅 `--no-load-optim --no-load-rng`（后者会继承 stage-1 的 iteration 计数）。
 4. **TP 与 ckpt 匹配**：训练的 `--load` 必须用同 TP 的 mcore 权重。TP>1 时脚本会自动加 `--sequence-parallel`。
 5. **SSM 参数 fp32**：合并/转换全程保持 48 个 SSM 参数 fp32。
@@ -161,11 +172,11 @@ aiak_training_llm/models/qwen3_5/            # 新增 mcore 基座模块
   qwen3_5_layer_spec.py 按 full_attention_interval 组装混合层栈
   hf_convert.py        HF↔mcore 权重映射数学(转换器基于它)
 aiak_training_llm/models/llava_onevision2/
-  llava_onevision2_config.py    arch: llava_onevision2_5_4b()
+  llava_onevision2_config.py    arch: llava_onevision2_5_{2b,4b,9b,27b,35b_a3b}()
   llava_onevision2_model.py     get_rope_index / get_rope_index_packed
   llava_onevision2_provider.py  build 模型 + vision token id
 tools/convert_checkpoint/custom/llava_onevision2/
-  qwen3_5_hf_to_mcore.py / qwen3_5_mcore_to_hf.py / qwen3_5_inject_args.py
+  qwen3_5_hf_to_mcore.py / qwen3_5_mcore_to_hf.py / qwen3_5_gdn_head_tp.py / qwen3_5_inject_args.py
 examples/llava_onevision2/convert/          # 转换 wrapper(见 §3/§4)
 examples/llava_onevision2/quick_start_4b/   # 训练脚本(见 §6)
 ```
