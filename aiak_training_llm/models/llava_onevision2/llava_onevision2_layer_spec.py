@@ -16,6 +16,7 @@ from megatron.core.transformer.transformer_layer import TransformerLayer, Transf
 from aiak_training_llm.models.custom.common.local_norm import LocalNorm
 from aiak_training_llm.models.llava_onevision2.adapter import AdapterSubmodules, get_adapter_type
 from aiak_training_llm.models.llava_onevision2 import fused_vit_rope_bf16 as _fused_vit_rope_bf16
+from aiak_training_llm.models.llava_onevision2 import vit_local_tp
 from aiak_training_llm.utils import opt_switches
 from aiak_training_llm.models.llava_onevision1_5.llava_onevision1_5_layer_spec import (
     get_qwen_layer_with_te_spec,
@@ -105,16 +106,21 @@ def apply_rotary_pos_emb_vision(t, freqs, config, cu_seqlens=None, rotary_interl
 
 def get_vision_layer_with_spec() -> ModuleSpec:
     """Use this spec for an implementation using transformer, local or multi-accel engine."""
+    _local_tp = vit_local_tp.is_enabled()
+    _attn_cls = vit_local_tp.LocalTPVisionSelfAttention if _local_tp else SelfAttention
+    _col_cls = vit_local_tp.LocalTPLayerNormColLinear if _local_tp else TELayerNormColumnParallelLinear
+    _row_cls = vit_local_tp.LocalTPRowLinear if _local_tp else TERowParallelLinear
+    _core_attn_cls = TEDotProductAttention
     return ModuleSpec(
         module=TransformerLayer,
         submodules=TransformerLayerSubmodules(
             self_attention=ModuleSpec(
-                module=SelfAttention,
+                module=_attn_cls,
                 params={"attn_mask_type": AttnMaskType.no_mask},
                 submodules=SelfAttentionSubmodules(
-                    linear_qkv=TELayerNormColumnParallelLinear,
-                    core_attention=TEDotProductAttention,
-                    linear_proj=TERowParallelLinear,
+                    linear_qkv=_col_cls,
+                    core_attention=_core_attn_cls,
+                    linear_proj=_row_cls,
                     apply_rotary_fn=apply_rotary_pos_emb_vision,
                 ),
             ),
@@ -122,8 +128,8 @@ def get_vision_layer_with_spec() -> ModuleSpec:
             mlp=ModuleSpec(
                 module=MLP,
                 submodules=MLPSubmodules(
-                    linear_fc1=TELayerNormColumnParallelLinear,
-                    linear_fc2=TERowParallelLinear,
+                    linear_fc1=_col_cls,
+                    linear_fc2=_row_cls,
                 ),
             ),
             mlp_bda=get_bias_dropout_add,

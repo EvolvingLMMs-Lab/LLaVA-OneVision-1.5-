@@ -14,6 +14,7 @@ from aiak_training_llm.models.llava_onevision2.llava_onevision2_layer_spec impor
     get_vision_layer_with_spec,
 )
 from aiak_training_llm.models.llava_onevision2.llava_onevision2_model import LlavaOnevision2
+from aiak_training_llm.models.llava_onevision2 import vit_local_tp
 from aiak_training_llm.models.qwen3_5.qwen3_5_layer_spec import get_qwen3_5_transformer_layer_spec
 from aiak_training_llm.utils import build_transformer_config, get_args, print_rank_0
 from aiak_training_llm.utils.constants import VisionLanguageModelFamilies
@@ -197,6 +198,8 @@ def llavaov_2_model_provider(
         _detach_vision_layout_and_recompute(vision_config)
         vision_config.tp_comm_overlap = False
         vision_config.context_parallel_size = 1
+        if vit_local_tp.is_enabled():
+            vision_config.sequence_parallel = False
         vision_config.context_parallel_ulysses_degree = 1
         add_encoder = mpu.is_pipeline_first_stage()
         add_decoder = True
@@ -218,6 +221,8 @@ def llavaov_2_model_provider(
         # disable SP when TP world size == 1.
         vision_config.context_parallel_size = 1
         vision_config.tp_comm_overlap = False
+        if vit_local_tp.is_enabled():
+            vision_config.sequence_parallel = False
 
     if args.use_legacy_models:
         raise ValueError("Classic Megatron-LM models are not supported.")

@@ -9,6 +9,7 @@ from megatron.core.transformer.enums import AttnMaskType
 from megatron.core.transformer.transformer_block import TransformerBlock as MegatronTransformerBlock
 from megatron.core.utils import make_viewless_tensor
 from torch import Tensor
+from aiak_training_llm.models.llava_onevision2 import vit_local_tp
 
 
 try:
@@ -146,7 +147,22 @@ class TransformerBlock(MegatronTransformerBlock):
 
         with rng_context and fp8_context:
             # Forward pass.
-            if self.config.recompute_granularity == "full" and self.training:
+            _do_full_recompute = self.config.recompute_granularity == "full" and self.training
+            if _do_full_recompute and vit_local_tp.is_enabled():
+                _do_full_recompute = (
+                    torch.is_grad_enabled()
+                    and (
+                        (
+                            not vit_local_tp.is_local_chunk_active()
+                            and hidden_states.shape[0] > vit_local_tp.TP4_RECOMPUTE_PATCH_THRESH
+                        )
+                        or (
+                            vit_local_tp.is_local_chunk_active()
+                            and hidden_states.shape[0] > vit_local_tp.RECOMPUTE_PATCH_THRESH
+                        )
+                    )
+                )
+            if _do_full_recompute:
                 hidden_states = self._checkpointed_forward(
                     hidden_states=hidden_states,
                     attention_mask=attention_mask,

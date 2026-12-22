@@ -15,6 +15,7 @@ from aiak_training_llm.models.llava_onevision2.onevision_encoder_model import On
 from aiak_training_llm.models.qwen import QwenModel
 from aiak_training_llm.models.llava_onevision2.adapter import Adapter
 from aiak_training_llm.models.llava_onevision2 import vision_balance
+from aiak_training_llm.models.llava_onevision2 import vit_local_tp
 from aiak_training_llm.models.qwen_vl.utils import get_inputs_on_this_cp_rank
 
 
@@ -711,6 +712,15 @@ class LlavaOnevision2(MegatronModule):
         forward under no_grad, so with a grad-free input its output has no grad_fn and the tower
         would silently receive no gradient.
         """
+        if (vit_local_tp.is_enabled() and self.training and torch.is_grad_enabled()
+                and images.shape[0] > 0):
+            bwd_state = getattr(self, "_vit_local_tp_bwd_state", None)
+            if bwd_state is None:
+                bwd_state = [0]
+            return vit_local_tp.wrap_chunk_checkpoint(
+                lambda imgs: self._vision_adapter(imgs, image_grid_thw, patch_positions),
+                images, self.vision_model, bwd_state, grid_thw=image_grid_thw,
+            )
         if (os.environ.get("VISION_RECOMPUTE") == "1" and self.training and torch.is_grad_enabled()
                 and images.shape[0] > 0):
             from megatron.core import tensor_parallel as _tp
@@ -722,11 +732,19 @@ class LlavaOnevision2(MegatronModule):
 
     def _encode_local(self, images, image_grid_thw, patch_positions):
         """Vision tower + adapter on these images -> exactly n_patches // merge embeddings."""
-        vision_chunk = self._vision_chunk_patches(images, image_grid_thw, patch_positions)
-        if vision_chunk:
-            return self._encode_images_chunked(images, image_grid_thw, patch_positions, vision_chunk)
-        emb = self._vision_adapter_maybe_ckpt(images, image_grid_thw, patch_positions)
-        return emb[: images.shape[0] // self.vision_model.spatial_merge_size ** 2]
+        _local_tp = vit_local_tp.is_enabled()
+        if _local_tp:
+            self._vit_local_tp_bwd_state = [0]
+        try:
+            vision_chunk = self._vision_chunk_patches(images, image_grid_thw, patch_positions)
+            if vision_chunk:
+                return self._encode_images_chunked(images, image_grid_thw, patch_positions, vision_chunk)
+            emb = self._vision_adapter_maybe_ckpt(images, image_grid_thw, patch_positions)
+            return emb[: images.shape[0] // self.vision_model.spatial_merge_size ** 2]
+        finally:
+            if _local_tp:
+                self._vit_local_tp_bwd_state = None
+                vit_local_tp.release_vit_weights()
 
     def forward(
         self,
@@ -801,7 +819,7 @@ class LlavaOnevision2(MegatronModule):
                 _prof = __import__('os').environ.get('PROF_TAGS') == '1'
                 if _prof:
                     torch.cuda.synchronize(); _vt0 = __import__('time').perf_counter()
-                if __import__('os').environ.get('VISION_RECOMPUTE') == '1' and self.training:
+                if vit_local_tp.is_enabled() or (__import__('os').environ.get('VISION_RECOMPUTE') == '1' and self.training):
                     # per-chunk checkpointed tower + adapter (see _vision_adapter_maybe_ckpt)
                     image_embeddings = self._encode_local(images, image_grid_thw, patch_positions)
                 elif (vision_chunk := self._vision_chunk_patches(images, image_grid_thw, patch_positions)):
