@@ -37,15 +37,15 @@ Qwen3.5 LLM ┘                     ▲                                  │
 
 ## 3. (B) HuggingFace → Megatron-Core   ★主流程
 
-脚本：`examples/llava_onevision2/convert/convert_4b_ov25_hf_to_mcore.sh`
+脚本：`examples/llava_onevision2_5/convert/convert_4b_ov25_hf_to_mcore.sh`
 
 ```bash
 # 在容器内、仓库根目录执行
-bash examples/llava_onevision2/convert/convert_4b_ov25_hf_to_mcore.sh \
+bash examples/llava_onevision2_5/convert/convert_4b_ov25_hf_to_mcore.sh \
      <LOAD_HF>  <SAVE_MCORE>  [TP]  [PP]
 
 # 例（TP=1）
-bash examples/llava_onevision2/convert/convert_4b_ov25_hf_to_mcore.sh \
+bash examples/llava_onevision2_5/convert/convert_4b_ov25_hf_to_mcore.sh \
   /models/llava_onevision2_5_4b_p16m3 \
   /models/llava_onevision2_5_4b_p16m3_mcore_tp1pp1  1  1
 ```
@@ -69,14 +69,14 @@ Qwen3.5 的线性注意力层 `in_proj_qkvz` / `in_proj_ba` 是**多 head 的 q/
 
 ## 4. (C) Megatron-Core → HuggingFace   ★主流程
 
-脚本：`examples/llava_onevision2/convert/convert_4b_ov25_mcore_to_hf.sh`
+脚本：`examples/llava_onevision2_5/convert/convert_4b_ov25_mcore_to_hf.sh`
 
 ```bash
-bash examples/llava_onevision2/convert/convert_4b_ov25_mcore_to_hf.sh \
+bash examples/llava_onevision2_5/convert/convert_4b_ov25_mcore_to_hf.sh \
      <LOAD_MCORE>  <SAVE_HF>  [TP]  [PP]  [REFERENCE]
 
 # 例（从训练产物 TP1 转回 HF）
-bash examples/llava_onevision2/convert/convert_4b_ov25_mcore_to_hf.sh \
+bash examples/llava_onevision2_5/convert/convert_4b_ov25_mcore_to_hf.sh \
   ./checkpoints/ov25_stage_vit_adapter_packed_muon/iter_0002000 \
   /models/ov25_stage_vit_adapter_from_mcore  1  1
 ```
@@ -114,23 +114,23 @@ python -m transformers_impl.merge_ov2 merge \
 
 | 脚本 | 模型 | 用途（单机 Demo 默认配置） |
 |---|---|---|
-| `examples/.../quick_start_4b/quick_start_ov25.sh` | **4B** (`llava-onevision2_5-4b`) | 单机 8 卡全模型 SFT + 流式 SBFL Demo（`TP4 PP1 DP2`、`--gdn-head-parallel`、Muon） |
-| `examples/.../quick_start_4b/quick_start_ov25_9b.sh` | **9B** (`llava-onevision2_5-9b`) | 单机 8 卡 9B 全模型 SFT + 流式 SBFL Demo（`TP4 PP1 DP2`、`VISION_RECOMPUTE=1`、`--gdn-head-parallel`、Muon） |
-| `examples/.../quick_start_4b/ov25_stage_1_alignment_adapter_only.sh` | **4B** | s0 对齐 Demo：非 packed、仅 adapter、Adam、TP1、seq32k、GBS256 |
-| `examples/.../quick_start_4b/ov25_stage_vit_adapter_packed_muon.sh` | **4B** | s1 续训 Demo：packed + Muon、`adapter vision_model`、TP1、GBS8 |
-| `examples/.../quick_start_4b/ov25_packed64k_tp4_sp.sh` | **4B** | TP4 + SP + packed 64k Demo（GBS4） |
-| `examples/.../quick_start_4b/ov25_2b_stage_1_alignment_adapter_only.sh` | **2B** (`llava-onevision2_5-2b`) | 2B s0 对齐 Demo（单机 `localhost`） |
-| `examples/.../quick_start_4b/ov25_2b_stage_vit_adapter_packed_muon.sh` | **2B** | 2B s1 packed + Muon Demo（单机 `localhost`、GBS8） |
-| `examples/.../quick_start_4b/smoke_stage1_ov25_1gpu.sh` / `smoke_stage1_ov25_packed_1gpu.sh` | **4B** | 单卡 5 步冒烟 Demo（非 packed / packed） |
+| `examples/llava_onevision2_5/quick_start/quick_start_ov25.sh` | **4B** (`llava-onevision2_5-4b`) | 单机 8 卡全模型 SFT + 流式 SBFL Demo（`TP4 PP1 DP2`、`--gdn-head-parallel`、Muon） |
+| `examples/llava_onevision2_5/quick_start/quick_start_ov25_9b.sh` | **9B** (`llava-onevision2_5-9b`) | 单机 8 卡 9B 全模型 SFT + 流式 SBFL Demo（`TP4 PP1 DP2`、`VISION_RECOMPUTE=1`、`--gdn-head-parallel`、Muon） |
+| `examples/llava_onevision2_5/quick_start/ov25_stage_1_alignment_adapter_only.sh` | **4B** | s0 对齐 Demo：非 packed、仅 adapter、Adam、TP1、seq32k、GBS256 |
+| `examples/llava_onevision2_5/quick_start/ov25_stage_vit_adapter_packed_muon.sh` | **4B** | s1 续训 Demo：packed + Muon、`adapter vision_model`、TP1、GBS8 |
+| `examples/llava_onevision2_5/quick_start/ov25_packed64k_tp4_sp.sh` | **4B** | TP4 + SP + packed 64k Demo（GBS4） |
+| `examples/llava_onevision2_5/quick_start/ov25_2b_stage_1_alignment_adapter_only.sh` | **2B** (`llava-onevision2_5-2b`) | 2B s0 对齐 Demo（单机 `localhost`） |
+| `examples/llava_onevision2_5/quick_start/ov25_2b_stage_vit_adapter_packed_muon.sh` | **2B** | 2B s1 packed + Muon Demo（单机 `localhost`、GBS8） |
+| `examples/llava_onevision2_5/quick_start/smoke_stage1_ov25_1gpu.sh` / `smoke_stage1_ov25_packed_1gpu.sh` | **4B** | 单卡 5 步冒烟 Demo（非 packed / packed） |
 
 单机启动示例（容器内）：
 ```bash
 # 4B / 9B 全模型 + 流式 Demo（默认单机 8 卡，TP4 PP1 DP2）
-bash examples/llava_onevision2/quick_start_4b/quick_start_ov25.sh
-bash examples/llava_onevision2/quick_start_4b/quick_start_ov25_9b.sh
+bash examples/llava_onevision2_5/quick_start/quick_start_ov25.sh
+bash examples/llava_onevision2_5/quick_start/quick_start_ov25_9b.sh
 
 # 多机训练时覆盖节点列表（首节点为 master）：
-LIST_IP="ip1 ip2 ..." bash examples/llava_onevision2/quick_start_4b/ov25_stage_vit_adapter_packed_muon.sh
+LIST_IP="ip1 ip2 ..." bash examples/llava_onevision2_5/quick_start/ov25_stage_vit_adapter_packed_muon.sh
 ```
 
 > **9B 转换与显存说明**：`convert_4b_ov25_hf_to_mcore.sh` 与 `convert_4b_ov25_mcore_to_hf.sh` 同样适用于 **9B**（32 层、untied `lm_head` 会自动识别保留）；启用 `--gdn-head-parallel` 前需额外执行一次 `qwen3_5_gdn_head_tp.py shard`（反转回 HF 前执行 `unshard`）。9B 在 80 GB 显卡长序列下必须开启 `VISION_RECOMPUTE=1`（`quick_start_ov25_9b.sh` 已默认开启），且因 `num_query_groups=4`，`TP` 上限为 4。
@@ -177,8 +177,8 @@ aiak_training_llm/models/llava_onevision2/
   llava_onevision2_provider.py  build 模型 + vision token id
 tools/convert_checkpoint/custom/llava_onevision2/
   qwen3_5_hf_to_mcore.py / qwen3_5_mcore_to_hf.py / qwen3_5_gdn_head_tp.py / qwen3_5_inject_args.py
-examples/llava_onevision2/convert/          # 转换 wrapper(见 §3/§4)
-examples/llava_onevision2/quick_start_4b/   # 训练脚本(见 §6)
+examples/llava_onevision2_5/convert/        # 转换 wrapper(见 §3/§4)
+examples/llava_onevision2_5/quick_start/    # 训练 Demo 脚本(见 §6)
 ```
 
 ---

@@ -9,7 +9,7 @@
 # (1 node instead of 24) and the data is a small bundle.
 #
 # Run it bare, no arguments needed:
-#     bash examples/llava_onevision2/quick_start_4b/quick_start_ov25.sh
+#     bash examples/llava_onevision2_5/quick_start/quick_start_ov25.sh
 #
 # Positional args (same order as the OV2.0 quick_start.sh):
 #     TP PP SEQ_LEN MBS GBS EPOCHS       defaults: 4 1 131072 1 4 1

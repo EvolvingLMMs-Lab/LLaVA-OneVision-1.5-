@@ -161,7 +161,7 @@ huggingface-cli download --repo-type dataset lmms-lab-encoder/ov2_quickstart \
     --local-dir ${BUNDLE}
 
 # HF -> Megatron-Core (TP=4, PP=1), then shard GDN weights head-parallel
-bash examples/llava_onevision2/convert/convert_4b_ov25_hf_to_mcore.sh \
+bash examples/llava_onevision2_5/convert/convert_4b_ov25_hf_to_mcore.sh \
     ${BUNDLE}/llava_onevision2_5_4b_streaming_tokenizer \
     ${BUNDLE}/llava_onevision2_5_4b_mcore_tp4pp1_raw 4 1
 PYTHONPATH=aiak_megatron:. python \
@@ -174,19 +174,19 @@ PYTHONPATH=aiak_megatron:. python \
 
 | Model | Script | Setup (Single-Node Demo) |
 |---|---|---|
-| **OV2.5-4B** (Full SFT + Streaming) | [`quick_start_ov25.sh`](examples/llava_onevision2/quick_start_4b/quick_start_ov25.sh) | 8 GPUs · `TP4 PP1 DP2` · Muon · SBFL · packed |
-| **OV2.5-9B** (Full SFT + Streaming) | [`quick_start_ov25_9b.sh`](examples/llava_onevision2/quick_start_4b/quick_start_ov25_9b.sh) | 8 GPUs · `TP4 PP1 DP2` · `VISION_RECOMPUTE=1` · Muon · SBFL |
-| **OV2.5-4B** (Stage 0 / Stage 1 / 64k) | [`ov25_stage_1_alignment_adapter_only.sh`](examples/llava_onevision2/quick_start_4b/ov25_stage_1_alignment_adapter_only.sh), [`ov25_stage_vit_adapter_packed_muon.sh`](examples/llava_onevision2/quick_start_4b/ov25_stage_vit_adapter_packed_muon.sh), [`ov25_packed64k_tp4_sp.sh`](examples/llava_onevision2/quick_start_4b/ov25_packed64k_tp4_sp.sh) | 8 GPUs (`localhost`) · adapter-only / ViT+adapter / 64k packed |
-| **OV2.5-2B** (Stage 0 / Stage 1) | [`ov25_2b_stage_1_alignment_adapter_only.sh`](examples/llava_onevision2/quick_start_4b/ov25_2b_stage_1_alignment_adapter_only.sh), [`ov25_2b_stage_vit_adapter_packed_muon.sh`](examples/llava_onevision2/quick_start_4b/ov25_2b_stage_vit_adapter_packed_muon.sh) | 8 GPUs (`localhost`) · adapter-only / ViT+adapter packed |
-| **OV2.5-4B** (1-GPU Smoke) | [`smoke_stage1_ov25_1gpu.sh`](examples/llava_onevision2/quick_start_4b/smoke_stage1_ov25_1gpu.sh), [`smoke_stage1_ov25_packed_1gpu.sh`](examples/llava_onevision2/quick_start_4b/smoke_stage1_ov25_packed_1gpu.sh) | 1 GPU · 5-step smoke test (unpacked / packed) |
+| **OV2.5-4B** (Full SFT + Streaming) | [`quick_start_ov25.sh`](examples/llava_onevision2_5/quick_start/quick_start_ov25.sh) | 8 GPUs · `TP4 PP1 DP2` · Muon · SBFL · packed |
+| **OV2.5-9B** (Full SFT + Streaming) | [`quick_start_ov25_9b.sh`](examples/llava_onevision2_5/quick_start/quick_start_ov25_9b.sh) | 8 GPUs · `TP4 PP1 DP2` · `VISION_RECOMPUTE=1` · Muon · SBFL |
+| **OV2.5-4B** (Stage 0 / Stage 1 / 64k) | [`ov25_stage_1_alignment_adapter_only.sh`](examples/llava_onevision2_5/quick_start/ov25_stage_1_alignment_adapter_only.sh), [`ov25_stage_vit_adapter_packed_muon.sh`](examples/llava_onevision2_5/quick_start/ov25_stage_vit_adapter_packed_muon.sh), [`ov25_packed64k_tp4_sp.sh`](examples/llava_onevision2_5/quick_start/ov25_packed64k_tp4_sp.sh) | 8 GPUs (`localhost`) · adapter-only / ViT+adapter / 64k packed |
+| **OV2.5-2B** (Stage 0 / Stage 1) | [`ov25_2b_stage_1_alignment_adapter_only.sh`](examples/llava_onevision2_5/quick_start/ov25_2b_stage_1_alignment_adapter_only.sh), [`ov25_2b_stage_vit_adapter_packed_muon.sh`](examples/llava_onevision2_5/quick_start/ov25_2b_stage_vit_adapter_packed_muon.sh) | 8 GPUs (`localhost`) · adapter-only / ViT+adapter packed |
+| **OV2.5-4B** (1-GPU Smoke) | [`smoke_stage1_ov25_1gpu.sh`](examples/llava_onevision2_5/quick_start/smoke_stage1_ov25_1gpu.sh), [`smoke_stage1_ov25_packed_1gpu.sh`](examples/llava_onevision2_5/quick_start/smoke_stage1_ov25_packed_1gpu.sh) | 1 GPU · 5-step smoke test (unpacked / packed) |
 
 ```bash
 # Run the 4B or 9B single-node demo
-bash examples/llava_onevision2/quick_start_4b/quick_start_ov25.sh
-bash examples/llava_onevision2/quick_start_4b/quick_start_ov25_9b.sh
+bash examples/llava_onevision2_5/quick_start/quick_start_ov25.sh
+bash examples/llava_onevision2_5/quick_start/quick_start_ov25_9b.sh
 ```
 
-After training, convert checkpoints back to HuggingFace format with `examples/llava_onevision2/convert/convert_4b_ov25_mcore_to_hf.sh` (auto-detects 2B/4B/9B/27B from embedding hidden size; see [README_ov25.md](README_ov25.md)).
+After training, convert checkpoints back to HuggingFace format with `examples/llava_onevision2_5/convert/convert_4b_ov25_mcore_to_hf.sh` (auto-detects 2B/4B/9B/27B from embedding hidden size; see [README_ov25.md](README_ov25.md)).
 
 ## Training Acceleration
 

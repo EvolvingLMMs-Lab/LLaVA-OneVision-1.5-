@@ -8,7 +8,7 @@
 # parallel, Muon, SBFL) with a small local demo bundle.
 #
 # Run bare (8 GPUs, TP4 PP1 DP2, GBS=4):
-#     bash examples/llava_onevision2/quick_start_4b/quick_start_ov25_9b.sh
+#     bash examples/llava_onevision2_5/quick_start/quick_start_ov25_9b.sh
 #
 # Positional args (same order as quick_start_ov25.sh):
 #     TP PP SEQ_LEN MBS GBS EPOCHS       defaults: 4 1 16384 1 4 1
@@ -29,7 +29,7 @@
 #          --local-dir ./ov25_quickstart_9b
 #
 #      # (b) Convert HF -> mcore TP4 PP1, then shard GDN weights head-parallel
-#      bash examples/llava_onevision2/convert/convert_4b_ov25_hf_to_mcore.sh \
+#      bash examples/llava_onevision2_5/convert/convert_4b_ov25_hf_to_mcore.sh \
 #          ./ov25_quickstart_9b/llava_onevision2_5_9b_hf \
 #          ./ov25_quickstart_9b/llava_onevision2_5_9b_mcore_tp4pp1_raw 4 1
 #      PYTHONPATH=aiak_megatron:. python \
@@ -39,7 +39,7 @@
 #
 #    To exercise the production 110k/128k regime, point DATA_PATH at a 110k
 #    pack and run:
-#        bash examples/llava_onevision2/quick_start_4b/quick_start_ov25_9b.sh 4 1 131072 1 4
+#        bash examples/llava_onevision2_5/quick_start/quick_start_ov25_9b.sh 4 1 131072 1 4
 # =============================================================================
 set -o pipefail
 
