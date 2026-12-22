@@ -104,6 +104,42 @@ def apply_rotary_pos_emb_vision(t, freqs, config, cu_seqlens=None, rotary_interl
     return (t * cos_) + (rotate_half(t) * sin_)
 
 
+_VIT_CUDNN_ATTN = __import__("os").environ.get("OV_2_5_OPT_VIT_CUDNN_ATTN") == "1"
+_TE_ATTN_ENV = ("NVTE_FLASH_ATTN", "NVTE_FUSED_ATTN", "NVTE_UNFUSED_ATTN")
+
+
+class VitCudnnTEDotProductAttention(TEDotProductAttention):
+    """OV_2_5_OPT_VIT_CUDNN_ATTN=1: run the ViT's packed (THD, no mask, head_dim=64) attention on Transformer Engine's
+    FusedAttention (cuDNN) backend instead of flash-attn 2 while keeping the LM's attention backend untouched."""
+
+    def forward(self, *args, **kwargs):
+        import os
+        from transformer_engine.pytorch.attention.dot_product_attention import dot_product_attention as _dpa
+        saved = {k: os.environ.get(k) for k in _TE_ATTN_ENV}
+        try:
+            os.environ.update(NVTE_FLASH_ATTN="0", NVTE_FUSED_ATTN="1", NVTE_UNFUSED_ATTN="0")
+            _dpa._attention_backends["backend_selection_requires_update"] = True
+            try:
+                return super().forward(*args, **kwargs)
+            except ValueError as e:
+                if "No dot product attention backend" not in str(e):
+                    raise
+                for k, v in saved.items():
+                    if v is None:
+                        os.environ.pop(k, None)
+                    else:
+                        os.environ[k] = v
+                _dpa._attention_backends["backend_selection_requires_update"] = True
+                return super().forward(*args, **kwargs)
+        finally:
+            for k, v in saved.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+            _dpa._attention_backends["backend_selection_requires_update"] = True
+
+
 def get_vision_layer_with_spec() -> ModuleSpec:
     """Use this spec for an implementation using transformer, local or multi-accel engine."""
     _local_tp = vit_local_tp.is_enabled()
@@ -114,6 +150,8 @@ def get_vision_layer_with_spec() -> ModuleSpec:
     if __import__("os").environ.get("OV_2_5_OPT_VIT_TRITON_ATTN") == "1":
         from .vit_triton_attn_d64 import make_vit_triton_d64_attention_class
         _core_attn_cls = make_vit_triton_d64_attention_class()
+    elif _VIT_CUDNN_ATTN:
+        _core_attn_cls = VitCudnnTEDotProductAttention
     return ModuleSpec(
         module=TransformerLayer,
         submodules=TransformerLayerSubmodules(
