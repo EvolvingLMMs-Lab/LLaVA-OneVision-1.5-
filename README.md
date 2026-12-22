@@ -11,7 +11,7 @@
 > 🌟 The core work on this project is led by [Glint Lab](https://www.glint-mvt.com).
 
 <p>
-🤗 <samp><b>2.5</b></samp> <a href="https://huggingface.co/collections/lmms-lab-encoder/llava-onevision-25-6b27bbad092425b27f7ead22">Models</a> · <a href="https://huggingface.co/datasets/mvp-lab/LLaVA-OneVision-2.5-Streaming-Data">Datasets</a> · <a href="https://evolvinglmms-lab.github.io/LLaVA-OneVision-2.5/">Technical Report</a> · <a href="https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5">Code</a> · <a href="https://evolvinglmms-lab.github.io/LLaVA-OneVision-2.5/">HomePage</a> · <a href="asset/xiaohongshu_group.jpeg">Xiaohongshu Group</a><br>
+🤗 <samp><b>2.5</b></samp> <a href="https://huggingface.co/collections/lmms-lab-encoder/llava-onevision-25-6b27bbad092425b27f7ead22">Models</a> · <a href="https://huggingface.co/datasets/mvp-lab/LLaVA-OneVision-2.5-Streaming-Data">Datasets</a> · <a href="paper/LLaVA-OneVision-2.5_Towards_Codec-Native_Full-Frame-Rate_Streaming_Intelligence.pdf">Technical Report</a> · <a href="https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5">Code</a> · <a href="https://evolvinglmms-lab.github.io/LLaVA-OneVision-2.5/">HomePage</a> · <a href="asset/xiaohongshu_group.jpeg">Xiaohongshu Group</a><br>
 🤗 <samp><b>2.0</b></samp> <a href="https://huggingface.co/lmms-lab-encoder/LLaVA-OneVision-2-8B-Instruct">Models</a> · <a href="https://huggingface.co/datasets/mvp-lab/LLaVA-OneVision-2-Data">Datasets</a> · <a href="https://arxiv.org/pdf/2605.25979">Technical Report</a> · <a href="https://evolvinglmms-lab.github.io/LLaVA-OneVision-2.5/">HomePage</a> · <a href="https://huggingface.co/spaces/FeilongTang/OneVision-Encoder-Codec-View">Codec&nbsp;Playground</a> · <a href="https://docs.vllm.ai/en/latest/api/vllm/model_executor/models/llava_onevision2/">vLLM</a> · <a href="https://discord.gg/PmdGHMFNP">Discord</a><br>
 🤗 <samp><b>1.5</b></samp> <a href="https://huggingface.co/collections/lmms-lab/llava-onevision-15-68d385fe73b50bd22de23713">Models</a> · <a href="https://huggingface.co/collections/lmms-lab/llava-onevision-15-68d385fe73b50bd22de23713">Datasets</a> · <a href="https://arxiv.org/abs/2509.23661">Technical Report</a> · <a href="https://docs.nvidia.com/nemo/automodel/nightly/model-coverage/vlm/lmms-lab/llava-onevision.html">NeMo</a> · <a href="https://discord.gg/PmdGHMFNP">Discord</a>
 </p>
@@ -19,7 +19,7 @@
 ---
 
 ## NEWS
-- 2026-12-20: Released the LLaVA-OneVision-2.5 technical report, models, and training code.
+- 2026-12-20: Released the LLaVA-OneVision-2.5 [Technical Report](paper/LLaVA-OneVision-2.5_Towards_Codec-Native_Full-Frame-Rate_Streaming_Intelligence.pdf), models, and training code.
 - 2026-11-05: Thanks to [ResearchBoost-Agent](https://github.com/DAGroup-PKU/ResearchBoost-Agent) for making [LLaVA-OneVision-2-4B](examples/llava_onevision2/quick_start_4b/quick_start.sh) SFT 2.2–3.0× faster! See [Training Acceleration](#training-acceleration) for details.
 - 2026-04-30: Released LLaVA-OneVision-2 — next-generation multimodal model, with new [LLaVA-OneVision-2-VideoCaption](#datasets) and [LLaVA-OneVision-2-Spatial](#datasets) datasets.
 - 2026-02-10: Released [OneVision-Encoder](https://huggingface.co/collections/lmms-lab-encoder/onevision-encoder-6978aeb2bbe1aa13fad12d4c) — codec-aligned vision encoders, with [Technical Report](https://arxiv.org/abs/2602.08683).
@@ -34,6 +34,7 @@
 - [Method](#method)
 - [Models](#models)
 - [Datasets](#datasets)
+- [Training](#training)
 - [Training Acceleration](#training-acceleration)
 - [Citation](#citation)
 - [License](#license)
@@ -135,9 +136,61 @@ Training needs no runtime forking: offline and online samples are packed as stan
 | LLaVA-OneVision-1.5-Mid-Training-85M | [![HF / Mid-Training 85M](https://img.shields.io/badge/%F0%9F%A4%97_HF-Mid--Training_85M-FF9D00?style=for-the-badge&labelColor=2D2D2D)](https://huggingface.co/datasets/mvp-lab/LLaVA-OneVision-1.5-Mid-Training-85M)                                                            | ![Available](https://img.shields.io/badge/Available-22C55E?style=for-the-badge)                                  |
 | LLaVA-OneVision-1.5-Instruct         | [![HF / Instruct-Data](https://img.shields.io/badge/%F0%9F%A4%97_HF-Instruct--Data-FF9D00?style=for-the-badge&labelColor=2D2D2D)](https://huggingface.co/datasets/mvp-lab/LLaVA-OneVision-1.5-Instruct-Data)                                                                     | ![Available](https://img.shields.io/badge/Available-22C55E?style=for-the-badge)                                  |
 
+## Training
+
+All training launch scripts in this repository are **single-node demo scripts** (multi-node training is supported via `LIST_IP="ip1 ip2 ..."` or `NNODES`/`NODE_RANK`/`MASTER_ADDR`). For complete HF ↔ Megatron-Core weight conversion, architecture details, and multi-stage training notes, see **[README_ov25.md](README_ov25.md)**.
+
+### 1. Environment
+
+Build the training container from the provided [dockerfile](dockerfile) (PyTorch 25.04 + `flash-linear-attention==0.5.1` + `transformers==5.7.0` + `megatron-energon==5.0.0`):
+
+```bash
+docker build -t llava_megatron:ov25 -f dockerfile .
+```
+
+### 2. Prepare Demo Checkpoint & Data (4B / 9B)
+
+Download a released HuggingFace checkpoint and the packed quickstart demo dataset, then convert HF weights to Megatron-Core TP4 (`--gdn-head-parallel` layout):
+
+```bash
+# 4B example (replace 4B -> 9B and BUNDLE=./ov25_quickstart_9b for 9B)
+BUNDLE=./ov25_quickstart
+huggingface-cli download lmms-lab-encoder/LLaVA-OneVision-2.5-4B-Instruct \
+    --local-dir ${BUNDLE}/llava_onevision2_5_4b_streaming_tokenizer
+huggingface-cli download --repo-type dataset lmms-lab-encoder/ov2_quickstart \
+    --local-dir ${BUNDLE}
+
+# HF -> Megatron-Core (TP=4, PP=1), then shard GDN weights head-parallel
+bash examples/llava_onevision2_5/convert/convert_4b_ov25_hf_to_mcore.sh \
+    ${BUNDLE}/llava_onevision2_5_4b_streaming_tokenizer \
+    ${BUNDLE}/llava_onevision2_5_4b_mcore_tp4pp1_raw 4 1
+PYTHONPATH=aiak_megatron:. python \
+    tools/convert_checkpoint/custom/llava_onevision2/qwen3_5_gdn_head_tp.py shard \
+    --src ${BUNDLE}/llava_onevision2_5_4b_mcore_tp4pp1_raw \
+    --dst ${BUNDLE}/llava_onevision2_5_4b_mcore_tp4pp1
+```
+
+### 3. Single-Node Demo Scripts (OV2.5)
+
+| Model | Script | Setup (Single-Node Demo) |
+|---|---|---|
+| **OV2.5-4B** (Full SFT + Streaming) | [`quick_start_ov25.sh`](examples/llava_onevision2_5/quick_start/quick_start_ov25.sh) | 8 GPUs · `TP4 PP1 DP2` · Muon · SBFL · packed |
+| **OV2.5-9B** (Full SFT + Streaming) | [`quick_start_ov25_9b.sh`](examples/llava_onevision2_5/quick_start/quick_start_ov25_9b.sh) | 8 GPUs · `TP4 PP1 DP2` · `VISION_RECOMPUTE=1` · Muon · SBFL |
+| **OV2.5-4B** (Stage 0 / Stage 1 / 64k) | [`ov25_stage_1_alignment_adapter_only.sh`](examples/llava_onevision2_5/quick_start/ov25_stage_1_alignment_adapter_only.sh), [`ov25_stage_vit_adapter_packed_muon.sh`](examples/llava_onevision2_5/quick_start/ov25_stage_vit_adapter_packed_muon.sh), [`ov25_packed64k_tp4_sp.sh`](examples/llava_onevision2_5/quick_start/ov25_packed64k_tp4_sp.sh) | 8 GPUs (`localhost`) · adapter-only / ViT+adapter / 64k packed |
+| **OV2.5-2B** (Stage 0 / Stage 1) | [`ov25_2b_stage_1_alignment_adapter_only.sh`](examples/llava_onevision2_5/quick_start/ov25_2b_stage_1_alignment_adapter_only.sh), [`ov25_2b_stage_vit_adapter_packed_muon.sh`](examples/llava_onevision2_5/quick_start/ov25_2b_stage_vit_adapter_packed_muon.sh) | 8 GPUs (`localhost`) · adapter-only / ViT+adapter packed |
+| **OV2.5-4B** (1-GPU Smoke) | [`smoke_stage1_ov25_1gpu.sh`](examples/llava_onevision2_5/quick_start/smoke_stage1_ov25_1gpu.sh), [`smoke_stage1_ov25_packed_1gpu.sh`](examples/llava_onevision2_5/quick_start/smoke_stage1_ov25_packed_1gpu.sh) | 1 GPU · 5-step smoke test (unpacked / packed) |
+
+```bash
+# Run the 4B or 9B single-node demo
+bash examples/llava_onevision2_5/quick_start/quick_start_ov25.sh
+bash examples/llava_onevision2_5/quick_start/quick_start_ov25_9b.sh
+```
+
+After training, convert checkpoints back to HuggingFace format with `examples/llava_onevision2_5/convert/convert_4b_ov25_mcore_to_hf.sh` (auto-detects 2B/4B/9B/27B from embedding hidden size; see [README_ov25.md](README_ov25.md)).
+
 ## Training Acceleration
 
-Training infrastructure optimizations by [ResearchBoost-Agent](https://github.com/DAGroup-PKU/ResearchBoost-Agent) make the 4B quick-start SFT 2.2–3.0× faster. Pick the preset that matches your GPUs:
+Training infrastructure optimizations by [ResearchBoost-Agent](https://github.com/DAGroup-PKU/ResearchBoost-Agent) make the OV2.0 4B quick-start SFT (`llava-onevision2-4b-p14m2`) 2.2–3.0× faster. Pick the preset that matches your GPUs:
 
 | Preset | GPU Architecture | Peak memory per GPU | Speed-up |
 |---|---|---|---|

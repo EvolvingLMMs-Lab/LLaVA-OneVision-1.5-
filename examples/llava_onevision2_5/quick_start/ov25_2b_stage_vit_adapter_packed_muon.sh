@@ -1,6 +1,6 @@
 #!/bin/bash
 # =============================================================================
-# Continue-training (VIT+ADAPTER) / 4B-Qwen3.5 / PACKED / Muon
+# Continue-training (VIT+ADAPTER) / 2B-Qwen3.5 / PACKED / Muon (from 2B stage-1)
 #
 # Resumes from the COMPLETED Qwen3.5 stage-1 adapter-only alignment checkpoint
 # (iter_0002181) and continues training with adapter + vision_model trainable
@@ -8,7 +8,7 @@
 #
 # Modeled on the p16m3 packed-muon recipe, with the Qwen3.5-specific plumbing carried over from the stage-1 script:
 #   * AIAK_TRAINING_PATH -> /workspace/LLaVA-OneVision-2.5 (qwen3_5 backbone)
-#   * --model-name llava-onevision2_5-4b + QWEN3_5_ARGS (linear-attn / M-RoPE)
+#   * --model-name llava-onevision2_5-2b + QWEN3_5_ARGS (linear-attn / M-RoPE)
 #   * Qwen3.5 processor tokenizer (vocab 248320); packed wds stores raw
 #     text+images tokenized live, so it is reused as-is with this tokenizer.
 #   * --cross-entropy-loss-fusion (large 248320 vocab CE at TP1).
@@ -25,13 +25,13 @@ TP="${1:-1}"
 PP="${2:-1}"
 SEQ_LEN="${3:-32000}"
 MBS="${4:-1}"
-GBS="${5:-8}"   # 6 nodes x8 = DP48 @ TP1 (1 microbatch/DP)
+GBS="${5:-8}"    # single-node demo: 1 node x8 = DP8 @ TP1 (1 microbatch/DP)
 TRAINABLE="${TRAINABLE:-adapter vision_model}"
 # Activation recompute: none | full | block:<N>. Measured on 6xA800 GBS48:
 # none OOMs (GatedDeltaNet qkvz/chunk intermediates too big even with frozen
 # LLM); block:16 (recompute 16, store 16) = 4.6 s/step vs full 5.2 (=12%% faster)
 # at 73GB peak. Default block:16.
-RECOMPUTE="${RECOMPUTE:-block:16}"
+RECOMPUTE="${RECOMPUTE:-block:8}"   # measured on 2B: none OOMs, block:8 fits (76GB peak) and runs
 # RESUME=1: continue THIS run from its own latest checkpoint (loads weights +
 # muon optimizer + iteration; lr schedule continues). Default 0 = fresh start
 # from the stage-1 checkpoint via --finetune (step 0, fresh optimizer).
@@ -40,26 +40,25 @@ TOTAL_SAMPLES="${TOTAL_SAMPLES:-8000000}"
 EPOCHS="${EPOCHS:-1}"
 NSTEP="${6:-$(( (TOTAL_SAMPLES * EPOCHS + GBS - 1) / GBS ))}"
 
-AIAK_TRAINING_PATH="${AIAK_TRAINING_PATH:-/workspace/LLaVA-OneVision-2.5/}"
+AIAK_TRAINING_PATH="${AIAK_TRAINING_PATH:-/workspace/LLaVA-OneVision-2.5}"
 AIAK_MAGATRON_PATH="${AIAK_MAGATRON_PATH:-${AIAK_TRAINING_PATH%/}/aiak_megatron}"
 
-# OUTPUT_DIR="${OUTPUT_DIR:-./checkpoints}"
-OUTPUT_DIR="${OUTPUT_DIR:-output}"
+OUTPUT_DIR="${OUTPUT_DIR:-./checkpoints}"
 DATA_PATH=${DATA_PATH:-"/data/dataset_sft/seed85m_video20m_47m5p_packed/dataset.yaml"}
 TOKENIZER_PATH=${TOKENIZER_PATH:-"/models/llava_onevision2_5_processor"}
 # Resume weights from the completed stage-1 adapter-only alignment run.
-CHECKPOINT_PATH=${CHECKPOINT_PATH:-"./checkpoints/ov25_stage_1_alignment_adapter_only"}
+CHECKPOINT_PATH=${CHECKPOINT_PATH:-"./checkpoints/ov25_2b_stage_1_alignment_adapter_only"}
 
 export OFFLINE_PACKING_BMR=1
 export OFFLINE_PACKED_DATA=1
+export MROPE_PACKED_FIX=1
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export CUDA_DEVICE_MAX_CONNECTIONS=1
 
 if [[ -n "${LIST_IP:-}" ]]; then
     read -ra list_ip <<< "$LIST_IP"
 else
-    # declare -a list_ip=( "192.0.2.11" "192.0.2.12" "192.0.2.13" "192.0.2.14" "192.0.2.15" "192.0.2.16" )
-    declare -a list_ip=(localhost)
+    declare -a list_ip=( "localhost" )
 fi
 
 CURRENT_IP=$(hostname -I | awk '{print $1}')
@@ -103,14 +102,14 @@ else
     DISTRIBUTED_ARGS=( --nproc_per_node "$GPUS_PER_NODE" --nnodes "$NNODES" --node_rank "$NODE_RANK" --master_addr "$MASTER_ADDR" --master_port "$MASTER_PORT" )
 fi
 
-MODEL_ARGS=( --model-name llava-onevision2_5-4b )
+MODEL_ARGS=( --model-name llava-onevision2_5-2b )
 
 # Qwen3.5 hybrid-attention hyperparams (also defaulted by the arch config).
 QWEN3_5_ARGS=(
     --linear-key-head-dim 128
     --linear-value-head-dim 128
     --linear-num-key-heads 16
-    --linear-num-value-heads 32
+    --linear-num-value-heads 16
     --linear-conv-kernel-dim 4
     --full-attention-interval 4
     --mrope-section 11 11 10
@@ -180,8 +179,6 @@ MODEL_PARALLEL_ARGS=(
     --pipeline-model-parallel-size "${PP}"
     --tensor-model-parallel-size "${TP}"
     --use-distributed-optimizer
-    # --overlap-grad-reduce
-    # --overlap-param-gather
     --distributed-backend nccl
     --distributed-timeout-minutes 30   # monster packed bins can stall a rank >10min (NCCL default) -> died at it11427; 30min tolerates NFS spikes
 )

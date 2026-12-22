@@ -1,61 +1,58 @@
-#!/usr/bin/env bash
+#!/bin/bash
 # =============================================================================
-# LLaVA-OneVision-2 4B *Qwen3.5* backbone — PACKED 64k template, TP=4 + SP.
-# For stage-1.5 / later stages (packed SFT). Stage-1 ALIGNMENT uses the
-# non-packed ov25_stage_1_alignment_adapter_only.sh instead.
-# Set TRAINABLE="language_model adapter vision_model" for full stage-1.5.
-# Multi-node: export LIST_IP="<node list>" (first entry is the master) and run
-# this script on every node; without LIST_IP it runs single-node.
+# Continue-training (VIT+ADAPTER) / 4B-Qwen3.5 / PACKED / Muon
 #
-# WHAT IS DIFFERENT vs the Qwen3 (p16m3) scripts — all REQUIRED for Qwen3.5:
-#   * AIAK_TRAINING_PATH -> /workspace/LLaVA-OneVision-2.5  (the tree with the
-#     Qwen3.5 hybrid-attention backbone; the old baseline tree has no qwen3_5).
-#   * --model-name llava-onevision2_5-4b  (hybrid GatedDeltaNet+full attn;
-#     language_model_type=qwen3_5 is set by the arch config, NOT the CLI).
-#   * TOKENIZER = the Qwen3.5 processor (vocab 248320, image_pad=248056).  The
-#     old p16m33 tokenizer is vocab 151936 and is INCOMPATIBLE.
-#   * --load = the TP4 mcore ckpt converted from the merged Qwen3.5 HF model.
-#   * SP + M-RoPE fix (commit 21fc2db) is required and already in this tree.
+# Resumes from the COMPLETED Qwen3.5 stage-1 adapter-only alignment checkpoint
+# (iter_0002181) and continues training with adapter + vision_model trainable
+# (LLM frozen), on the packed SFT mix, using the muon optimizer.
 #
-# DATA: the offline-packed webdataset stores RAW conversation text + image
-#   bytes (NOT pre-tokenized ids); tokenization is done live at load with
-#   --hf-tokenizer-path. So the EXISTING mixed_64k bins are reused as-is with
-#   the Qwen3.5 tokenizer -- no re-tokenization needed. The only tokenizer-
-#   dependent artifact is the bin grouping (s2/s3 token-length packing): if
-#   Qwen3.5 token counts per sample differ enough from the packing tokenizer,
-#   near-64k bins may overflow and get dropped at load. If that loss is
-#   material, re-run ONLY offline_packing s2(+s3+s4) with the Qwen3.5
-#   tokenizer to re-bin (no image reprocessing). Image token count is
-#   unchanged (depends on merge3, not the text tokenizer).
+# Modeled on the p16m3 packed-muon recipe, with the Qwen3.5-specific plumbing carried over from the stage-1 script:
+#   * AIAK_TRAINING_PATH -> /workspace/LLaVA-OneVision-2.5 (qwen3_5 backbone)
+#   * --model-name llava-onevision2_5-4b + QWEN3_5_ARGS (linear-attn / M-RoPE)
+#   * Qwen3.5 processor tokenizer (vocab 248320); packed wds stores raw
+#     text+images tokenized live, so it is reused as-is with this tokenizer.
+#   * --cross-entropy-loss-fusion (large 248320 vocab CE at TP1).
 #
-# Stage: default trains the ADAPTER ONLY (the merged model ships a randomly
-#   initialized merger/adapter — align it first).  Set TRAINABLE to
-#   "language_model adapter vision_model" for the later full (stage-1.5) run.
+# NEW-STAGE semantics: the stage-1 checkpoint provides ONLY the pretrained
+# weights (initialization). --finetune loads those weights, resets iteration to
+# 0 and skips optimizer/rng/dataloader state, so this stage trains from step 0
+# with a fresh muon optimizer and a fresh cosine LR schedule (warmup from 0).
 #
-# Parallelism: TP=4 PP=1 -> DP = WORLD/4.  GBS must be divisible by DP.
-#   MBS MUST be 1 (packing).  SP requires TP>1 (satisfied).
+# Multi-node: run every node on the same llava_megatron:26.07 image with no
+# forced-IB NCCL env -> keep NCCL auto-detect.
 # =============================================================================
-TP="${1:-4}"
+TP="${1:-1}"
 PP="${2:-1}"
-SEQ_LEN="${3:-65536}"
+SEQ_LEN="${3:-32000}"
 MBS="${4:-1}"
-GBS="${5:-32}"
-TRAINABLE="${TRAINABLE:-adapter}"
-TOTAL_SAMPLES="${TOTAL_SAMPLES:-350100}"
+GBS="${5:-8}"    # single-node demo: 1 node x8 = DP8 @ TP1 (1 microbatch/DP)
+TRAINABLE="${TRAINABLE:-adapter vision_model}"
+# Activation recompute: none | full | block:<N>. Measured on 6xA800 GBS48:
+# none OOMs (GatedDeltaNet qkvz/chunk intermediates too big even with frozen
+# LLM); block:16 (recompute 16, store 16) = 4.6 s/step vs full 5.2 (=12%% faster)
+# at 73GB peak. Default block:16.
+RECOMPUTE="${RECOMPUTE:-block:16}"
+# RESUME=1: continue THIS run from its own latest checkpoint (loads weights +
+# muon optimizer + iteration; lr schedule continues). Default 0 = fresh start
+# from the stage-1 checkpoint via --finetune (step 0, fresh optimizer).
+RESUME="${RESUME:-0}"
+TOTAL_SAMPLES="${TOTAL_SAMPLES:-8000000}"
 EPOCHS="${EPOCHS:-1}"
 NSTEP="${6:-$(( (TOTAL_SAMPLES * EPOCHS + GBS - 1) / GBS ))}"
 
-AIAK_TRAINING_PATH="${AIAK_TRAINING_PATH:-/workspace/LLaVA-OneVision-2.5}"
+AIAK_TRAINING_PATH="${AIAK_TRAINING_PATH:-/workspace/LLaVA-OneVision-2.5/}"
 AIAK_MAGATRON_PATH="${AIAK_MAGATRON_PATH:-${AIAK_TRAINING_PATH%/}/aiak_megatron}"
 
-OUTPUT_DIR="${OUTPUT_DIR:-./checkpoints}"
-# Existing mixed_64k packed webdataset (raw text + images; tokenized live).
-DATA_PATH=${DATA_PATH:-"/data/packed_64k/dataset.yaml"}
+# OUTPUT_DIR="${OUTPUT_DIR:-./checkpoints}"
+OUTPUT_DIR="${OUTPUT_DIR:-output}"
+DATA_PATH=${DATA_PATH:-"/data/dataset_sft/seed85m_video20m_47m5p_packed/dataset.yaml"}
 TOKENIZER_PATH=${TOKENIZER_PATH:-"/models/llava_onevision2_5_processor"}
-CHECKPOINT_PATH=${CHECKPOINT_PATH:-"/models/llava_onevision2_5_4b_p16m3_mcore_tp4pp1"}
+# Resume weights from the completed stage-1 adapter-only alignment run.
+CHECKPOINT_PATH=${CHECKPOINT_PATH:-"./checkpoints/ov25_stage_1_alignment_adapter_only"}
 
 export OFFLINE_PACKING_BMR=1
 export OFFLINE_PACKED_DATA=1
+export MROPE_PACKED_FIX=1
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export CUDA_DEVICE_MAX_CONNECTIONS=1
 
@@ -65,8 +62,8 @@ else
     declare -a list_ip=( "localhost" )
 fi
 
-CURRENT_IP=$(hostname -I | awk "{print \$1}")
-[ -z "$CURRENT_IP" ] && CURRENT_IP=$(hostname -i 2>/dev/null | awk "{print \$1}")
+CURRENT_IP=$(hostname -I | awk '{print $1}')
+[ -z "$CURRENT_IP" ] && CURRENT_IP=$(hostname -i 2>/dev/null | awk '{print $1}')
 
 SINGLE_NODE=0
 if [[ ${#list_ip[@]} -eq 1 && ( "${list_ip[0]}" == "localhost" || "${list_ip[0]}" == "127.0.0.1" ) ]]; then
@@ -99,7 +96,7 @@ DP_SIZE=$((WORLD_SIZE / TP / PP))
 (( MBS == 1 )) || { echo "Error: packed training requires MBS=1."; exit 1; }
 echo "World ${WORLD_SIZE} | DP ${DP_SIZE} | GBS ${GBS} | MBS ${MBS} | SEQ ${SEQ_LEN} | NSTEP ${NSTEP} | trainable=${TRAINABLE}"
 
-MASTER_PORT=${MASTER_PORT:-"26055"}
+MASTER_PORT=${MASTER_PORT:-"26000"}
 if [[ $SINGLE_NODE -eq 1 ]]; then
     DISTRIBUTED_ARGS=( --nproc_per_node "$GPUS_PER_NODE" )
 else
@@ -108,9 +105,7 @@ fi
 
 MODEL_ARGS=( --model-name llava-onevision2_5-4b )
 
-# Qwen3.5 hybrid-attention hyperparams. These also have defaults in the arch
-# config (copied onto args), but we pass them explicitly for clarity/override.
-# NOTE: language_model_type is set by the arch config (not a valid CLI choice).
+# Qwen3.5 hybrid-attention hyperparams (also defaulted by the arch config).
 QWEN3_5_ARGS=(
     --linear-key-head-dim 128
     --linear-value-head-dim 128
@@ -130,37 +125,52 @@ DATA_ARGS=(
     --data-path "$DATA_PATH"
     --dataloader-type external
     --split 100,0,0
-    --num-workers 2
+    --num-workers 16
     --chat-template qwen2-vl
 )
+
+RECOMPUTE_ARGS=()
+case "$RECOMPUTE" in
+  full)    RECOMPUTE_ARGS=( --recompute-granularity full --recompute-method uniform --recompute-num-layers 1 );;
+  block:*) RECOMPUTE_ARGS=( --recompute-granularity full --recompute-method block --recompute-num-layers "${RECOMPUTE#block:}" );;
+esac
+
+if [[ "$RESUME" == "1" ]]; then
+    LOAD_ARGS=( --load "$SAVE_CKPT_PATH" )
+else
+    LOAD_ARGS=( --finetune --load "$CHECKPOINT_PATH" --no-load-optim --no-load-rng )
+fi
 
 TRAINING_ARGS=(
     --training-phase sft
     --trainable-modules ${TRAINABLE}
     --seq-length "${SEQ_LEN}"
-    --max-position-embeddings "${SEQ_LEN}"
+    --max-position-embeddings 32768
     --init-method-std 0.02
     --micro-batch-size "${MBS}"
     --global-batch-size "${GBS}"
-    --lr 1.0e-4
+    --lr 2.0e-5
     --min-lr 1.0e-6
     --clip-grad 1.0
     --weight-decay 0
-    --optimizer adam
+    --optimizer muon
     --adam-beta1 0.9
-    --adam-beta2 0.999
-    --adam-eps 1e-08
+    --adam-beta2 0.99
+    --adam-eps 1e-05
+    --muon-momentum 0.95
+    --muon-ns-steps 5
+    --muon-matched-adamw-rms 0.2
     --norm-epsilon 1e-6
     --train-iters "$NSTEP"
     --lr-decay-iters "$NSTEP"
     --lr-decay-style cosine
-    --lr-warmup-iters 200
+    --lr-warmup-fraction 0.002
     --initial-loss-scale 65536
     --bf16
     --cross-entropy-loss-fusion
-    --load "$CHECKPOINT_PATH"
+    "${LOAD_ARGS[@]}"
     --save "$SAVE_CKPT_PATH"
-    --save-interval 500
+    --save-interval 2000
     --ckpt-format torch
     --dataloader-save "${SAVE_CKPT_PATH}/dataloader"
 )
@@ -170,12 +180,14 @@ MODEL_PARALLEL_ARGS=(
     --pipeline-model-parallel-size "${PP}"
     --tensor-model-parallel-size "${TP}"
     --use-distributed-optimizer
+    # --overlap-grad-reduce
+    # --overlap-param-gather
     --distributed-backend nccl
-    --sequence-parallel
-    --recompute-granularity full
-    --recompute-method uniform
-    --recompute-num-layers 1
+    --distributed-timeout-minutes 30   # monster packed bins can stall a rank >10min (NCCL default) -> died at it11427; 30min tolerates NFS spikes
 )
+if (( TP > 1 )); then
+    MODEL_PARALLEL_ARGS+=( --sequence-parallel )
+fi
 
 LOGGING_ARGS=(
     --log-interval 1
@@ -194,5 +206,6 @@ PYTHONPATH="$AIAK_MAGATRON_PATH:$AIAK_TRAINING_PATH:$PYTHONPATH" \
     "${DATA_ARGS[@]}" \
     "${TRAINING_ARGS[@]}" \
     "${MODEL_PARALLEL_ARGS[@]}" \
+    ${RECOMPUTE_ARGS[@]:+"${RECOMPUTE_ARGS[@]}"} \
     "${LOGGING_ARGS[@]}" \
     2>&1 | tee "$logfile"

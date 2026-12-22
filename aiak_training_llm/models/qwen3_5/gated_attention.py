@@ -28,9 +28,9 @@ from megatron.core.models.common.embeddings.rope_utils import (
 # the first sample's frequency rows. The fix applies the per-token table
 # elementwise over the whole packed row (same semantics as
 # apply_rotary_pos_emb_vision in the vision tower). Enable with
-# MROPE_PACKED_FIX=1; default OFF so long-running experiments keep their
-# launch-time semantics across auto-restarts.
-_MROPE_PACKED_FIX = os.environ.get("MROPE_PACKED_FIX", "0") == "1"
+# MROPE_PACKED_FIX=1; default ON so packed training applies per-token M-RoPE
+# correctly out of the box (set MROPE_PACKED_FIX=0 only for legacy repros).
+_MROPE_PACKED_FIX = os.environ.get("MROPE_PACKED_FIX", "1") == "1"
 _MROPE_FIX_LOGGED = False
 
 try:
