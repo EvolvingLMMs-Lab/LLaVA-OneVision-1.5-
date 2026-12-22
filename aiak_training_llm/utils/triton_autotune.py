@@ -24,11 +24,33 @@ import sys
 
 _TARGET_NUM_WARPS = (4, 8, 2, 16, 1, 32)
 
+# Kernels whose capped config must be a specific one. fla 0.5.1's GDN state recurrence
+# (chunk_gated_delta_rule_fwd_kernel_h_blockdim64), compiled by Triton 3.7 for sm_100, is racy for
+# num_warps=4 with num_stages=2 (BV 32 and 64) and with num_stages=3, BV 32: the state h differs on
+# every call (18-23 % relative L2 error under the default num_warps=4 rule below). Every other
+# config is bitwise repeatable and gives the same result; this one is the fastest of them.
+_PINNED = {
+    "chunk_gated_delta_rule_fwd_kernel_h_blockdim64": {"BV": 32, "num_warps": 2, "num_stages": 2},
+}
 
-def _pick_one(configs):
+
+def _matches(config, want):
+    for k, v in want.items():
+        got = config.kwargs.get(k) if k in getattr(config, "kwargs", {}) else getattr(config, k, None)
+        if got != v:
+            return False
+    return True
+
+
+def _pick_one(configs, name=None):
     configs = list(configs)
     if len(configs) <= 1:
         return configs
+    want = _PINNED.get(name)
+    if want is not None:
+        for c in configs:
+            if _matches(c, want):
+                return [c]
     for target in _TARGET_NUM_WARPS:
         for c in configs:
             if getattr(c, "num_warps", 4) == target:
@@ -53,7 +75,7 @@ def apply_triton_autotune_cap() -> bool:
     def _capped_run(self, *args, **kwargs):
         configs = getattr(self, "configs", None)
         if configs is not None and len(configs) > 1:
-            self.configs = _pick_one(configs)
+            self.configs = _pick_one(configs, getattr(getattr(self, "fn", None), "__name__", None))
         return orig_run(self, *args, **kwargs)
 
     Autotuner.run = _capped_run
