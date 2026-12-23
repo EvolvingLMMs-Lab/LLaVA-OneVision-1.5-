@@ -1,11 +1,11 @@
 {
   "owner": "EvolvingLMMs-Lab",
   "repo": "LLaVA-OneVision-2.5",
-  "generated_at": "2026-12-22T15:07:42.148645+00:00",
+  "generated_at": "2026-12-23T00:12:32.609201+00:00",
   "contributors": [
     {
       "login": "anxiangsir",
-      "contributions": 212,
+      "contributions": 214,
       "avatar_url": "https://avatars.githubusercontent.com/u/31175974?v=4",
       "weekly_activity": [
         {
@@ -406,9 +406,9 @@
         },
         {
           "week": "2026-12-20",
-          "commits": 3,
-          "additions": 7140,
-          "deletions": 3579
+          "commits": 4,
+          "additions": 7141,
+          "deletions": 3580
         }
       ]
     },
