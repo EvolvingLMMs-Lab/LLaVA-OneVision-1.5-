@@ -249,11 +249,13 @@ Thanks so much to all of our amazing contributors!
 If you find LLaVA-OneVision-2.5 or LLaVA-OneVision-2 useful in your research, please cite the following papers:
 
 ```bibtex
-@misc{llavaonevision2026,
+@misc{xie2026llavaonevision25codec,
   title         = {LLaVA-OneVision-2.5: Towards Codec-Native Full-Frame-Rate Streaming Intelligence},
-  author        = {{LLaVA-OneVision Contributors}},
+  author        = {Yin Xie and Yunyao Yan and Weisong Liu and Feilong Tang and Zijun Li and Kaicheng Yang and Yize Liu and Weiyang Jin and Xinjie Zhang and Xiaoyi Zhang and Xiangru Chen and Yifei Shen and Han Wang and Senqiao Yang and Ming Hu and Xiang An and Manyuan Zhang and Liangchen Liu and Ruqi Huang and Zheyu Yang and Zhangquan Chen and Yuwei Niu and Bin Qin and Zimin Ran and Sihan Xu and Zerui Chen and Xiuwei Zhao and Changrui Chen and Dehua Song and Keming Wu and De Song and Mengdi Xu and Zongyuan Ge and Ziwei Liu and Ziyong Feng and Jiankang Deng},
   year          = {2026},
-  note          = {Technical Report},
+  eprint        = {2612.38897},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
   url           = {https://arxiv.org/abs/2612.38897}
 }
 
