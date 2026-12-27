@@ -1,7 +1,7 @@
 {
   "owner": "EvolvingLMMs-Lab",
   "repo": "LLaVA-OneVision-2.5",
-  "generated_at": "2026-12-25T06:57:54.900949+00:00",
+  "generated_at": "2026-12-27T09:12:00.352070+00:00",
   "contributors": [
     {
       "login": "anxiangsir",
@@ -409,6 +409,12 @@
           "commits": 4,
           "additions": 7141,
           "deletions": 3580
+        },
+        {
+          "week": "2026-12-27",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
         }
       ]
     },
@@ -816,8 +822,14 @@
         {
           "week": "2026-12-20",
           "commits": 5,
-          "additions": 3011,
-          "deletions": 2687
+          "additions": 3006,
+          "deletions": 2682
+        },
+        {
+          "week": "2026-12-27",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
         }
       ]
     },
@@ -1224,6 +1236,12 @@
         },
         {
           "week": "2026-12-20",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-27",
           "commits": 0,
           "additions": 0,
           "deletions": 0
@@ -1636,6 +1654,12 @@
           "commits": 1,
           "additions": 582,
           "deletions": 0
+        },
+        {
+          "week": "2026-12-27",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
         }
       ]
     },
@@ -2045,6 +2069,12 @@
           "commits": 15,
           "additions": 6181,
           "deletions": 134
+        },
+        {
+          "week": "2026-12-27",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
         }
       ]
     },
@@ -2451,6 +2481,12 @@
         },
         {
           "week": "2026-12-20",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-27",
           "commits": 0,
           "additions": 0,
           "deletions": 0
@@ -2863,6 +2899,12 @@
           "commits": 0,
           "additions": 0,
           "deletions": 0
+        },
+        {
+          "week": "2026-12-27",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
         }
       ]
     },
@@ -3269,6 +3311,12 @@
         },
         {
           "week": "2026-12-20",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-27",
           "commits": 0,
           "additions": 0,
           "deletions": 0
@@ -3681,6 +3729,12 @@
           "commits": 0,
           "additions": 0,
           "deletions": 0
+        },
+        {
+          "week": "2026-12-27",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
         }
       ]
     },
@@ -4087,6 +4141,12 @@
         },
         {
           "week": "2026-12-20",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-27",
           "commits": 0,
           "additions": 0,
           "deletions": 0
@@ -4499,6 +4559,12 @@
           "commits": 0,
           "additions": 0,
           "deletions": 0
+        },
+        {
+          "week": "2026-12-27",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
         }
       ]
     },
@@ -4905,6 +4971,12 @@
         },
         {
           "week": "2026-12-20",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-27",
           "commits": 0,
           "additions": 0,
           "deletions": 0
@@ -5317,6 +5389,12 @@
           "commits": 0,
           "additions": 0,
           "deletions": 0
+        },
+        {
+          "week": "2026-12-27",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
         }
       ]
     },
@@ -5723,6 +5801,12 @@
         },
         {
           "week": "2026-12-20",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-27",
           "commits": 0,
           "additions": 0,
           "deletions": 0
@@ -6135,6 +6219,12 @@
           "commits": 0,
           "additions": 0,
           "deletions": 0
+        },
+        {
+          "week": "2026-12-27",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
         }
       ]
     },
@@ -6541,6 +6631,12 @@
         },
         {
           "week": "2026-12-20",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-27",
           "commits": 0,
           "additions": 0,
           "deletions": 0
@@ -6953,6 +7049,12 @@
           "commits": 0,
           "additions": 0,
           "deletions": 0
+        },
+        {
+          "week": "2026-12-27",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
         }
       ]
     },
@@ -7359,6 +7461,12 @@
         },
         {
           "week": "2026-12-20",
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0
+        },
+        {
+          "week": "2026-12-27",
           "commits": 0,
           "additions": 0,
           "deletions": 0
@@ -13333,11 +13441,6 @@
       "avatar_url": "https://avatars.githubusercontent.com/u/36701362?v=4"
     },
     {
-      "login": "RiceShrimp",
-      "starred_at": "2026-09-07T07:52:08Z",
-      "avatar_url": "https://avatars.githubusercontent.com/u/59684851?v=4"
-    },
-    {
       "login": "liusoon",
       "starred_at": "2026-09-08T10:36:14Z",
       "avatar_url": "https://avatars.githubusercontent.com/u/55847789?v=4"
@@ -13906,6 +14009,156 @@
       "login": "SP4595",
       "starred_at": "2026-12-25T06:32:13Z",
       "avatar_url": "https://avatars.githubusercontent.com/u/109747786?v=4"
+    },
+    {
+      "login": "Tendourisu",
+      "starred_at": "2026-12-25T07:06:52Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/161988620?v=4"
+    },
+    {
+      "login": "VoyageWang",
+      "starred_at": "2026-12-25T07:43:38Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/92557104?v=4"
+    },
+    {
+      "login": "JingxuanKang",
+      "starred_at": "2026-12-25T07:46:38Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/95452048?v=4"
+    },
+    {
+      "login": "xuyongchao-bot",
+      "starred_at": "2026-12-25T08:51:08Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/72119443?v=4"
+    },
+    {
+      "login": "WeidongLwd",
+      "starred_at": "2026-12-25T11:05:26Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/85440517?v=4"
+    },
+    {
+      "login": "Cooliber",
+      "starred_at": "2026-12-25T13:50:59Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/210040735?v=4"
+    },
+    {
+      "login": "parsecgames",
+      "starred_at": "2026-12-25T16:47:18Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/83989031?v=4"
+    },
+    {
+      "login": "OnePunchMonk",
+      "starred_at": "2026-12-25T17:25:22Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/119044997?v=4"
+    },
+    {
+      "login": "dothien393254-cpu",
+      "starred_at": "2026-12-25T18:12:12Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/369045814?v=4"
+    },
+    {
+      "login": "jeevesh415",
+      "starred_at": "2026-12-25T19:20:48Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/207299424?v=4"
+    },
+    {
+      "login": "iamaziz",
+      "starred_at": "2026-12-25T19:34:58Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/3298308?v=4"
+    },
+    {
+      "login": "MinghanLi",
+      "starred_at": "2026-12-25T22:07:01Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/31196846?v=4"
+    },
+    {
+      "login": "vvmahesh0",
+      "starred_at": "2026-12-26T02:16:31Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/120258250?v=4"
+    },
+    {
+      "login": "rootyJeon",
+      "starred_at": "2026-12-26T05:25:03Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/87302135?v=4"
+    },
+    {
+      "login": "fmfm-dev",
+      "starred_at": "2026-12-26T06:36:57Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/373492665?v=4"
+    },
+    {
+      "login": "SongOnWater",
+      "starred_at": "2026-12-26T07:00:30Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/15667656?v=4"
+    },
+    {
+      "login": "fcmk777",
+      "starred_at": "2026-12-26T07:31:01Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/222251479?v=4"
+    },
+    {
+      "login": "iwangjie",
+      "starred_at": "2026-12-26T08:19:22Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/23075587?v=4"
+    },
+    {
+      "login": "JulsdL",
+      "starred_at": "2026-12-26T09:28:44Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/64731066?v=4"
+    },
+    {
+      "login": "ShaoanWang",
+      "starred_at": "2026-12-26T10:11:02Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/42565496?v=4"
+    },
+    {
+      "login": "Megapixar86",
+      "starred_at": "2026-12-26T11:28:58Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/50011342?v=4"
+    },
+    {
+      "login": "denxv",
+      "starred_at": "2026-12-26T11:31:27Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/37133271?v=4"
+    },
+    {
+      "login": "embogomolov",
+      "starred_at": "2026-12-26T11:37:43Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/185256086?v=4"
+    },
+    {
+      "login": "june-oh",
+      "starred_at": "2026-12-26T11:56:02Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/58967612?v=4"
+    },
+    {
+      "login": "neoblackhat",
+      "starred_at": "2026-12-26T12:24:37Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/88903336?v=4"
+    },
+    {
+      "login": "max-kam",
+      "starred_at": "2026-12-26T12:36:57Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/53572789?v=4"
+    },
+    {
+      "login": "ashuuya",
+      "starred_at": "2026-12-26T18:54:07Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/28669039?v=4"
+    },
+    {
+      "login": "RiceShrimp",
+      "starred_at": "2026-12-27T03:44:56Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/59684851?v=4"
+    },
+    {
+      "login": "ckp267",
+      "starred_at": "2026-12-27T05:05:09Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/7437580?v=4"
+    },
+    {
+      "login": "frndtls",
+      "starred_at": "2026-12-27T08:52:12Z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/131675290?v=4"
     }
   ]
 }
