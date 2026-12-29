@@ -1,0 +1,1209 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="980" height="1515" viewBox="0 0 1046.7 1617.7248" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<defs>
+  <clipPath id="pdf56a80cfb">
+   <rect x="7.2" y="7.2" width="1032.3" height="1603.3248"/>
+  </clipPath>
+ </defs>
+<defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 1617.7248
+L 1046.7 1617.7248
+L 1046.7 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 43.47 69.2928
+L 1003.23 69.2928
+" clip-path="url(#pdf56a80cfb)" style="fill: none; stroke: #1a1a1a"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 339.21 106.77024
+L 997.65 106.77024
+" clip-path="url(#pdf56a80cfb)" style="fill: none; stroke: #6a737d; stroke-width: 0.6"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 43.47 141.3648
+L 1003.23 141.3648
+" clip-path="url(#pdf56a80cfb)" style="fill: none; stroke: #1a1a1a; stroke-width: 0.6"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 43.47 668.0448
+L 1003.23 668.0448
+" clip-path="url(#pdf56a80cfb)" style="fill: none; stroke: #1a1a1a; stroke-width: 0.4"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 43.47 1000.6848
+L 1003.23 1000.6848
+" clip-path="url(#pdf56a80cfb)" style="fill: none; stroke: #1a1a1a; stroke-width: 0.4"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 43.47 1333.3248
+L 1003.23 1333.3248
+" clip-path="url(#pdf56a80cfb)" style="fill: none; stroke: #1a1a1a; stroke-width: 0.4"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 141.12 640.3248
+L 1003.23 640.3248
+" clip-path="url(#pdf56a80cfb)" style="fill: none; stroke: #1a1a1a; stroke-width: 0.4"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 141.12 972.9648
+L 1003.23 972.9648
+" clip-path="url(#pdf56a80cfb)" style="fill: none; stroke: #1a1a1a; stroke-width: 0.4"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 141.12 1305.6048
+L 1003.23 1305.6048
+" clip-path="url(#pdf56a80cfb)" style="fill: none; stroke: #1a1a1a; stroke-width: 0.4"/>
+   </g>
+   <g id="line2d_10">
+    <path d="M 141.12 1555.0848
+L 1003.23 1555.0848
+" clip-path="url(#pdf56a80cfb)" style="fill: none; stroke: #1a1a1a; stroke-width: 0.4"/>
+   </g>
+   <g id="line2d_11">
+    <path d="M 43.47 1582.8048
+L 1003.23 1582.8048
+" clip-path="url(#pdf56a80cfb)" style="fill: none; stroke: #1a1a1a"/>
+   </g>
+   <g id="caption-multimodal">
+    <text style="font-weight: 700; font-size: 20px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="43.47" y="50.095294" transform="rotate(-0 43.47 50.095294)">Table 3. Multimodal benchmarks for LLaVA-OneVision-2 (8B).</text>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="46.26" y="111.18692" transform="rotate(-0 46.26 111.18692)">Benchmark</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 16px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="668.43" y="92.90849" transform="rotate(-0 668.43 92.90849)">8B</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 16px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="127.50305" transform="rotate(-0 389.43 127.50305)">OV2</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 16px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="127.50305" transform="rotate(-0 501.03 127.50305)">Qwen3-VL</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 16px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="127.50305" transform="rotate(-0 612.63 127.50305)">Keye-VL-1.5</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 16px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="127.50305" transform="rotate(-0 724.23 127.50305)">InternVL-3.5</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 16px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="127.50305" transform="rotate(-0 835.83 127.50305)">PLM</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 16px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="127.50305" transform="rotate(-0 947.43 127.50305)">OV1.5</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 15px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="46.26" y="410.296987" transform="rotate(-0 46.26 410.296987)">Video</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 15px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="46.26" y="838.503863" transform="rotate(-0 46.26 838.503863)">Spatial</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 15px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="46.26" y="1170.806363" transform="rotate(-0 46.26 1170.806363)">Image</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 15px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="46.26" y="1462.097222" transform="rotate(-0 46.26 1462.097222)">Tracking</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="159.64148" transform="rotate(-0 145.584 159.64148)">VideoMME</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="159.640816" transform="rotate(-0 389.43 159.640816)">71.9</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="159.640816" transform="rotate(-0 501.03 159.640816)">71.4</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="159.640816" transform="rotate(-0 612.63 159.640816)">73.0</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="159.640816" transform="rotate(-0 724.23 159.640816)">65.9</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="159.640816" transform="rotate(-0 835.83 159.640816)">60.5</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="159.640816" transform="rotate(-0 947.43 159.640816)">61.1</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="187.36148" transform="rotate(-0 145.584 187.36148)">VideoMME (w/ sub)</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="187.360816" transform="rotate(-0 389.43 187.360816)">76.3</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="187.360816" transform="rotate(-0 501.03 187.360816)">75.6</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="187.360816" transform="rotate(-0 612.63 187.360816)">76.2</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="187.360816" transform="rotate(-0 724.23 187.360816)">68.6</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="187.360816" transform="rotate(-0 835.83 187.360816)">65.6</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="187.360816" transform="rotate(-0 947.43 187.360816)">65.5</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="215.08148" transform="rotate(-0 145.584 215.08148)">VideoMME-v2-64</text>
+   </g>
+   <g id="text_28">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="215.080816" transform="rotate(-0 389.43 215.080816)">19.9</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="215.080816" transform="rotate(-0 501.03 215.080816)">18.2</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="215.080816" transform="rotate(-0 612.63 215.080816)">14.1</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="215.080816" transform="rotate(-0 724.23 215.080816)">14.6</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="215.080816" transform="rotate(-0 835.83 215.080816)">8.7</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="215.080816" transform="rotate(-0 947.43 215.080816)">9.1</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="242.80148" transform="rotate(-0 145.584 242.80148)">MLVU-dev</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="242.800816" transform="rotate(-0 389.43 242.800816)">76.6</text>
+   </g>
+   <g id="text_36">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="242.800816" transform="rotate(-0 501.03 242.800816)">78.1</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="242.800816" transform="rotate(-0 612.63 242.800816)">75.0</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="242.800816" transform="rotate(-0 724.23 242.800816)">71.0</text>
+   </g>
+   <g id="text_39">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="242.800816" transform="rotate(-0 835.83 242.800816)">66.4</text>
+   </g>
+   <g id="text_40">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="242.800816" transform="rotate(-0 947.43 242.800816)">62.1</text>
+   </g>
+   <g id="text_41">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="270.52148" transform="rotate(-0 145.584 270.52148)">LVBench</text>
+   </g>
+   <g id="text_42">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="270.520816" transform="rotate(-0 389.43 270.520816)">55.5</text>
+   </g>
+   <g id="text_43">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="270.520816" transform="rotate(-0 501.03 270.520816)">58.0</text>
+   </g>
+   <g id="text_44">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="270.520816" transform="rotate(-0 612.63 270.520816)">42.8</text>
+   </g>
+   <g id="text_45">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="270.520816" transform="rotate(-0 724.23 270.520816)">46.7</text>
+   </g>
+   <g id="text_46">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="270.520816" transform="rotate(-0 835.83 270.520816)">44.5</text>
+   </g>
+   <g id="text_47">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="270.520816" transform="rotate(-0 947.43 270.520816)">40.1</text>
+   </g>
+   <g id="text_48">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="298.24148" transform="rotate(-0 145.584 298.24148)">LongVideoBench</text>
+   </g>
+   <g id="text_49">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="298.240816" transform="rotate(-0 389.43 298.240816)">66.9</text>
+   </g>
+   <g id="text_50">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="298.240816" transform="rotate(-0 501.03 298.240816)">68.0</text>
+   </g>
+   <g id="text_51">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="298.240816" transform="rotate(-0 612.63 298.240816)">66.0</text>
+   </g>
+   <g id="text_52">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="298.240816" transform="rotate(-0 724.23 298.240816)">62.4</text>
+   </g>
+   <g id="text_53">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="298.240816" transform="rotate(-0 835.83 298.240816)">59.6</text>
+   </g>
+   <g id="text_54">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="298.240816" transform="rotate(-0 947.43 298.240816)">56.2</text>
+   </g>
+   <g id="text_55">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="325.96148" transform="rotate(-0 145.584 325.96148)">MMVU-val</text>
+   </g>
+   <g id="text_56">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="325.960816" transform="rotate(-0 389.43 325.960816)">56.2</text>
+   </g>
+   <g id="text_57">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="325.960816" transform="rotate(-0 501.03 325.960816)">58.7</text>
+   </g>
+   <g id="text_58">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="325.960816" transform="rotate(-0 612.63 325.960816)">68.3</text>
+   </g>
+   <g id="text_59">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="325.960816" transform="rotate(-0 724.23 325.960816)">60.2</text>
+   </g>
+   <g id="text_60">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="325.960816" transform="rotate(-0 835.83 325.960816)">43.3</text>
+   </g>
+   <g id="text_61">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="325.960816" transform="rotate(-0 947.43 325.960816)">50.1</text>
+   </g>
+   <g id="text_62">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="353.68148" transform="rotate(-0 145.584 353.68148)">VideoEval-Pro</text>
+   </g>
+   <g id="text_63">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="353.680816" transform="rotate(-0 389.43 353.680816)">61.5</text>
+   </g>
+   <g id="text_64">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="353.680816" transform="rotate(-0 501.03 353.680816)">59.2</text>
+   </g>
+   <g id="text_65">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="353.680816" transform="rotate(-0 612.63 353.680816)">54.9</text>
+   </g>
+   <g id="text_66">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="353.680816" transform="rotate(-0 724.23 353.680816)">50.1</text>
+   </g>
+   <g id="text_67">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="353.680816" transform="rotate(-0 835.83 353.680816)">47.2</text>
+   </g>
+   <g id="text_68">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="353.680816" transform="rotate(-0 947.43 353.680816)">44.8</text>
+   </g>
+   <g id="text_69">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="381.400816" transform="rotate(-0 145.584 381.400816)">MMOU</text>
+   </g>
+   <g id="text_70">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="381.400816" transform="rotate(-0 389.43 381.400816)">39.5</text>
+   </g>
+   <g id="text_71">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="381.400816" transform="rotate(-0 501.03 381.400816)">40.6</text>
+   </g>
+   <g id="text_72">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="381.400816" transform="rotate(-0 612.63 381.400816)">35.3</text>
+   </g>
+   <g id="text_73">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="381.400816" transform="rotate(-0 724.23 381.400816)">36.1</text>
+   </g>
+   <g id="text_74">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="381.400816" transform="rotate(-0 835.83 381.400816)">26.2</text>
+   </g>
+   <g id="text_75">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="381.400816" transform="rotate(-0 947.43 381.400816)">30.7</text>
+   </g>
+   <g id="text_76">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="409.12148" transform="rotate(-0 145.584 409.12148)">MV-Bench</text>
+   </g>
+   <g id="text_77">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="409.120816" transform="rotate(-0 389.43 409.120816)">66.2</text>
+   </g>
+   <g id="text_78">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="409.120816" transform="rotate(-0 501.03 409.120816)">69.0</text>
+   </g>
+   <g id="text_79">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="409.120816" transform="rotate(-0 612.63 409.120816)">56.9</text>
+   </g>
+   <g id="text_80">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="409.120816" transform="rotate(-0 724.23 409.120816)">72.1</text>
+   </g>
+   <g id="text_81">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="409.120816" transform="rotate(-0 835.83 409.120816)">77.1</text>
+   </g>
+   <g id="text_82">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="409.120816" transform="rotate(-0 947.43 409.120816)">51.2</text>
+   </g>
+   <g id="text_83">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="436.840816" transform="rotate(-0 145.584 436.840816)">NextQA</text>
+   </g>
+   <g id="text_84">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="436.840816" transform="rotate(-0 389.43 436.840816)">82.5</text>
+   </g>
+   <g id="text_85">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="436.840816" transform="rotate(-0 501.03 436.840816)">83.4</text>
+   </g>
+   <g id="text_86">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="436.840816" transform="rotate(-0 612.63 436.840816)">75.8</text>
+   </g>
+   <g id="text_87">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="436.840816" transform="rotate(-0 724.23 436.840816)">82.0</text>
+   </g>
+   <g id="text_88">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="436.840816" transform="rotate(-0 835.83 436.840816)">84.1</text>
+   </g>
+   <g id="text_89">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="436.840816" transform="rotate(-0 947.43 436.840816)">73.7</text>
+   </g>
+   <g id="text_90">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="464.560816" transform="rotate(-0 145.584 464.560816)">TempCompass-MC</text>
+   </g>
+   <g id="text_91">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="464.560816" transform="rotate(-0 389.43 464.560816)">74.5</text>
+   </g>
+   <g id="text_92">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="464.560816" transform="rotate(-0 501.03 464.560816)">74.3</text>
+   </g>
+   <g id="text_93">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="464.560816" transform="rotate(-0 612.63 464.560816)">75.5</text>
+   </g>
+   <g id="text_94">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="464.560816" transform="rotate(-0 724.23 464.560816)">70.4</text>
+   </g>
+   <g id="text_95">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="464.560816" transform="rotate(-0 835.83 464.560816)">72.7</text>
+   </g>
+   <g id="text_96">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="464.560816" transform="rotate(-0 947.43 464.560816)">57.5</text>
+   </g>
+   <g id="text_97">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="492.28148" transform="rotate(-0 145.584 492.28148)">t/Charades</text>
+   </g>
+   <g id="text_98">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="492.280816" transform="rotate(-0 389.43 492.280816)">53.5</text>
+   </g>
+   <g id="text_99">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="492.280816" transform="rotate(-0 501.03 492.280816)">48.3</text>
+   </g>
+   <g id="text_100">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="492.280816" transform="rotate(-0 612.63 492.280816)">45.4</text>
+   </g>
+   <g id="text_101">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="492.280816" transform="rotate(-0 724.23 492.280816)">27.8</text>
+   </g>
+   <g id="text_102">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="492.280816" transform="rotate(-0 835.83 492.280816)">34.5</text>
+   </g>
+   <g id="text_103">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="492.280816" transform="rotate(-0 947.43 492.280816)">15.6</text>
+   </g>
+   <g id="text_104">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="520.000816" transform="rotate(-0 145.584 520.000816)">t/ActivityNet</text>
+   </g>
+   <g id="text_105">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="520.000816" transform="rotate(-0 389.43 520.000816)">53.8</text>
+   </g>
+   <g id="text_106">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="520.000816" transform="rotate(-0 501.03 520.000816)">46.8</text>
+   </g>
+   <g id="text_107">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="520.000816" transform="rotate(-0 612.63 520.000816)">41.3</text>
+   </g>
+   <g id="text_108">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="520.000816" transform="rotate(-0 724.23 520.000816)">31.3</text>
+   </g>
+   <g id="text_109">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="520.000816" transform="rotate(-0 835.83 520.000816)">7.6</text>
+   </g>
+   <g id="text_110">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="520.000816" transform="rotate(-0 947.43 520.000816)">17.7</text>
+   </g>
+   <g id="text_111">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="547.72148" transform="rotate(-0 145.584 547.72148)">t/QVHighlights</text>
+   </g>
+   <g id="text_112">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="547.720816" transform="rotate(-0 389.43 547.720816)">66.4</text>
+   </g>
+   <g id="text_113">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="547.720816" transform="rotate(-0 501.03 547.720816)">59.4</text>
+   </g>
+   <g id="text_114">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="547.720816" transform="rotate(-0 612.63 547.720816)">55.5</text>
+   </g>
+   <g id="text_115">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="547.720816" transform="rotate(-0 724.23 547.720816)">31.3</text>
+   </g>
+   <g id="text_116">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="547.720816" transform="rotate(-0 835.83 547.720816)">4.2</text>
+   </g>
+   <g id="text_117">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="547.720816" transform="rotate(-0 947.43 547.720816)">21.0</text>
+   </g>
+   <g id="text_118">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="575.440816" transform="rotate(-0 145.584 575.440816)">JumpScore</text>
+   </g>
+   <g id="text_119">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="575.440816" transform="rotate(-0 389.43 575.440816)">74.9</text>
+   </g>
+   <g id="text_120">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="575.440816" transform="rotate(-0 501.03 575.440816)">30.1</text>
+   </g>
+   <g id="text_121">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="575.440816" transform="rotate(-0 612.63 575.440816)">39.6</text>
+   </g>
+   <g id="text_122">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="575.440816" transform="rotate(-0 724.23 575.440816)">11.0</text>
+   </g>
+   <g id="text_123">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="575.440816" transform="rotate(-0 835.83 575.440816)">13.1</text>
+   </g>
+   <g id="text_124">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="575.440816" transform="rotate(-0 947.43 575.440816)">2.1</text>
+   </g>
+   <g id="text_125">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="603.16148" transform="rotate(-0 145.584 603.16148)">VSI-Bench</text>
+   </g>
+   <g id="text_126">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="603.160816" transform="rotate(-0 389.43 603.160816)">70.9</text>
+   </g>
+   <g id="text_127">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="603.160816" transform="rotate(-0 501.03 603.160816)">59.1</text>
+   </g>
+   <g id="text_128">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="603.160816" transform="rotate(-0 612.63 603.160816)">36.4</text>
+   </g>
+   <g id="text_129">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="603.160816" transform="rotate(-0 724.23 603.160816)">56.0</text>
+   </g>
+   <g id="text_130">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="603.160816" transform="rotate(-0 835.83 603.160816)">27.9</text>
+   </g>
+   <g id="text_131">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="603.160816" transform="rotate(-0 947.43 603.160816)">30.2</text>
+   </g>
+   <g id="text_132">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="630.880816" transform="rotate(-0 145.584 630.880816)">ReVSI</text>
+   </g>
+   <g id="text_133">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="630.880816" transform="rotate(-0 389.43 630.880816)">57.6</text>
+   </g>
+   <g id="text_134">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="630.880816" transform="rotate(-0 501.03 630.880816)">48.9</text>
+   </g>
+   <g id="text_135">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="630.880816" transform="rotate(-0 612.63 630.880816)">32.4</text>
+   </g>
+   <g id="text_136">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="630.880816" transform="rotate(-0 724.23 630.880816)">47.9</text>
+   </g>
+   <g id="text_137">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="630.880816" transform="rotate(-0 835.83 630.880816)">30.7</text>
+   </g>
+   <g id="text_138">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="630.880816" transform="rotate(-0 947.43 630.880816)">33.5</text>
+   </g>
+   <g id="text_139">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="658.600816" transform="rotate(-0 145.584 658.600816)">Average</text>
+   </g>
+   <g id="text_140">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="658.600816" transform="rotate(-0 389.43 658.600816)">62.5</text>
+   </g>
+   <g id="text_141">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="658.600816" transform="rotate(-0 501.03 658.600816)">58.2</text>
+   </g>
+   <g id="text_142">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="658.600816" transform="rotate(-0 612.63 658.600816)">53.6</text>
+   </g>
+   <g id="text_143">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="658.600816" transform="rotate(-0 724.23 658.600816)">50.3</text>
+   </g>
+   <g id="text_144">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="658.600816" transform="rotate(-0 835.83 658.600816)">43.0</text>
+   </g>
+   <g id="text_145">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="658.600816" transform="rotate(-0 947.43 658.600816)">40.1</text>
+   </g>
+   <g id="text_146">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="686.320816" transform="rotate(-0 145.584 686.320816)">CRPE</text>
+   </g>
+   <g id="text_147">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="686.320816" transform="rotate(-0 389.43 686.320816)">77.3</text>
+   </g>
+   <g id="text_148">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="686.320816" transform="rotate(-0 501.03 686.320816)">77.7</text>
+   </g>
+   <g id="text_149">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="686.320816" transform="rotate(-0 612.63 686.320816)">75.2</text>
+   </g>
+   <g id="text_150">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="686.320816" transform="rotate(-0 724.23 686.320816)">75.0</text>
+   </g>
+   <g id="text_151">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="686.320816" transform="rotate(-0 835.83 686.320816)">77.0</text>
+   </g>
+   <g id="text_152">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="686.320816" transform="rotate(-0 947.43 686.320816)">74.8</text>
+   </g>
+   <g id="text_153">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="714.040816" transform="rotate(-0 145.584 714.040816)">MetaVQA</text>
+   </g>
+   <g id="text_154">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="714.040816" transform="rotate(-0 389.43 714.040816)">69.1</text>
+   </g>
+   <g id="text_155">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="714.040816" transform="rotate(-0 501.03 714.040816)">68.7</text>
+   </g>
+   <g id="text_156">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="714.040816" transform="rotate(-0 612.63 714.040816)">59.2</text>
+   </g>
+   <g id="text_157">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="714.040816" transform="rotate(-0 724.23 714.040816)">65.7</text>
+   </g>
+   <g id="text_158">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="714.040816" transform="rotate(-0 835.83 714.040816)">45.4</text>
+   </g>
+   <g id="text_159">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="714.040816" transform="rotate(-0 947.43 714.040816)">67.1</text>
+   </g>
+   <g id="text_160">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="741.760816" transform="rotate(-0 145.584 741.760816)">ERQA</text>
+   </g>
+   <g id="text_161">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="741.760816" transform="rotate(-0 389.43 741.760816)">43.3</text>
+   </g>
+   <g id="text_162">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="741.760816" transform="rotate(-0 501.03 741.760816)">42.3</text>
+   </g>
+   <g id="text_163">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="741.760816" transform="rotate(-0 612.63 741.760816)">38.3</text>
+   </g>
+   <g id="text_164">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="741.760816" transform="rotate(-0 724.23 741.760816)">41.8</text>
+   </g>
+   <g id="text_165">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="741.760816" transform="rotate(-0 835.83 741.760816)">44.3</text>
+   </g>
+   <g id="text_166">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="741.760816" transform="rotate(-0 947.43 741.760816)">41.5</text>
+   </g>
+   <g id="text_167">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="769.48148" transform="rotate(-0 145.584 769.48148)">CV-Bench 2D</text>
+   </g>
+   <g id="text_168">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="769.480816" transform="rotate(-0 389.43 769.480816)">82.6</text>
+   </g>
+   <g id="text_169">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="769.480816" transform="rotate(-0 501.03 769.480816)">81.0</text>
+   </g>
+   <g id="text_170">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="769.480816" transform="rotate(-0 612.63 769.480816)">78.2</text>
+   </g>
+   <g id="text_171">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="769.480816" transform="rotate(-0 724.23 769.480816)">77.9</text>
+   </g>
+   <g id="text_172">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="769.480816" transform="rotate(-0 835.83 769.480816)">80.6</text>
+   </g>
+   <g id="text_173">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="769.480816" transform="rotate(-0 947.43 769.480816)">76.5</text>
+   </g>
+   <g id="text_174">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="797.20148" transform="rotate(-0 145.584 797.20148)">CV-Bench 3D</text>
+   </g>
+   <g id="text_175">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="797.200816" transform="rotate(-0 389.43 797.200816)">92.8</text>
+   </g>
+   <g id="text_176">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="797.200816" transform="rotate(-0 501.03 797.200816)">92.3</text>
+   </g>
+   <g id="text_177">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="797.200816" transform="rotate(-0 612.63 797.200816)">82.0</text>
+   </g>
+   <g id="text_178">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="797.200816" transform="rotate(-0 724.23 797.200816)">86.3</text>
+   </g>
+   <g id="text_179">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="797.200816" transform="rotate(-0 835.83 797.200816)">82.4</text>
+   </g>
+   <g id="text_180">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="797.200816" transform="rotate(-0 947.43 797.200816)">82.9</text>
+   </g>
+   <g id="text_181">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="824.920816" transform="rotate(-0 145.584 824.920816)">CrossPoint</text>
+   </g>
+   <g id="text_182">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="824.920816" transform="rotate(-0 389.43 824.920816)">61.9</text>
+   </g>
+   <g id="text_183">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="824.920816" transform="rotate(-0 501.03 824.920816)">26.9</text>
+   </g>
+   <g id="text_184">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="824.920816" transform="rotate(-0 612.63 824.920816)">20.2</text>
+   </g>
+   <g id="text_185">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="824.920816" transform="rotate(-0 724.23 824.920816)">20.2</text>
+   </g>
+   <g id="text_186">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="824.920816" transform="rotate(-0 835.83 824.920816)">15.7</text>
+   </g>
+   <g id="text_187">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="824.920816" transform="rotate(-0 947.43 824.920816)">15.9</text>
+   </g>
+   <g id="text_188">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="852.64148" transform="rotate(-0 145.584 852.64148)">EmbSpatial</text>
+   </g>
+   <g id="text_189">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="852.640816" transform="rotate(-0 389.43 852.640816)">78.1</text>
+   </g>
+   <g id="text_190">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="852.640816" transform="rotate(-0 501.03 852.640816)">77.5</text>
+   </g>
+   <g id="text_191">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="852.640816" transform="rotate(-0 612.63 852.640816)">66.3</text>
+   </g>
+   <g id="text_192">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="852.640816" transform="rotate(-0 724.23 852.640816)">73.2</text>
+   </g>
+   <g id="text_193">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="852.640816" transform="rotate(-0 835.83 852.640816)">73.5</text>
+   </g>
+   <g id="text_194">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="852.640816" transform="rotate(-0 947.43 852.640816)">64.2</text>
+   </g>
+   <g id="text_195">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="880.360816" transform="rotate(-0 145.584 880.360816)">SAT</text>
+   </g>
+   <g id="text_196">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="880.360816" transform="rotate(-0 389.43 880.360816)">69.3</text>
+   </g>
+   <g id="text_197">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="880.360816" transform="rotate(-0 501.03 880.360816)">69.3</text>
+   </g>
+   <g id="text_198">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="880.360816" transform="rotate(-0 612.63 880.360816)">62.7</text>
+   </g>
+   <g id="text_199">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="880.360816" transform="rotate(-0 724.23 880.360816)">54.7</text>
+   </g>
+   <g id="text_200">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="880.360816" transform="rotate(-0 835.83 880.360816)">36.7</text>
+   </g>
+   <g id="text_201">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="880.360816" transform="rotate(-0 947.43 880.360816)">61.3</text>
+   </g>
+   <g id="text_202">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="908.08148" transform="rotate(-0 145.584 908.08148)">MMSI-Bench</text>
+   </g>
+   <g id="text_203">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="908.080816" transform="rotate(-0 389.43 908.080816)">29.6</text>
+   </g>
+   <g id="text_204">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="908.080816" transform="rotate(-0 501.03 908.080816)">31.0</text>
+   </g>
+   <g id="text_205">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="908.080816" transform="rotate(-0 612.63 908.080816)">26.7</text>
+   </g>
+   <g id="text_206">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="908.080816" transform="rotate(-0 724.23 908.080816)">28.1</text>
+   </g>
+   <g id="text_207">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="908.080816" transform="rotate(-0 835.83 908.080816)">31.4</text>
+   </g>
+   <g id="text_208">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="908.080816" transform="rotate(-0 947.43 908.080816)">28.3</text>
+   </g>
+   <g id="text_209">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="935.800816" transform="rotate(-0 145.584 935.800816)">BLINK</text>
+   </g>
+   <g id="text_210">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="935.800816" transform="rotate(-0 389.43 935.800816)">63.5</text>
+   </g>
+   <g id="text_211">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="935.800816" transform="rotate(-0 501.03 935.800816)">65.1</text>
+   </g>
+   <g id="text_212">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="935.800816" transform="rotate(-0 612.63 935.800816)">52.2</text>
+   </g>
+   <g id="text_213">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="935.800816" transform="rotate(-0 724.23 935.800816)">55.7</text>
+   </g>
+   <g id="text_214">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="935.800816" transform="rotate(-0 835.83 935.800816)">56.0</text>
+   </g>
+   <g id="text_215">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="935.800816" transform="rotate(-0 947.43 935.800816)">48.3</text>
+   </g>
+   <g id="text_216">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="963.52148" transform="rotate(-0 145.584 963.52148)">TraceSpatial-3D</text>
+   </g>
+   <g id="text_217">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="963.520816" transform="rotate(-0 389.43 963.520816)">31.0</text>
+   </g>
+   <g id="text_218">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="963.520816" transform="rotate(-0 501.03 963.520816)">8.0</text>
+   </g>
+   <g id="text_219">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="963.520816" transform="rotate(-0 612.63 963.520816)">3.0</text>
+   </g>
+   <g id="text_220">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="963.520816" transform="rotate(-0 724.23 963.520816)">4.0</text>
+   </g>
+   <g id="text_221">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="963.520816" transform="rotate(-0 835.83 963.520816)">1.0</text>
+   </g>
+   <g id="text_222">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="963.520816" transform="rotate(-0 947.43 963.520816)">1.0</text>
+   </g>
+   <g id="text_223">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="991.240816" transform="rotate(-0 145.584 991.240816)">Average</text>
+   </g>
+   <g id="text_224">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="991.240816" transform="rotate(-0 389.43 991.240816)">63.5</text>
+   </g>
+   <g id="text_225">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="991.240816" transform="rotate(-0 501.03 991.240816)">58.2</text>
+   </g>
+   <g id="text_226">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="991.240816" transform="rotate(-0 612.63 991.240816)">51.3</text>
+   </g>
+   <g id="text_227">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="991.240816" transform="rotate(-0 724.23 991.240816)">53.0</text>
+   </g>
+   <g id="text_228">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="991.240816" transform="rotate(-0 835.83 991.240816)">49.5</text>
+   </g>
+   <g id="text_229">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="991.240816" transform="rotate(-0 947.43 991.240816)">51.1</text>
+   </g>
+   <g id="text_230">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="1018.960816" transform="rotate(-0 145.584 1018.960816)">MMStar</text>
+   </g>
+   <g id="text_231">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="1018.960816" transform="rotate(-0 389.43 1018.960816)">64.8</text>
+   </g>
+   <g id="text_232">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="1018.960816" transform="rotate(-0 501.03 1018.960816)">62.9</text>
+   </g>
+   <g id="text_233">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="1018.960816" transform="rotate(-0 612.63 1018.960816)">73.6</text>
+   </g>
+   <g id="text_234">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="1018.960816" transform="rotate(-0 724.23 1018.960816)">66.6</text>
+   </g>
+   <g id="text_235">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="1018.960816" transform="rotate(-0 835.83 1018.960816)">57.9</text>
+   </g>
+   <g id="text_236">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="1018.960816" transform="rotate(-0 947.43 1018.960816)">67.9</text>
+   </g>
+   <g id="text_237">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="1046.68148" transform="rotate(-0 145.584 1046.68148)">MMBench_en</text>
+   </g>
+   <g id="text_238">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="1046.680816" transform="rotate(-0 389.43 1046.680816)">85.7</text>
+   </g>
+   <g id="text_239">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="1046.680816" transform="rotate(-0 501.03 1046.680816)">84.9</text>
+   </g>
+   <g id="text_240">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="1046.680816" transform="rotate(-0 612.63 1046.680816)">88.5</text>
+   </g>
+   <g id="text_241">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="1046.680816" transform="rotate(-0 724.23 1046.680816)">87.9</text>
+   </g>
+   <g id="text_242">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="1046.680816" transform="rotate(-0 835.83 1046.680816)">80.2</text>
+   </g>
+   <g id="text_243">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="1046.680816" transform="rotate(-0 947.43 1046.680816)">85.6</text>
+   </g>
+   <g id="text_244">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="1074.400816" transform="rotate(-0 145.584 1074.400816)">DocVQA</text>
+   </g>
+   <g id="text_245">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="1074.400816" transform="rotate(-0 389.43 1074.400816)">95.2</text>
+   </g>
+   <g id="text_246">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="1074.400816" transform="rotate(-0 501.03 1074.400816)">95.7</text>
+   </g>
+   <g id="text_247">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="1074.400816" transform="rotate(-0 612.63 1074.400816)">94.9</text>
+   </g>
+   <g id="text_248">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="1074.400816" transform="rotate(-0 724.23 1074.400816)">92.3</text>
+   </g>
+   <g id="text_249">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="1074.400816" transform="rotate(-0 835.83 1074.400816)">94.6</text>
+   </g>
+   <g id="text_250">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="1074.400816" transform="rotate(-0 947.43 1074.400816)">97.8</text>
+   </g>
+   <g id="text_251">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="1102.12148" transform="rotate(-0 145.584 1102.12148)">ChartQA</text>
+   </g>
+   <g id="text_252">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="1102.120816" transform="rotate(-0 389.43 1102.120816)">85.9</text>
+   </g>
+   <g id="text_253">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="1102.120816" transform="rotate(-0 501.03 1102.120816)">85.1</text>
+   </g>
+   <g id="text_254">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="1102.120816" transform="rotate(-0 612.63 1102.120816)">84.7</text>
+   </g>
+   <g id="text_255">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="1102.120816" transform="rotate(-0 724.23 1102.120816)">86.7</text>
+   </g>
+   <g id="text_256">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="1102.120816" transform="rotate(-0 835.83 1102.120816)">85.5</text>
+   </g>
+   <g id="text_257">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="1102.120816" transform="rotate(-0 947.43 1102.120816)">86.5</text>
+   </g>
+   <g id="text_258">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="1129.84148" transform="rotate(-0 145.584 1129.84148)">InfoVQA</text>
+   </g>
+   <g id="text_259">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="1129.840816" transform="rotate(-0 389.43 1129.840816)">74.4</text>
+   </g>
+   <g id="text_260">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="1129.840816" transform="rotate(-0 501.03 1129.840816)">83.4</text>
+   </g>
+   <g id="text_261">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="1129.840816" transform="rotate(-0 612.63 1129.840816)">76.9</text>
+   </g>
+   <g id="text_262">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="1129.840816" transform="rotate(-0 724.23 1129.840816)">79.1</text>
+   </g>
+   <g id="text_263">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="1129.840816" transform="rotate(-0 835.83 1129.840816)">80.0</text>
+   </g>
+   <g id="text_264">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="1129.840816" transform="rotate(-0 947.43 1129.840816)">79.1</text>
+   </g>
+   <g id="text_265">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="1157.56148" transform="rotate(-0 145.584 1157.56148)">OCRBench</text>
+   </g>
+   <g id="text_266">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="1157.560816" transform="rotate(-0 389.43 1157.560816)">78.2</text>
+   </g>
+   <g id="text_267">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="1157.560816" transform="rotate(-0 501.03 1157.560816)">84.7</text>
+   </g>
+   <g id="text_268">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="1157.560816" transform="rotate(-0 612.63 1157.560816)">84.8</text>
+   </g>
+   <g id="text_269">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="1157.560816" transform="rotate(-0 724.23 1157.560816)">84.0</text>
+   </g>
+   <g id="text_270">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="1157.560816" transform="rotate(-0 835.83 1157.560816)">83.2</text>
+   </g>
+   <g id="text_271">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="1157.560816" transform="rotate(-0 947.43 1157.560816)">82.6</text>
+   </g>
+   <g id="text_272">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="1185.280816" transform="rotate(-0 145.584 1185.280816)">AI2D</text>
+   </g>
+   <g id="text_273">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="1185.280816" transform="rotate(-0 389.43 1185.280816)">84.3</text>
+   </g>
+   <g id="text_274">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="1185.280816" transform="rotate(-0 501.03 1185.280816)">83.6</text>
+   </g>
+   <g id="text_275">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="1185.280816" transform="rotate(-0 612.63 1185.280816)">86.0</text>
+   </g>
+   <g id="text_276">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="1185.280816" transform="rotate(-0 724.23 1185.280816)">84.0</text>
+   </g>
+   <g id="text_277">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="1185.280816" transform="rotate(-0 835.83 1185.280816)">92.7</text>
+   </g>
+   <g id="text_278">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="1185.280816" transform="rotate(-0 947.43 1185.280816)">84.0</text>
+   </g>
+   <g id="text_279">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="1213.000816" transform="rotate(-0 145.584 1213.000816)">V*</text>
+   </g>
+   <g id="text_280">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="1213.000816" transform="rotate(-0 389.43 1213.000816)">85.9</text>
+   </g>
+   <g id="text_281">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="1213.000816" transform="rotate(-0 501.03 1213.000816)">85.3</text>
+   </g>
+   <g id="text_282">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="1213.000816" transform="rotate(-0 612.63 1213.000816)">78.0</text>
+   </g>
+   <g id="text_283">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="1213.000816" transform="rotate(-0 724.23 1213.000816)">81.7</text>
+   </g>
+   <g id="text_284">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="1213.000816" transform="rotate(-0 835.83 1213.000816)">71.2</text>
+   </g>
+   <g id="text_285">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="1213.000816" transform="rotate(-0 947.43 1213.000816)">77.5</text>
+   </g>
+   <g id="text_286">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="1240.72148" transform="rotate(-0 145.584 1240.72148)">CountBench</text>
+   </g>
+   <g id="text_287">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="1240.720816" transform="rotate(-0 389.43 1240.720816)">89.0</text>
+   </g>
+   <g id="text_288">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="1240.720816" transform="rotate(-0 501.03 1240.720816)">89.8</text>
+   </g>
+   <g id="text_289">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="1240.720816" transform="rotate(-0 612.63 1240.720816)">83.1</text>
+   </g>
+   <g id="text_290">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="1240.720816" transform="rotate(-0 724.23 1240.720816)">75.6</text>
+   </g>
+   <g id="text_291">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="1240.720816" transform="rotate(-0 835.83 1240.720816)">91.8</text>
+   </g>
+   <g id="text_292">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="1240.720816" transform="rotate(-0 947.43 1240.720816)">87.8</text>
+   </g>
+   <g id="text_293">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="1268.440816" transform="rotate(-0 145.584 1268.440816)">Pixmo_Count</text>
+   </g>
+   <g id="text_294">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="1268.440816" transform="rotate(-0 389.43 1268.440816)">64.0</text>
+   </g>
+   <g id="text_295">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="1268.440816" transform="rotate(-0 501.03 1268.440816)">62.4</text>
+   </g>
+   <g id="text_296">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="1268.440816" transform="rotate(-0 612.63 1268.440816)">55.6</text>
+   </g>
+   <g id="text_297">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="1268.440816" transform="rotate(-0 724.23 1268.440816)">61.8</text>
+   </g>
+   <g id="text_298">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="1268.440816" transform="rotate(-0 835.83 1268.440816)">68.0</text>
+   </g>
+   <g id="text_299">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="1268.440816" transform="rotate(-0 947.43 1268.440816)">63.1</text>
+   </g>
+   <g id="text_300">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="1296.16148" transform="rotate(-0 145.584 1296.16148)">RealWorldQA</text>
+   </g>
+   <g id="text_301">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="1296.160816" transform="rotate(-0 389.43 1296.160816)">69.7</text>
+   </g>
+   <g id="text_302">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="1296.160816" transform="rotate(-0 501.03 1296.160816)">69.4</text>
+   </g>
+   <g id="text_303">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="1296.160816" transform="rotate(-0 612.63 1296.160816)">69.8</text>
+   </g>
+   <g id="text_304">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="1296.160816" transform="rotate(-0 724.23 1296.160816)">63.1</text>
+   </g>
+   <g id="text_305">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="1296.160816" transform="rotate(-0 835.83 1296.160816)">72.7</text>
+   </g>
+   <g id="text_306">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="1296.160816" transform="rotate(-0 947.43 1296.160816)">68.1</text>
+   </g>
+   <g id="text_307">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="1323.880816" transform="rotate(-0 145.584 1323.880816)">Average</text>
+   </g>
+   <g id="text_308">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="1323.880816" transform="rotate(-0 389.43 1323.880816)">79.7</text>
+   </g>
+   <g id="text_309">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="1323.880816" transform="rotate(-0 501.03 1323.880816)">80.7</text>
+   </g>
+   <g id="text_310">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="1323.880816" transform="rotate(-0 612.63 1323.880816)">79.6</text>
+   </g>
+   <g id="text_311">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="1323.880816" transform="rotate(-0 724.23 1323.880816)">78.4</text>
+   </g>
+   <g id="text_312">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="1323.880816" transform="rotate(-0 835.83 1323.880816)">79.8</text>
+   </g>
+   <g id="text_313">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="1323.880816" transform="rotate(-0 947.43 1323.880816)">80.0</text>
+   </g>
+   <g id="text_314">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="1351.60148" transform="rotate(-0 145.584 1351.60148)">DAVIS (F)</text>
+   </g>
+   <g id="text_315">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="1351.600816" transform="rotate(-0 389.43 1351.600816)">52.7</text>
+   </g>
+   <g id="text_316">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="1351.600816" transform="rotate(-0 501.03 1351.600816)">39.7</text>
+   </g>
+   <g id="text_317">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="1351.600816" transform="rotate(-0 612.63 1351.600816)">14.6</text>
+   </g>
+   <g id="text_318">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="1351.600816" transform="rotate(-0 724.23 1351.600816)">12.8</text>
+   </g>
+   <g id="text_319">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="1351.600816" transform="rotate(-0 835.83 1351.600816)">7.8</text>
+   </g>
+   <g id="text_320">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="1351.600816" transform="rotate(-0 947.43 1351.600816)">11.9</text>
+   </g>
+   <g id="text_321">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="1379.32148" transform="rotate(-0 145.584 1379.32148)">DAVIS (J&amp;F)</text>
+   </g>
+   <g id="text_322">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="1379.320816" transform="rotate(-0 389.43 1379.320816)">58.7</text>
+   </g>
+   <g id="text_323">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="1379.320816" transform="rotate(-0 501.03 1379.320816)">41.3</text>
+   </g>
+   <g id="text_324">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="1379.320816" transform="rotate(-0 612.63 1379.320816)">5.8</text>
+   </g>
+   <g id="text_325">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="1379.320816" transform="rotate(-0 724.23 1379.320816)">4.7</text>
+   </g>
+   <g id="text_326">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="1379.320816" transform="rotate(-0 835.83 1379.320816)">2.0</text>
+   </g>
+   <g id="text_327">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="1379.320816" transform="rotate(-0 947.43 1379.320816)">4.1</text>
+   </g>
+   <g id="text_328">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="1407.04148" transform="rotate(-0 145.584 1407.04148)">MeViS_U (F)</text>
+   </g>
+   <g id="text_329">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="1407.040816" transform="rotate(-0 389.43 1407.040816)">37.1</text>
+   </g>
+   <g id="text_330">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="1407.040816" transform="rotate(-0 501.03 1407.040816)">29.9</text>
+   </g>
+   <g id="text_331">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="1407.040816" transform="rotate(-0 612.63 1407.040816)">10.1</text>
+   </g>
+   <g id="text_332">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="1407.040816" transform="rotate(-0 724.23 1407.040816)">7.2</text>
+   </g>
+   <g id="text_333">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="1407.040816" transform="rotate(-0 835.83 1407.040816)">5.0</text>
+   </g>
+   <g id="text_334">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="1407.040816" transform="rotate(-0 947.43 1407.040816)">7.3</text>
+   </g>
+   <g id="text_335">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="1434.76148" transform="rotate(-0 145.584 1434.76148)">MeViS_U (J&amp;F)</text>
+   </g>
+   <g id="text_336">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="1434.760816" transform="rotate(-0 389.43 1434.760816)">45.7</text>
+   </g>
+   <g id="text_337">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="1434.760816" transform="rotate(-0 501.03 1434.760816)">28.4</text>
+   </g>
+   <g id="text_338">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="1434.760816" transform="rotate(-0 612.63 1434.760816)">7.2</text>
+   </g>
+   <g id="text_339">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="1434.760816" transform="rotate(-0 724.23 1434.760816)">7.5</text>
+   </g>
+   <g id="text_340">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="1434.760816" transform="rotate(-0 835.83 1434.760816)">7.6</text>
+   </g>
+   <g id="text_341">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="1434.760816" transform="rotate(-0 947.43 1434.760816)">6.1</text>
+   </g>
+   <g id="text_342">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="1462.48148" transform="rotate(-0 145.584 1462.48148)">ReVOS-ref (F)</text>
+   </g>
+   <g id="text_343">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="1462.480816" transform="rotate(-0 389.43 1462.480816)">60.8</text>
+   </g>
+   <g id="text_344">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="1462.480816" transform="rotate(-0 501.03 1462.480816)">40.7</text>
+   </g>
+   <g id="text_345">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="1462.480816" transform="rotate(-0 612.63 1462.480816)">22.1</text>
+   </g>
+   <g id="text_346">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="1462.480816" transform="rotate(-0 724.23 1462.480816)">22.2</text>
+   </g>
+   <g id="text_347">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="1462.480816" transform="rotate(-0 835.83 1462.480816)">6.8</text>
+   </g>
+   <g id="text_348">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="1462.480816" transform="rotate(-0 947.43 1462.480816)">16.8</text>
+   </g>
+   <g id="text_349">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="1490.20148" transform="rotate(-0 145.584 1490.20148)">ReVOS-ref (J&amp;F)</text>
+   </g>
+   <g id="text_350">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="1490.200816" transform="rotate(-0 389.43 1490.200816)">58.2</text>
+   </g>
+   <g id="text_351">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="1490.200816" transform="rotate(-0 501.03 1490.200816)">37.8</text>
+   </g>
+   <g id="text_352">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="1490.200816" transform="rotate(-0 612.63 1490.200816)">10.7</text>
+   </g>
+   <g id="text_353">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="1490.200816" transform="rotate(-0 724.23 1490.200816)">10.2</text>
+   </g>
+   <g id="text_354">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="1490.200816" transform="rotate(-0 835.83 1490.200816)">8.5</text>
+   </g>
+   <g id="text_355">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="1490.200816" transform="rotate(-0 947.43 1490.200816)">13.0</text>
+   </g>
+   <g id="text_356">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="1517.92148" transform="rotate(-0 145.584 1517.92148)">ReVOS-reason (F)</text>
+   </g>
+   <g id="text_357">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="1517.920816" transform="rotate(-0 389.43 1517.920816)">27.4</text>
+   </g>
+   <g id="text_358">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="1517.920816" transform="rotate(-0 501.03 1517.920816)">24.7</text>
+   </g>
+   <g id="text_359">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="1517.920816" transform="rotate(-0 612.63 1517.920816)">9.9</text>
+   </g>
+   <g id="text_360">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="1517.920816" transform="rotate(-0 724.23 1517.920816)">7.9</text>
+   </g>
+   <g id="text_361">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="1517.920816" transform="rotate(-0 835.83 1517.920816)">0.1</text>
+   </g>
+   <g id="text_362">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="1517.920816" transform="rotate(-0 947.43 1517.920816)">6.2</text>
+   </g>
+   <g id="text_363">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="1545.64148" transform="rotate(-0 145.584 1545.64148)">ReVOS-reason (J&amp;F)</text>
+   </g>
+   <g id="text_364">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="1545.640816" transform="rotate(-0 389.43 1545.640816)">29.2</text>
+   </g>
+   <g id="text_365">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="1545.640816" transform="rotate(-0 501.03 1545.640816)">21.9</text>
+   </g>
+   <g id="text_366">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="1545.640816" transform="rotate(-0 612.63 1545.640816)">9.6</text>
+   </g>
+   <g id="text_367">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="1545.640816" transform="rotate(-0 724.23 1545.640816)">9.2</text>
+   </g>
+   <g id="text_368">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="1545.640816" transform="rotate(-0 835.83 1545.640816)">10.2</text>
+   </g>
+   <g id="text_369">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="1545.640816" transform="rotate(-0 947.43 1545.640816)">9.7</text>
+   </g>
+   <g id="text_370">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #1a1a1a" x="145.584" y="1573.360816" transform="rotate(-0 145.584 1573.360816)">Average</text>
+   </g>
+   <g id="text_371">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="389.43" y="1573.360816" transform="rotate(-0 389.43 1573.360816)">46.2</text>
+   </g>
+   <g id="text_372">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="501.03" y="1573.360816" transform="rotate(-0 501.03 1573.360816)">33.1</text>
+   </g>
+   <g id="text_373">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="612.63" y="1573.360816" transform="rotate(-0 612.63 1573.360816)">11.3</text>
+   </g>
+   <g id="text_374">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="724.23" y="1573.360816" transform="rotate(-0 724.23 1573.360816)">10.2</text>
+   </g>
+   <g id="text_375">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="835.83" y="1573.360816" transform="rotate(-0 835.83 1573.360816)">6.0</text>
+   </g>
+   <g id="text_376">
+    <text style="font-size: 17px; font-family: 'DejaVu Serif', 'Nimbus Roman', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #1a1a1a" x="947.43" y="1573.360816" transform="rotate(-0 947.43 1573.360816)">9.4</text>
+   </g>
+  </g>
+ </g>
+ </svg>

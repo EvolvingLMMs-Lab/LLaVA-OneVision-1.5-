@@ -1,146 +1,160 @@
-# LLaVA-OneVision-2.5 × Qwen3.5-4B 混合注意力基座 · 使用说明
+# LLaVA-OneVision-2.5 with the Qwen3.5-4B hybrid attention backbone
 
-> 本文件讲清楚 **HF 权重 ↔ Megatron-Core(mcore)权重的双向转换**,以及权重构建、训练、和几处必须知道的坑。所有命令均取自本仓库实际脚本,路径可直接替换使用。
-
----
-
-## 0. 这是什么
-
-把一个 **raw ViT**(p16 / spatial_merge=3)和从 **Qwen3.5-4B VLM** 抽出的 **hybrid-attention LLM**(线性 GatedDeltaNet + 每 4 层一次全注意力,3D M-RoPE,partial rotary 0.25)组合成 OV2.5 模型,并适配 AIAK-Megatron 训练。
-
-与原 Qwen3 基座的差异,核心是:**Qwen3.5 是混合注意力 + M-RoPE + 词表 248320,vision token id 也全变了**,所以转换/训练都要走专用代码路径。
+> This guide covers checkpoint conversion between **Hugging Face (HF) and Megatron-Core (MCore)**, model assembly, training, and troubleshooting. The commands use scripts from this repository. Adjust the paths to match your environment.
 
 ---
 
-## 1. 环境 / 镜像
+## 0. Model overview
 
-- 训练镜像:`llava_megatron:26.07`（已把 **FLA (flash-linear-attention 0.5.1)** 烤进去；GatedDeltaNet 的 triton kernel 依赖它）。
-- 转换/训练都在容器内跑：容器 `llava_megatron_container`，把放权重和数据的盘挂进去（本文档统一写成 `/models` 和 `/data`），`--network host --ipc host --privileged --gpus all`。
-- 首次运行会**冷编译 fla triton kernel（约 5–15 分钟）**，首个 iteration 特别慢属正常，不是卡死。
-- triton 3.2 低于推荐 3.3，只有 warning，可用。
+OV2.5 pairs a **raw vision transformer (ViT)** with a **hybrid attention language model** extracted from the **Qwen3.5-4B VLM** for training with AIAK-Megatron. The ViT uses 16-pixel patches and `spatial_merge=3`. The language model uses linear GatedDeltaNet layers, full attention every fourth layer, 3D M-RoPE, and a partial rotary factor of 0.25.
+
+Qwen3.5 introduces hybrid attention, M-RoPE, a vocabulary of 248,320 tokens, and new vision token IDs. These changes from Qwen3 require dedicated conversion and training code.
 
 ---
 
-## 2. 权重构建总览
+## 1. Training environment
+
+- The `llava_megatron:26.07` training image includes **FLA (`flash-linear-attention` 0.5.1)**, which provides the Triton kernels for GatedDeltaNet.
+- Run conversion and training inside `llava_megatron_container`. Mount the weights and datasets at `/models` and `/data` for these examples. The reference setup uses `--network host --ipc host --privileged --gpus all`.
+- On the first run, Triton can take **5–15 minutes** to compile the FLA kernels. Allow extra time for the first iteration.
+- Triton 3.2 works but issues a warning. The recommended version is 3.3.
+
+---
+
+## 2. Checkpoint workflow
 
 ```
-raw ViT  ┐
-         ├─(A) merge_ov2 ─→  合并 HF 模型  ─(B) hf→mcore ─→  mcore 权重(训练用)
-Qwen3.5 LLM ┘                     ▲                                  │
-                                  └────────(C) mcore→hf ◀────────────┘ (训练产物回 HF)
+Raw ViT     ┐
+            ├─ (A) merge_ov2 → Merged HF model ─ (B) HF → MCore ─→ Training checkpoint
+Qwen3.5 LLM ┘                         ▲                                    │
+                                      └──── (C) MCore → HF after training ─┘
 ```
 
-- 合并 HF 模型：`/models/llava_onevision2_5_4b_p16m3`
-- mcore 权重（TP 1/2/4）：`.../llava_onevision2_5_4b_p16m3_mcore_tp{1,2,4}pp1`
+- Merged HF model at `/models/llava_onevision2_5_4b_p16m3`
+- MCore checkpoints for tensor parallelism (TP) of 1, 2, or 4 at `.../llava_onevision2_5_4b_p16m3_mcore_tp{1,2,4}pp1`
 
 ---
 
-## 3. (B) HuggingFace → Megatron-Core   ★主流程
+## 3. Convert Hugging Face weights to Megatron-Core (B)
 
-脚本：`examples/llava_onevision2_5/convert/convert_4b_ov25_hf_to_mcore.sh`
+From the repository root, run [`convert_4b_ov25_hf_to_mcore.sh`](examples/llava_onevision2_5/convert/convert_4b_ov25_hf_to_mcore.sh) inside the container.
 
 ```bash
-# 在容器内、仓库根目录执行
-bash examples/llava_onevision2_5/convert/convert_4b_ov25_hf_to_mcore.sh \
-     <LOAD_HF>  <SAVE_MCORE>  [TP]  [PP]
+# Usage  bash convert_4b_ov25_hf_to_mcore.sh <LOAD_HF>  <SAVE_MCORE>  [TP]  [PP]
 
-# 例（TP=1）
+# Example with TP=1
+export AIAK_TRAINING_PATH="$PWD"
 bash examples/llava_onevision2_5/convert/convert_4b_ov25_hf_to_mcore.sh \
   /models/llava_onevision2_5_4b_p16m3 \
   /models/llava_onevision2_5_4b_p16m3_mcore_tp1pp1  1  1
 ```
 
-参数：`LOAD_HF`=合并好的 HF 模型；`SAVE_MCORE`=输出 mcore 目录；`TP∈{1,2,4}`，`PP=1`。
+Set `LOAD_HF` to the merged HF model and `SAVE_MCORE` to the output directory. Choose `TP` of 1, 2, or 4 and set pipeline parallelism (`PP`) to 1.
 
-### 内部做了什么（四路各转再合并）
+### Converting and merging the four components
 
-| 组件 | 转换器 | 说明 |
+Paths beginning with `custom/` are relative to `tools/convert_checkpoint/`.
+
+| Component | Converter | Details |
 |---|---|---|
-| **language(Qwen3.5)** | `custom/llava_onevision2/qwen3_5_hf_to_mcore.py` | **专用**转换器（不走通用 model.py+qwen3.json）。传 `--num_layers=32 --full_attention_interval=4 --tensor_model_parallel_size=$TP` |
-| ViT | 通用 `tools/convert_checkpoint/model.py` | 复用 Qwen3-4B 同款(p16/merge3 ViT 一致) |
-| adapter | `custom/llava_onevision2/adapter.py` | 复用 |
-| vision patch | `custom/llava_onevision2/vision_patch.py` | 复用 |
-| **合并** | `custom/llava_onevision2/merge_megatron.py` | 四路 `release/` 合并成一个 mcore ckpt，写 `latest_checkpointed_iteration.txt=release` |
+| **Language model (Qwen3.5)** | `custom/llava_onevision2/qwen3_5_hf_to_mcore.py` | Replaces the generic `model.py` and `qwen3.json` path. For 4B, the script passes `--num_layers=32 --full_attention_interval=4 --tensor_model_parallel_size=$TP`. |
+| ViT | `tools/convert_checkpoint/model.py` | Uses the Qwen3-4B converter because both models share the p16/merge3 ViT. |
+| Adapter | `custom/llava_onevision2/adapter.py` | Uses the existing adapter converter. |
+| Vision patch | `custom/llava_onevision2/vision_patch.py` | Uses the existing patch converter. |
+| **Merge** | `custom/llava_onevision2/merge_megatron.py` | Combines the four `release/` directories into one MCore checkpoint. The wrapper writes `release` to `latest_checkpointed_iteration.txt`. |
 
-### 为什么 language 要专用转换器
-Qwen3.5 的线性注意力层 `in_proj_qkvz` / `in_proj_ba` 是**多 head 的 q/k/v/z 交错打包**布局，需按 head 组重排；SwiGLU 的 `fc1` 要 transpose 后按 TP 切；线性注意力的 key/value 头在 TP≥2 时也要沿 TP 切。这些逻辑在经过验证的 `aiak_training_llm/models/qwen3_5/hf_convert.py` 里，专用转换器基于它。
+### Qwen3.5 language model layout
+
+The linear attention projections `in_proj_qkvz` and `in_proj_ba` interleave weights by head group. The converter rearranges the Q, K, V, and Z weights by group and transposes the SwiGLU `fc1` weights before splitting them across TP ranks. With head parallelism and `TP >= 2`, linear attention also requires sharding the key and value heads across ranks. The dedicated converter builds on the validated weight mappings in `aiak_training_llm/models/qwen3_5/hf_convert.py`.
 
 ---
 
-## 4. (C) Megatron-Core → HuggingFace   ★主流程
+## 4. Export Megatron-Core checkpoints to Hugging Face (C)
 
-脚本：`examples/llava_onevision2_5/convert/convert_4b_ov25_mcore_to_hf.sh`
+Use [`convert_4b_ov25_mcore_to_hf.sh`](examples/llava_onevision2_5/convert/convert_4b_ov25_mcore_to_hf.sh) to export a trained model.
 
 ```bash
-bash examples/llava_onevision2_5/convert/convert_4b_ov25_mcore_to_hf.sh \
-     <LOAD_MCORE>  <SAVE_HF>  [TP]  [PP]  [REFERENCE]
+# Usage  bash convert_4b_ov25_mcore_to_hf.sh <LOAD_MCORE>  <SAVE_HF>  [TP]  [PP]  [REFERENCE]
 
-# 例（从训练产物 TP1 转回 HF）
+# Export a TP1 training checkpoint to HF
+export AIAK_TRAINING_PATH="$PWD"
 bash examples/llava_onevision2_5/convert/convert_4b_ov25_mcore_to_hf.sh \
   ./checkpoints/ov25_stage_vit_adapter_packed_muon/iter_0002000 \
   /models/ov25_stage_vit_adapter_from_mcore  1  1
 ```
 
-参数：`LOAD_MCORE`=mcore ckpt（含 `release/` 或直接含 `mp_rank_*` 的目录；也可指向训练的 `iter_XXXXXXX/`）；`SAVE_HF`=输出 HF 目录；`REFERENCE`=拷 config/modeling/processor/tokenizer 的参考 HF 模型（默认 `.../llava_onevision2_5_4b_p16m3`，**只重生成权重，其余文件从参考拷**）。
+- `LOAD_MCORE` accepts a checkpoint root containing `release/`, a directory containing `mp_rank_*`, or a training checkpoint such as `iter_XXXXXXX/`.
+- `SAVE_HF` is the HF output directory.
+- `REFERENCE` supplies the HF configuration, modeling code, processor, and tokenizer. For 4B, it defaults to `/models/llava_onevision2_5_4b_p16m3`. The standard export regenerates only the weights and copies the remaining files from the reference model.
 
-### 内部（B 的逆过程）
-- language 用**专用逆转换器** `qwen3_5_mcore_to_hf.py`；ViT / adapter / vision_patch 复用通用逆转换器；`merge_huggingface.py` 合并成一个 `LlavaOnevision2ForConditionalGeneration`。
-- **args 注入小机关**:ViT 的逆转换(model.py)需要 ckpt 里带 megatron `args`。真实训练 ckpt 都有；但**前向 language 转换器写出的 ckpt 没有 `args`**。脚本会自动探测,缺失时用参考模型跑一次「throwaway 前向 vision 转换」合成 args,再用 `qwen3_5_inject_args.py` 注入到一份工作副本（**绝不改原 ckpt**）。所以从「hf→mcore 产物」直接转回时也能工作。
+### Export steps
 
-### 往返一致性
-`HF → mcore → HF` 已验证**逐比特一致**；整模型前向 cos 相似度 0.9999997。
+- `qwen3_5_mcore_to_hf.py` handles the language model. The ViT, adapter, and vision patch use the standard reverse converters. `merge_huggingface.py` combines the components into a single `LlavaOnevision2ForConditionalGeneration` model.
+- **Missing Megatron `args`** can occur when exporting an HF-to-MCore conversion before training. The ViT converter (`model.py`) requires `args`. Training checkpoints include them, but the forward language converter omits them. If they are missing, the wrapper runs a temporary HF-to-MCore vision conversion on the reference model to generate `args`. It then uses `qwen3_5_inject_args.py` to inject them into a working copy, leaving the source checkpoint untouched.
+
+### Round-trip validation
+
+The `HF → MCore → HF` round trip produced **bitwise-identical weights**. The full-model forward outputs had a cosine similarity of 0.9999997.
 
 ---
 
-## 5. (A) 合并 HF 模型（merge_ov2，参考）
+## 5. Assemble the merged HF model with `merge_ov2` (A, optional)
 
-如需从零重建合并 HF 模型：
+To rebuild the merged HF model, set `RAW_VIT`, `QWEN_LLM`, and `PROCESSOR` to the paths of the vision encoder, Qwen3.5 language model, and OV2.5 processor.
+
 ```bash
 python -m transformers_impl.merge_ov2 merge \
   --variant dense \
-  --vit   <raw_vit_path> \
-  --llm   <qwen3.5_llm_path> \
-  --processor <llava_onevision2_5_processor> \
+  --vit   "${RAW_VIT:?Set RAW_VIT}" \
+  --llm   "${QWEN_LLM:?Set QWEN_LLM}" \
+  --processor "${PROCESSOR:?Set PROCESSOR}" \
   --spatial-merge-size 3 --target-dtype bf16 \
   --out   /models/llava_onevision2_5_4b_p16m3
 ```
-注意 **`--spatial-merge-size 3`**(p16m3)。合并后 48 个 SSM 参数(`A_log`、线性注意力 `norm`)会保持 **fp32**(其余 bf16),不可全降 bf16。
+
+Use **`--spatial-merge-size 3`** for p16m3. Keep all 48 SSM parameters (`A_log` and the linear attention `norm` weights) in **FP32** after merging. The remaining weights use BF16.
 
 ---
 
-## 6. 训练 Demo 脚本（均默认单机可跑）
+## 6. Training demos
 
-仓库内所有训练启动脚本均为**单机 Demo 脚本**（默认 `localhost` 单机 8 卡，或 1 卡冒烟）；多机训练只需通过 `LIST_IP="ip1 ip2 ..."`（或 `NNODES`/`NODE_RANK`/`MASTER_ADDR`）覆盖。
+The launch scripts default to **one node** (`localhost`) with eight GPUs, or one GPU for smoke tests. For multi-node training, set `LIST_IP="ip1 ip2 ..."` in the staged training scripts or set `NNODES`, `NODE_RANK`, and `MASTER_ADDR` for the 9B and 35B-A3B quick starts.
 
-| 脚本 | 模型 | 用途（单机 Demo 默认配置） |
+| Script | Model | Default single-node configuration |
 |---|---|---|
-| `examples/llava_onevision2_5/quick_start/quick_start_ov25.sh` | **4B** (`llava-onevision2_5-4b`) | 单机 8 卡全模型 SFT + 流式 SBFL Demo（`TP4 PP1 DP2`、`--gdn-head-parallel`、Muon） |
-| `examples/llava_onevision2_5/quick_start/quick_start_ov25_9b.sh` | **9B** (`llava-onevision2_5-9b`) | 单机 8 卡 9B 全模型 SFT + 流式 SBFL Demo（`TP4 PP1 DP2`、`VISION_RECOMPUTE=1`、`--gdn-head-parallel`、Muon） |
-| `examples/llava_onevision2_5/quick_start/quick_start_ov25_35b_a3b.sh` | **35B-A3B** (`llava-onevision2_5-35b-a3b`) | 单机 8 卡 35B-A3B MoE Stage-3 SFT Demo（`TP1 EP8 DP8`、256 专家 top-8、Muon、102k packed） |
-| `examples/llava_onevision2_5/quick_start/ov25_stage_1_alignment_adapter_only.sh` | **4B** | s0 对齐 Demo：非 packed、仅 adapter、Adam、TP1、seq32k、GBS256 |
-| `examples/llava_onevision2_5/quick_start/ov25_stage_vit_adapter_packed_muon.sh` | **4B** | s1 续训 Demo：packed + Muon、`adapter vision_model`、TP1、GBS8 |
-| `examples/llava_onevision2_5/quick_start/ov25_packed64k_tp4_sp.sh` | **4B** | TP4 + SP + packed 64k Demo（GBS4） |
-| `examples/llava_onevision2_5/quick_start/ov25_2b_stage_1_alignment_adapter_only.sh` | **2B** (`llava-onevision2_5-2b`) | 2B s0 对齐 Demo（单机 `localhost`） |
-| `examples/llava_onevision2_5/quick_start/ov25_2b_stage_vit_adapter_packed_muon.sh` | **2B** | 2B s1 packed + Muon Demo（单机 `localhost`、GBS8） |
-| `examples/llava_onevision2_5/quick_start/smoke_stage1_ov25_1gpu.sh` / `smoke_stage1_ov25_packed_1gpu.sh` | **4B** | 单卡 5 步冒烟 Demo（非 packed / packed） |
+| `examples/llava_onevision2_5/quick_start/quick_start_ov25.sh` | **4B** (`llava-onevision2_5-4b`) | Full SFT on 8 GPUs with streaming support and SBFL (`TP4 PP1 DP2`, `--gdn-head-parallel`, Muon) |
+| `examples/llava_onevision2_5/quick_start/quick_start_ov25_9b.sh` | **9B** (`llava-onevision2_5-9b`) | Full SFT on 8 GPUs with streaming support and SBFL (`TP4 PP1 DP2`, `VISION_RECOMPUTE=1`, `--gdn-head-parallel`, Muon) |
+| `examples/llava_onevision2_5/quick_start/quick_start_ov25_35b_a3b.sh` | **35B-A3B** (`llava-onevision2_5-35b-a3b`) | Stage 3 MoE SFT on 8 GPUs (`TP1 EP8 DP8`, top 8 of 256 experts per token, Muon, 102K packed sequences) |
+| `examples/llava_onevision2_5/quick_start/ov25_stage_1_alignment_adapter_only.sh` | **4B** | Stage 0 alignment with unpacked data, adapter only, Adam, TP1, 32K sequences, GBS 256 |
+| `examples/llava_onevision2_5/quick_start/ov25_stage_vit_adapter_packed_muon.sh` | **4B** | Stage 1 continued training on packed data with Muon, `adapter vision_model`, TP1, GBS 8 |
+| `examples/llava_onevision2_5/quick_start/ov25_packed64k_tp4_sp.sh` | **4B** | TP4 with sequence parallelism (SP), 64K packed sequences, GBS 4 |
+| `examples/llava_onevision2_5/quick_start/ov25_2b_stage_1_alignment_adapter_only.sh` | **2B** (`llava-onevision2_5-2b`) | Stage 0 alignment on `localhost` |
+| `examples/llava_onevision2_5/quick_start/ov25_2b_stage_vit_adapter_packed_muon.sh` | **2B** | Stage 1 training on `localhost` with packed data, Muon, GBS 8 |
+| `examples/llava_onevision2_5/quick_start/smoke_stage1_ov25_1gpu.sh` / `smoke_stage1_ov25_packed_1gpu.sh` | **4B** | Five-step smoke tests on one GPU with unpacked or packed data |
 
-单机启动示例（容器内）：
+Run the examples inside the container. Choose the command that matches your model and training setup.
+
 ```bash
-# 4B / 9B 全模型 + 流式 Demo（默认单机 8 卡，TP4 PP1 DP2）
+# Full fine-tuning with streaming support for 4B or 9B on 8 GPUs (TP4 PP1 DP2)
 bash examples/llava_onevision2_5/quick_start/quick_start_ov25.sh
 bash examples/llava_onevision2_5/quick_start/quick_start_ov25_9b.sh
 
-# 开启 OV2.5 Blackwell 训练加速（OV_2_5_PRESET / OV_2_5_OPT_*，详见 docs/faster_training_ov25.md）
+# Enable OV2.5 acceleration on Blackwell (see docs/faster_training_ov25.md for OV_2_5_PRESET and OV_2_5_OPT_*)
 OV_2_5_PRESET=ov25_4b bash examples/llava_onevision2_5/quick_start/quick_start_ov25.sh 4 1 131072 1 4
 OV_2_5_PRESET=ov25_35b_a3b bash examples/llava_onevision2_5/quick_start/quick_start_ov25_35b_a3b.sh
 
-# 多机训练时覆盖节点列表（首节点为 master）：
+# For multi-node training, list the hosts with the master node first
 LIST_IP="ip1 ip2 ..." bash examples/llava_onevision2_5/quick_start/ov25_stage_vit_adapter_packed_muon.sh
 ```
 
-> **9B 转换与显存说明**：`convert_4b_ov25_hf_to_mcore.sh` 与 `convert_4b_ov25_mcore_to_hf.sh` 同样适用于 **9B**（32 层、untied `lm_head` 会自动识别保留）；启用 `--gdn-head-parallel` 前需额外执行一次 `qwen3_5_gdn_head_tp.py shard`（反转回 HF 前执行 `unshard`）。9B 在 80 GB 显卡长序列下必须开启 `VISION_RECOMPUTE=1`（`quick_start_ov25_9b.sh` 已默认开启），且因 `num_query_groups=4`，`TP` 上限为 4。
+> **9B conversion and memory requirements**
+>
+> Both `convert_4b_ov25_hf_to_mcore.sh` and `convert_4b_ov25_mcore_to_hf.sh` support **9B**. They handle its 32 layers and preserve the untied `lm_head`. Before training with `--gdn-head-parallel`, run `qwen3_5_gdn_head_tp.py shard` as shown in the [training guide](README.md#training). The export wrapper runs `unshard` automatically when it detects a head-parallel checkpoint.
+>
+> Long sequences on 80 GB GPUs require `VISION_RECOMPUTE=1`, the default in `quick_start_ov25_9b.sh`. With `num_query_groups=4`, the maximum TP size is 4.
 
-关键 CLI（Qwen3.5 专有,脚本已内置）：
+The scripts already set the following Qwen3.5 options for the 4B model.
+
 ```
 --model-name llava-onevision2_5-4b
 --linear-key-head-dim 128 --linear-value-head-dim 128
@@ -148,43 +162,48 @@ LIST_IP="ip1 ip2 ..." bash examples/llava_onevision2_5/quick_start/ov25_stage_vi
 --linear-conv-kernel-dim 4 --full-attention-interval 4
 --mrope-section 11 11 10 --mrope-interleaved --partial-rotary-factor 0.25
 --vision-frame-windows-size 1
---cross-entropy-loss-fusion          # 词表 248320 大，TP1 下省显存
+--cross-entropy-loss-fusion          # Reduces TP1 memory use with a vocabulary of 248,320 tokens
 --hf-tokenizer-path /models/llava_onevision2_5_processor
 ```
 
 ---
 
-## 7. 必须知道的坑
+## 7. Training and conversion pitfalls
 
-1. **vision token id**：Qwen3.5 是 image `248056` / video `248057` / start `248053` / end `248054`（Qwen3 是 151655/…）。任何硬编码 151655 的地方会导致「图像没被识别 → adapter 无梯度、grad norm=0」。已在 provider 与 `get_batch` 修正（按 `language_model_type` 选 id）。
-2. **packed M-RoPE（`MROPE_PACKED_FIX=1` 已默认开启，对齐 Qwen3.5）**：Qwen3.5 的 temporal = **帧序号** arange×1(非秒、非源帧号),真实时序由 `<X.X seconds>` 时间戳文本承载(数据已插)。`get_rope_index_packed` 用 `patch_position.npy`(已铺到 forward、编码器已 block-layout)降到 per-merged-token `(t, h//merge, w//merge)`：temporal=每视觉体内真实 t 的 dense-rank(0/30/60→0/1/2),h/w=merged 网格,每视觉体共享 base,文本顺序位置。断言 `总patch/9==image_pad数`。patch_positions 缺失时回退到 grid 展开路径。
-3. **续训 step 归零**：用 `--finetune`（只载权重、iteration=0、fresh 优化器/LR），而非仅 `--no-load-optim --no-load-rng`（后者会继承 stage-1 的 iteration 计数）。
-4. **TP 与 ckpt 匹配**：训练的 `--load` 必须用同 TP 的 mcore 权重。TP>1 时脚本会自动加 `--sequence-parallel`。
-5. **SSM 参数 fp32**：合并/转换全程保持 48 个 SSM 参数 fp32。
-6. **多节点 NCCL**：**所有节点用同一 26.07 镜像(auto-detect NCCL,不强制 IB)**,脚本不设 NCCL env。
-7. **packed 数据免重打**：offline_packing 存的是原始 text+image,加载时**实时 tokenize**,所以换 Qwen3.5 tokenizer 无需重新打包。
+1. **Vision token IDs.** Qwen3.5 uses `248056` for images, `248057` for video, `248053` for the vision start token, and `248054` for the end token. Hardcoding the Qwen3 image ID `151655` causes the model to miss images, leaving the adapter without gradients (`grad norm=0`). The model provider and `get_batch` select IDs based on `language_model_type`.
+2. **Packed M-RoPE.** The scripts enable `MROPE_PACKED_FIX=1` by default to match Qwen3.5. Temporal positions count sampled frames from zero in steps of one (`arange × 1`). The data supplies elapsed time through text timestamps such as `<X.X seconds>`.
+
+   `get_rope_index_packed` reads `patch_position.npy` through the forward pass. The encoder arranges patches in blocks. Each merged token gets coordinates `(t, h//merge, w//merge)`. Within each image or video, `t` is the dense rank of the source frame index, so frames `0/30/60` become `0/1/2`. The spatial coordinates use the merged grid. All tokens for the same image or video share a base position, and text positions advance sequentially.
+
+   The code checks that the total patch count divided by nine equals the number of `image_pad` tokens. If `patch_positions` is missing, it derives positions by expanding the grid.
+
+3. **Resetting the step counter.** Use `--finetune` to load only the weights and start the new stage at iteration 0 with a fresh optimizer and learning rate schedule. Using only `--no-load-optim --no-load-rng` preserves the iteration count from the previous stage.
+4. **Matching TP sizes.** The MCore checkpoint passed to `--load` must use the same TP size as the training run. The scripts add `--sequence-parallel` automatically when `TP > 1`.
+5. **SSM precision.** Keep all 48 SSM parameters in FP32 throughout merging and conversion.
+6. **Multi-node NCCL.** Use the same `26.07` image on every node. Let NCCL detect the network automatically and avoid forcing InfiniBand. The scripts leave the NCCL environment variables unset.
+7. **Reusing packed data.** `offline_packing` stores raw text and images. The loader tokenizes them at runtime, so you can switch to the Qwen3.5 tokenizer without repacking.
 
 ---
 
-## 8. 文件地图
+## 8. Repository layout
 
 ```
-aiak_training_llm/models/qwen3_5/            # 新增 mcore 基座模块
-  gated_deltanet.py    线性注意力层(FLA delta 递推)
-  gated_attention.py   全注意力层(带输出门)
-  rmsnorm.py           Qwen3.5 RMSNorm
-  qwen3_5_rope.py       M-RoPE(3D/interleaved/partial)
-  qwen3_5_layer_spec.py 按 full_attention_interval 组装混合层栈
-  hf_convert.py        HF↔mcore 权重映射数学(转换器基于它)
+aiak_training_llm/models/qwen3_5/            # Qwen3.5 MCore backbone
+  gated_deltanet.py       Linear attention with FLA delta recurrence
+  gated_attention.py      Full attention with an output gate
+  rmsnorm.py              Qwen3.5 RMSNorm
+  qwen3_5_rope.py         M-RoPE (3D, interleaved, partial)
+  qwen3_5_layer_spec.py   Builds the hybrid stack using full_attention_interval
+  hf_convert.py           HF ↔ MCore weight mappings used by the converters
 aiak_training_llm/models/llava_onevision2/
-  llava_onevision2_config.py    arch: llava_onevision2_5_{2b,4b,9b,27b,35b_a3b}()
+  llava_onevision2_config.py    Model definitions for llava_onevision2_5_{2b,4b,9b,27b,35b_a3b}()
   llava_onevision2_model.py     get_rope_index / get_rope_index_packed
-  llava_onevision2_provider.py  build 模型 + vision token id
+  llava_onevision2_provider.py  Model construction and vision token IDs
 tools/convert_checkpoint/custom/llava_onevision2/
   qwen3_5_hf_to_mcore.py / qwen3_5_mcore_to_hf.py / qwen3_5_gdn_head_tp.py / qwen3_5_inject_args.py
-examples/llava_onevision2_5/convert/        # 转换 wrapper(见 §3/§4)
-examples/llava_onevision2_5/quick_start/    # 训练 Demo 脚本(见 §6)
+examples/llava_onevision2_5/convert/        # Conversion wrappers (sections 3 and 4)
+examples/llava_onevision2_5/quick_start/    # Training demos (section 6)
 ```
 
 ---
-*内容基于本仓库实际代码与脚本。*
+*This guide follows the code and scripts in this repository.*

@@ -21,18 +21,23 @@ from render_results import DARK, LIGHT, Theme, sanitize_svg_for_github
 
 
 OURS_PREFIX = "OV2.5"
-TITLE = "Benchmark comparison of LLaVA-OneVision-2.5."
+CAPTIONS = {
+    "Video": "Table 1. Offline video benchmarks for LLaVA-OneVision-2.5.",
+    "Streaming video": "Table 2. Streaming video benchmarks for LLaVA-OneVision-2.5.",
+    "Image": "Fig. 1. Image benchmark results for LLaVA-OneVision-2.5 and Qwen3.5.",
+}
+
 # Intrinsic CSS width of the exported SVGs: at 980 px the 17-unit table
 # labels land at ~15.9 CSS px, matching GitHub's 16 px body text size.
 DISPLAY_WIDTH_PX = 980
 
 INNER_W = 17.2
 PAD_X = 0.65
-PAD_TOP = 1.05
+PAD_TOP = 0.24
 PAD_BOT = 0.50
 ROW_H = 0.50
-BLOCK_TITLE_H = 0.55
-BLOCK_GAP = 0.32
+CAPTION_H = 0.88
+BLOCK_GAP = 0.50
 TABLE_HEADER_H = 1.30
 HEADER_H = 0.90
 
@@ -47,7 +52,7 @@ IMAGE_PANEL_W = (INNER_W - IMAGE_PANEL_X - HALF_GAP) / 2
 BAR_W = 5.65
 BAR_SCORE_X = (6.0, 6.68)
 BAR_H = 0.12
-IMAGE_AXIS_H = 0.30
+IMAGE_AXIS_H = 0.40
 
 TABLE_GROUPS = {
     "Video": [
@@ -71,6 +76,9 @@ MODEL_LABELS = {
 }
 
 CAT_WRAP = {
+    "General VQA": "General\nVQA",
+    "OCR & Chart": "OCR &\nChart",
+    "StreamingBench": "Streaming\nBench",
     "General video": "General\nvideo",
     "High-FPS video": "High-FPS\nvideo",
     "Long video": "Long\nvideo",
@@ -135,7 +143,8 @@ class Canvas:
     def paper_table(self, x0, top, groups, table):
         th = self.theme
         models = [m for _, ms in groups for m in ms]
-        col_w = MODEL_COL_W
+        col_w = table.get("column_width", MODEL_COL_W)
+        labels = table.get("labels", MODEL_LABELS)
         bench_w = INNER_W - CAT_W - col_w * len(models)
 
         self.rule(x0, x0 + INNER_W, top, color=th.rule, linewidth=1.0)
@@ -143,14 +152,14 @@ class Canvas:
                   fontsize=17, color=th.fg)
         mx = x0 + CAT_W + bench_w
         for gname, ms in groups:
-            if len(ms) > 1:
+            if gname:
                 self.text(mx + col_w * len(ms) / 2, top + TABLE_HEADER_H * 0.27, gname, ha="center",
                           fontsize=16, color=th.fg)
             self.rule(mx + 0.10, mx + col_w * len(ms) - 0.10, top + TABLE_HEADER_H * 0.52,
                       color=th.dim_fg, linewidth=0.6)
             for j, m in enumerate(ms):
                 self.text(mx + col_w * (j + 0.5), top + TABLE_HEADER_H * 0.75,
-                          MODEL_LABELS.get(m, m), ha="center", fontsize=16, color=th.fg)
+                          labels.get(m, m), ha="center", fontsize=16, color=th.fg)
             mx += col_w * len(ms)
         self.rule(x0, x0 + INNER_W, top + TABLE_HEADER_H, color=th.rule, linewidth=0.6)
 
@@ -174,7 +183,7 @@ class Canvas:
 
         for ri, (cat, bench, scores) in enumerate(flat):
             y = rows_top + ROW_H * ri
-            if bench == "Overall":
+            if bench in ("Overall", "Average"):
                 self.rule(x0 + CAT_W, x0 + INNER_W, y, color=th.rule, linewidth=0.4)
             self.text(x0 + CAT_W + 0.08, y + ROW_H / 2, bench, ha="left",
                       fontsize=17, color=th.fg)
@@ -270,20 +279,22 @@ class Canvas:
 
 
 def block_height(table, name):
-    if name == "Image":
-        n = sum(len(rows) for _, rows in table["groups"])
-        return BLOCK_TITLE_H + HEADER_H + ROW_H * n + IMAGE_AXIS_H
     n = sum(len(rows) for _, rows in table["groups"])
-    return BLOCK_TITLE_H + TABLE_HEADER_H + ROW_H * n
+    header = HEADER_H + IMAGE_AXIS_H if name == "Image" else TABLE_HEADER_H
+    return CAPTION_H + header + ROW_H * n
 
 
 def render(csv_path: Path, out_path: Path, theme: Theme) -> None:
+    render_figure(load(csv_path), out_path, theme, CAPTIONS)
+
+
+def render_figure(tables: dict, out_path: Path, theme: Theme, captions: dict[str, str]) -> None:
     rcParams["font.family"] = "serif"
     rcParams["font.serif"] = ["DejaVu Serif", "Nimbus Roman", "Times New Roman", "Times"]
     rcParams["mathtext.fontset"] = "dejavuserif"
     rcParams["svg.fonttype"] = "none"
+    rcParams["svg.hashsalt"] = "onevision-readme"
 
-    tables = load(csv_path)
     fig_w = INNER_W + 2 * PAD_X
     fig_h = PAD_TOP + sum(block_height(t, n) for n, t in tables.items()) + BLOCK_GAP * (len(tables) - 1) + PAD_BOT
 
@@ -295,24 +306,23 @@ def render(csv_path: Path, out_path: Path, theme: Theme) -> None:
     ax.invert_yaxis()
     ax.axis("off")
     c = Canvas(ax, theme)
-    ax.text(PAD_X, 0.36, TITLE, ha="left", va="top",
-            fontsize=22, fontweight="bold", color=theme.fg)
     fig.canvas.draw()
 
     y = PAD_TOP
     for name, table in tables.items():
-        c.text(PAD_X + 0.05, y + BLOCK_TITLE_H / 2, name.upper(), ha="left",
-               fontsize=16, fontweight="bold", color=theme.cat_fg)
-        y += BLOCK_TITLE_H
-        top = y
-        if name == "Image":
-            n = sum(len(rows) for _, rows in table["groups"])
-            c.image_chart(PAD_X, top, table, fig, image_bar_colors(theme))
-            y = top + HEADER_H + ROW_H * n + IMAGE_AXIS_H
+        # Keep each caption inside the SVG, above tables and below the chart.
+        is_chart = name == "Image"
+        height = block_height(table, name)
+        caption_y = y + (height - CAPTION_H / 2 if is_chart else CAPTION_H / 2)
+        c.text(PAD_X, caption_y, captions[name], ha="left",
+               fontsize=20, fontweight="bold", color=theme.fg,
+               gid="caption-" + name.lower().replace(" ", "-"))
+        if is_chart:
+            c.image_chart(PAD_X, y, table, fig, image_bar_colors(theme))
         else:
-            rows_bottom = c.paper_table(PAD_X, top, TABLE_GROUPS[name], table)
-            y = rows_bottom
-        y += BLOCK_GAP
+            columns = table.get("columns") or TABLE_GROUPS[name]
+            c.paper_table(PAD_X, y + CAPTION_H, columns, table)
+        y += height + BLOCK_GAP
 
     plt.savefig(out_path, bbox_inches="tight", facecolor=theme.page_bg, format="svg")
     plt.close(fig)

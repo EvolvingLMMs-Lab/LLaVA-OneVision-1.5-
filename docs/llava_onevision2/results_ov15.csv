@@ -1,0 +1,32 @@
+Category,Benchmark,LLaVA-OneVision-1.5-8B,Qwen2.5-VL-7B,LLaVA-OneVision-1.5-4B,Qwen2.5-VL-3B,LLaVA-OV-7B
+General VQA,MMStar,67.7,62.5,64.9,55.9,61.7
+General VQA,MMBench (en),84.1,83.4,84.2,78.0,82.5
+General VQA,MMBench (cn),81.0,81.6,76.9,74.6,81.4
+General VQA,MME-RealWorld (en),62.3,57.3,61.6,51.6,57.4
+General VQA,MME-RealWorld (cn),56.1,51.5,49.6,45.4,54.0
+General VQA,SeedBench (image),77.3,77.5,76.6,74.8,75.4
+General VQA,CV-Bench,80.8,80.0,77.2,71.5,77.9
+General VQA,ScienceQA,95.0,88.8,93.6,83.3,90.0
+General VQA,SEED-Bench-2-Plus,69.2,70.9,68.9,68.6,64.9
+General VQA,RealWorldQA,68.1,68.5,67.8,60.0,66.3
+General VQA,Average,74.2,72.2,72.1,66.4,71.1
+Reasoning,MathVista (mini),69.6,68.6,67.9,60.2,58.5
+Reasoning,WeMath,33.6,33.3,24.9,18.4,20.9
+Reasoning,MathVision,25.6,22.4,24.2,21.3,18.5
+Reasoning,MMMU (val),55.4,51.3,52.7,46.4,48.8
+Reasoning,MMMU-Pro (standard),37.4,36.3,35.3,31.1,28.0
+Reasoning,MMMU-Pro (vision),25.2,32.8,25.4,21.3,14.3
+Reasoning,Average,41.1,40.8,38.4,33.1,31.5
+OCR & Chart,ChartQA,86.5,84.1,87.1,83.4,80.0
+OCR & Chart,CharXiv (DQ),74.1,69.8,63.8,58.2,47.6
+OCR & Chart,DocVQA,95.0,94.9,94.4,92.7,87.2
+OCR & Chart,OCRBench,82.9,84.2,80.0,79.2,62.1
+OCR & Chart,AI2D (w M),84.2,82.6,83.6,78.6,81.4
+OCR & Chart,AI2D (w/o M),94.1,93.4,93.3,90.7,90.8
+OCR & Chart,InfoVQA,78.4,81.7,76.1,75.6,68.8
+OCR & Chart,Average,85.0,84.4,82.6,79.8,74.0
+Others,PixmoCount,62.2,63.3,52.2,50.9,49.3
+Others,CountBench,88.2,86.4,79.8,72.5,78.4
+Others,VL-RewardBench,46.7,49.7,48.2,42.1,44.5
+Others,V*,78.0,77.0,74.9,69.6,72.3
+Others,Average,68.8,69.1,63.8,58.8,61.1

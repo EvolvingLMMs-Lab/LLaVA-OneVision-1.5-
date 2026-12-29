@@ -22,20 +22,20 @@
 # 2. Memory on 80 GB GPUs: 9B uses ~24 GB more than 4B at long sequences, so
 #    VISION_RECOMPUTE=1 is enabled by default (turning it off OOMs at 131072).
 # 3. Demo bundle preparation from HuggingFace (2-step CPU conversion):
-#      # (a) Download HF model & quickstart packed data
-#      huggingface-cli download lmms-lab-encoder/LLaVA-OneVision-2.5-9B-Instruct \
-#          --local-dir ./ov25_quickstart_9b/llava_onevision2_5_9b_hf
-#      huggingface-cli download --repo-type dataset lmms-lab-encoder/ov2_quickstart \
-#          --local-dir ./ov25_quickstart_9b
+#      export AIAK_TRAINING_PATH="$PWD"  # Run from the repository root.
+#      BUNDLE=./ov25_quickstart_9b
+#      HF_DIR=$BUNDLE/llava_onevision2_5_9b_hf
+#      MCORE=$BUNDLE/llava_onevision2_5_9b_mcore_tp4pp1
+#      hf download lmms-lab-encoder/LLaVA-OneVision-2.5-9B-Instruct --local-dir "$HF_DIR"
+#      hf download --repo-type dataset lmms-lab-encoder/ov2_quickstart --local-dir "$BUNDLE"
 #
-#      # (b) Convert HF -> mcore TP4 PP1, then shard GDN weights head-parallel
+#      # Convert to TP4 PP1, then shard the GDN weights by attention head.
 #      bash examples/llava_onevision2_5/convert/convert_4b_ov25_hf_to_mcore.sh \
-#          ./ov25_quickstart_9b/llava_onevision2_5_9b_hf \
-#          ./ov25_quickstart_9b/llava_onevision2_5_9b_mcore_tp4pp1_raw 4 1
+#          "$HF_DIR" "${MCORE}_raw" 4 1
 #      PYTHONPATH=aiak_megatron:. python \
 #          tools/convert_checkpoint/custom/llava_onevision2/qwen3_5_gdn_head_tp.py shard \
-#          --src ./ov25_quickstart_9b/llava_onevision2_5_9b_mcore_tp4pp1_raw \
-#          --dst ./ov25_quickstart_9b/llava_onevision2_5_9b_mcore_tp4pp1
+#          "${MCORE}_raw/release" "$MCORE/release" && \
+#          cp "${MCORE}_raw/latest_checkpointed_iteration.txt" "$MCORE/"
 #
 #    To exercise the production 110k/128k regime, point DATA_PATH at a 110k
 #    pack and run:

@@ -6,22 +6,22 @@
   </picture>
 </p>
 
-**A Unified Vision Multimodal Model — Fully Open: Data, Code, and Weights**
+**A unified multimodal model with open data, code, and weights**
 
 > 🌟 The core work on this project is led by [Glint Lab](https://www.glint-mvt.com).
 
 <p>
-🤗 <samp><b>2.5</b></samp> <a href="https://arxiv.org/abs/2612.38897">Paper</a> · <a href="https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5">Code</a> · <a href="https://huggingface.co/collections/lmms-lab-encoder/llava-onevision-25">Models</a> · <a href="https://huggingface.co/datasets/mvp-lab/LLaVA-OneVision-2.5-Streaming-Data">Datasets</a> · <a href="https://evolvinglmms-lab.github.io/LLaVA-OneVision-2.5/">Homepage</a> · <a href="asset/xiaohongshu_group.jpeg">Xiaohongshu Group</a><br>
+🤗 <samp><b>2.5</b></samp> <a href="https://arxiv.org/abs/2612.38897">Paper</a> · <a href="https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5">Code</a> · <a href="https://huggingface.co/collections/lmms-lab-encoder/llava-onevision-25">Models</a> · <a href="https://huggingface.co/datasets/mvp-lab/LLaVA-OneVision-2.5-Streaming-Data">Streaming QA</a> · <a href="https://huggingface.co/datasets/mvp-lab/LLaVA-OneVision-2.5-Long-Video-Caption-Data">Long Video Captions</a> · <a href="https://evolvinglmms-lab.github.io/LLaVA-OneVision-2.5/">Homepage</a> · <a href="asset/xiaohongshu_group.jpeg">Xiaohongshu Group</a><br>
 🤗 <samp><b>2.0</b></samp> <a href="https://arxiv.org/pdf/2605.25979">Paper</a> · <a href="https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5/tree/2.0">Code</a> · <a href="https://huggingface.co/lmms-lab-encoder/LLaVA-OneVision-2-8B-Instruct">Models</a> · <a href="https://huggingface.co/datasets/mvp-lab/LLaVA-OneVision-2-Data">Datasets</a> · <a href="https://evolvinglmms-lab.github.io/LLaVA-OneVision-2.5/ov2.html">Homepage</a> · <a href="https://huggingface.co/spaces/FeilongTang/OneVision-Encoder-Codec-View">Codec&nbsp;Playground</a> · <a href="https://docs.vllm.ai/en/latest/api/vllm/model_executor/models/llava_onevision2/">vLLM</a> · <a href="https://discord.gg/PmdGHMFNP">Discord</a><br>
 🤗 <samp><b>1.5</b></samp> <a href="https://arxiv.org/abs/2509.23661">Paper</a> · <a href="https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5/tree/1.5">Code</a> · <a href="https://huggingface.co/collections/lmms-lab/llava-onevision-15-68d385fe73b50bd22de23713">Models</a> · <a href="https://huggingface.co/collections/lmms-lab/llava-onevision-15-68d385fe73b50bd22de23713">Datasets</a> · <a href="https://www.anxiangsir.com/pages/llava_onevision1_5/">Homepage</a> · <a href="https://huggingface.co/docs/transformers/main/model_doc/llava_onevision1_5">Transformers</a> · <a href="https://docs.nvidia.com/nemo/automodel/nightly/model-coverage/vlm/lmms-lab/llava-onevision.html">NeMo</a> · <a href="https://discord.gg/PmdGHMFNP">Discord</a>
 </p>
 
 ---
 
-## NEWS
+## News
 - 2026-12-20: Released the LLaVA-OneVision-2.5 [Technical Report](https://arxiv.org/abs/2612.38897), models, and training code.
 - 2026-11-05: Thanks to [ResearchBoost-Agent](https://github.com/DAGroup-PKU/ResearchBoost-Agent) for making [LLaVA-OneVision-2-4B](examples/llava_onevision2/quick_start_4b/quick_start.sh) SFT 2.2–3.0× faster! See [Training Acceleration](#training-acceleration) for details.
-- 2026-04-30: Released LLaVA-OneVision-2 — next-generation multimodal model, with new [LLaVA-OneVision-2-VideoCaption](#datasets) and [LLaVA-OneVision-2-Spatial](#datasets) datasets.
+- 2026-04-30: Released LLaVA-OneVision-2 with the [LLaVA-OneVision-2-VideoCaption](#datasets) and [LLaVA-OneVision-2-Spatial](#datasets) datasets.
 - 2026-02-10: Released [OneVision-Encoder](https://huggingface.co/collections/lmms-lab-encoder/onevision-encoder-6978aeb2bbe1aa13fad12d4c) — codec-aligned vision encoders, with [Technical Report](https://arxiv.org/abs/2602.08683).
 - 2025-12-11: Released RL recipe for LLaVA-OneVision-1.5, with [Project](https://mvp-ai-lab.github.io/LLaVA-OneVision-1.5-RL/), [Code](https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-1.5-RL), [Data](https://huggingface.co/datasets/mvp-lab/LLaVA-OneVision-1.5-RL-Data), and [Model](https://huggingface.co/mvp-lab/LLaVA-OneVision-1.5-8B-RL).
 - 2025-09-30: Released the LLaVA-OneVision-1.5 [Technical Report](https://arxiv.org/abs/2509.23661).
@@ -42,76 +42,123 @@
 - [LLaVA-OneVision-2.0](https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2/tree/2.0)
 - [LLaVA-OneVision-1.5](https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-1.5/tree/1.5)
 
-
 ## Introduction
 
-**LLaVA-OneVision-2.5** is the latest release of the family. [LLaVA-OneVision-2.5-4B-Instruct](https://huggingface.co/lmms-lab-encoder/LLaVA-OneVision-2.5-4B-Instruct) and [LLaVA-OneVision-2.5-9B-Instruct](https://huggingface.co/lmms-lab-encoder/LLaVA-OneVision-2.5-9B-Instruct) are 4B and 9B models for single-image, multi-image and video input, trained for full-frame-rate **streaming** video at up to 30 fps: frames arrive one at a time, and at every step the model decides whether to stay silent or speak. The same weights and the same chat template serve both offline and streaming modes.
+**LLaVA-OneVision-2.5** supports single images, multiple images, and video. The [4B](https://huggingface.co/lmms-lab-encoder/LLaVA-OneVision-2.5-4B-Instruct) and [9B](https://huggingface.co/lmms-lab-encoder/LLaVA-OneVision-2.5-9B-Instruct) models process live video at up to 30 fps and decide each second whether to wait or respond. Each model uses the same weights and chat template for offline and streaming video.
 
-**LLaVA-OneVision-2** is the next-generation release of the LLaVA-OneVision family — a fully open 8B multimodal model that unifies image, long-form video, and spatial understanding under a single architecture, with the entire pipeline (data, encoders, training, checkpoints, logs) released end-to-end.
+**LLaVA-OneVision-2** is an open 8B model for images, long videos, and spatial reasoning. The release includes data, encoders, training code, checkpoints, and logs.
 
-### 🎬 Codec-Native Visual Tokenization
+### 🎬 Visual tokens from the video bitstream
 
-**Video is not a uniformly sampled image sequence — it is a codec bitstream.** OneVision-Encoder and OneVision-Encoder-Lang expose a codec-stream interface, and OV2.5 builds **Adaptive Peak-Canvas (APC)** on top: decoder motion-vector and residual bit-costs drive exact-budget temporal allocation and per-location peak-frame selection, removing duplicated hotspots and spatial blind spots. Offline APC allocates adaptively; online APC runs causally per second at up to 30 fps with a fixed `2N_v` tokens/s — one tokenization for both offline and streaming video.
+OneVision-Encoder and OneVision-Encoder-Lang expose motion vectors and residuals from the video codec. OV2.5 uses their bit costs to allocate time windows. Within each window, **Adaptive Peak-Canvas (APC)** selects a frame independently for each spatial location. That way, repeated motion in one part of the frame cannot use up the budget for the rest of the scene.
 
-### 🧊 One Model, Watching While Answering
+### 🧊 Watching while answering
 
-**Same weights, same chat template — offline video, streaming video, and images in one 4B/9B model family**, with native resolution and no task-specific adapters.
+The 4B and 9B models process images, recorded video, and live streams at native resolution without task-specific adapters.
 
-- **Fork-and-commit duplex inference** — the parent keeps perceiving at up to 30 fps while a forked child generates the complete answer; finished answers are committed back as memory
-- **Unified offline–online training** — offline QA and streaming episodes share one sequence format and are jointly packed with SBFL
-- **Full visual scope** — long video, images, document OCR, and 3D-aware spatial reasoning
+- **Duplex inference.** The parent keeps watching while a child decoder generates a response. The parent then stores the completed answer in memory.
+- **Joint training.** Offline and streaming samples share one sequence format and can be packed into the same batch.
+- **Visual tasks.** The models support long-video understanding, document OCR, and 3D spatial reasoning.
 
-### 🚀 Fully Open, Reproducible from Day One
+### 🚀 Open data and training
 
-Five datasets ship with the LLaVA-OneVision family — one new for 2.5, two new for 2, and two carried forward from 1.5:
+The [datasets](#datasets) section lists two releases for each model generation.
 
-- **LLaVA-OneVision-2.5-Streaming-Data** — timestamped streaming QA over full-length videos
-- **LLaVA-OneVision-2-VideoCaption** — extremely dense video captions
-- **LLaVA-OneVision-2-Spatial** — 3D-aware spatial reasoning
-- **LLaVA-OneVision-1.5-Mid-Training-85M** — 85M concept-balanced mid-training corpus
-- **LLaVA-OneVision-1.5-Instruct** — full instruction-tuning mixture
+- **LLaVA-OneVision-2.5-Streaming-Data** — timestamped streaming questions and answers for full-length videos
+- **LLaVA-OneVision-2.5-Long-Video-Caption-Data** — timestamped segment descriptions for 180,497 long videos (text annotations only)
+- **LLaVA-OneVision-2-VideoCaption** — dense video captions
+- **LLaVA-OneVision-2-Spatial** — 3D spatial reasoning
+- **LLaVA-OneVision-1.5-Mid-Training-85M** — 85 million concept-balanced samples for mid-training
+- **LLaVA-OneVision-1.5-Instruct** — the full instruction-tuning mixture
 
-And unlike most "open" releases, *everything* ships alongside them: encoder weights, training code, configs, and data. Reproducible end to end.
+We also provide encoder weights, training scripts, and configuration files to reproduce the training pipeline.
 
 ## Evaluation Results
+
+<details open>
+<summary><strong>LLaVA-OneVision-2.5</strong> (9B / 4B) · Offline video, streaming video, and image understanding</summary>
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="asset/llava_onevision2_5_performance_dark_anim.svg?v=2">
     <source media="(prefers-color-scheme: light)" srcset="asset/llava_onevision2_5_performance_light_anim.svg?v=2">
-    <img src="asset/llava_onevision2_5_performance_light_anim.svg?v=2" width="980" alt="LLaVA-OneVision-2.5 Benchmark Comparison (9B and 4B)">
+    <img src="asset/llava_onevision2_5_performance_light_anim.svg?v=2" width="980" alt="LLaVA-OneVision-2.5 (9B / 4B) benchmark results for offline video, streaming video, and image understanding">
   </picture>
 </p>
 
+**Fig. 1.** OV2.5 (green) and Qwen3.5 (blue) on 15 image benchmarks. The left panel compares the 9B models and the right panel compares the 4B models.
+
+</details>
+
+<details>
+<summary><strong>LLaVA-OneVision-2</strong> (8B) · Video, spatial reasoning, images, and object tracking</summary>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="asset/llava_onevision2_performance_dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="asset/llava_onevision2_performance_light.svg">
+    <img src="asset/llava_onevision2_performance_light.svg" width="980" alt="LLaVA-OneVision-2 (8B) benchmark results for video, spatial reasoning, images, and object tracking">
+  </picture>
+</p>
+
+</details>
+
+<details>
+<summary><strong>LLaVA-OneVision-1.5</strong> (8B / 4B) · General VQA, reasoning, OCR, and charts</summary>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="asset/llava_onevision1_5_performance_dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="asset/llava_onevision1_5_performance_light.svg">
+    <img src="asset/llava_onevision1_5_performance_light.svg" width="980" alt="LLaVA-OneVision-1.5 (8B / 4B) benchmark results for general VQA, reasoning, OCR, and charts">
+  </picture>
+</p>
+
+</details>
+
 ## Method
 
-### Adaptive Peak-Canvas (APC) Codec-Stream Tokenization
+<img src="asset/ov25_architecture.svg" width="1200" alt="APC assembles video frames into canvases. A vision transformer encodes each canvas and a projector sends visual tokens to Qwen3.5.">
+
+**Fig. 2.** How OV2.5 processes a video of a horse jumping a fence. The blue I-canvas keeps the entire anchor frame. The green P-canvas combines blocks from different frames, with border colors indicating the source frame. The vision transformer (ViT) encodes each canvas independently using the original coordinates of each block. The projector merges each 3 × 3 group of patches into one visual token. Qwen3.5 uses these tokens and the question to generate an answer.
+
+### Adaptive Peak-Canvas (APC) tokenization
 
 <p align="left">
   <img src="asset/method_apc.svg" alt="Overview of Adaptive Peak-Canvas (APC): adaptive temporal allocation, per-window peak selection, and P-canvas packing" width="1000">
 </p>
 
-**Adaptive Peak-Canvas (APC)** replaces OV2.0's threshold-based *Readiness* with an exact budget of `C` canvases (`C · N_v` visual tokens): **I-canvases** keep full RGB anchors, while **P-canvases** pack motion-selected `3×3` blocks into `N_v = Q` tokens.
+**Fig. 3.** Both methods select 12 blocks in the first window. Global Top-K covers seven grid locations. APC covers all 12.
 
-- **Bitstream-driven allocation** — motion-vector and residual bit-costs allocate adaptive P-windows within the exact `C` budget.
-- **Peak-frame selection** — each spatial grid location takes its single peak frame `t_q* = argmax_t s_{t,q}`, giving complete `Q/Q` coverage without duplicated hotspots or spatial blind spots.
-- **One causal tokenizer** — packed blocks keep source coordinates for ViT 3D RoPE and LLM M-RoPE; offline uses adaptive windows, while online runs causally per second at up to 30 fps with fixed `2N_v` tokens/s.
+**APC** allocates a fixed budget of `C` canvases, or `C · N_v` visual tokens. Each **I-canvas** contains one full RGB frame. Each **P-canvas** packs one 3 × 3 patch block per grid location, producing `N_v = Q` tokens.
 
-### Duplex Streaming with Fork-and-Commit
+- **Allocate time windows.** APC uses the number of bits spent encoding motion vectors and residuals to distribute P-canvases across the video.
+- **Select a frame at each location.** For each grid location `q`, APC picks the frame with the highest score in the window, `t_q* = argmax_t s_{t,q}`. Each of the `Q` locations appears exactly once.
+- **Preserve source coordinates.** The ViT uses 3D RoPE and the language model uses M-RoPE to encode block positions. Offline, APC distributes the budget over the whole video. In streaming mode, it uses only frames received so far and emits `2N_v` tokens per second at input rates up to 30 fps.
+
+### Duplex streaming with fork-and-commit
 
 <p align="left">
   <img src="asset/method_duplex.svg" alt="Duplex streaming: codec canvases and fork-and-commit inference" width="1000">
 </p>
 
-Live video is processed in one-second steps. The parent predicts `⟨s⟩` (silence) or `⟨R⟩` (respond). On `⟨R⟩`, it **forks a child decoder** from snapshot `S_t = H_t ⊕ ⟨R⟩`, sharing parameters `θ`, KV cache, and recurrent states. The child generates a complete answer while the parent keeps ingesting frames; finished answers are committed back as memory blocks `M`. No trigger module, no paused perception, no split answer.
+**Fig. 4.** When the horse clears the fence, the child starts answering while the parent continues to process video. The parent inserts the completed answer as memory `M₁` before the next pair of canvases.
 
-### Unified Offline–Online Training
+The parent processes one second of video at a time. It predicts `⟨s⟩` to stay silent or `⟨R⟩` to respond. On `⟨R⟩`, it forks a child decoder from the snapshot `S_t = H_t ⊕ ⟨R⟩`. The two branches share weights `θ`, and the child starts with the KV cache and recurrent states from that snapshot. Once the child finishes generating the answer, the parent commits it as a memory block `M`.
+
+### Joint offline and streaming training
 
 <p align="left">
   <img src="asset/method_training.svg" alt="Unified offline and online training in LLaVA-OneVision-2.5" width="1000">
 </p>
 
-Training needs no runtime forking: offline and online samples are packed as standard autoregressive sequences in the same batches. **Offline QVA** places the question before the video's APC canvases and trains answer `A` with cross-entropy. **Online response-ended sample** `X_k` ends at response time `τ_k`, matching the inference snapshot `S_{τ_k}`; earlier responses appear only as `⟨R⟩` plus memory `M_j`, and unfinished ones are omitted. Loss covers only `A_k` and active-segment `W_k` control tokens. **SBFL** adds class-balanced focal loss (`γ = 2`) on `⟨s⟩`/`⟨R⟩` to answer cross-entropy; one sample per `τ_k` prevents future-frame leakage.
+**Fig. 5.** The offline sample (top) supervises only the answer. The streaming sample (bottom) also supervises the silence and response tokens in the current window.
+
+Both sample types use standard autoregressive sequences and share a batch.
+
+- **Offline QA.** The question precedes the video canvases. Cross-entropy loss applies to the answer `A`.
+- **Streaming QA.** Each trigger time `τ_k` defines a separate sample `X_k` that ends at the trigger, matching the information available at inference. Earlier turns contribute response markers and completed memories `M_j`. The loss covers only the current answer `A_k` and control tokens in the active window `W_k`.
+- **SBFL** adds class-balanced focal loss (`γ = 2`) on silence and response tokens to the answer cross-entropy.
 
 ## Models
 
@@ -131,6 +178,7 @@ Training needs no runtime forking: offline and online samples are packed as stan
 | Description                          | Link                                                                                                                                                                                                                                                                            | Status                                                                                                          |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | LLaVA-OneVision-2.5-Streaming-Data | [![HF / Streaming-Data](https://img.shields.io/badge/%F0%9F%A4%97_HF-Streaming--Data-FF9D00?style=for-the-badge&labelColor=2D2D2D)](https://huggingface.co/datasets/mvp-lab/LLaVA-OneVision-2.5-Streaming-Data)                                                      | ![Available](https://img.shields.io/badge/Available-22C55E?style=for-the-badge)                                  |
+| LLaVA-OneVision-2.5-Long-Video-Caption-Data | [![HF / Long-Video-Caption](https://img.shields.io/badge/%F0%9F%A4%97_HF-Long--Video--Caption-FF9D00?style=for-the-badge&labelColor=2D2D2D)](https://huggingface.co/datasets/mvp-lab/LLaVA-OneVision-2.5-Long-Video-Caption-Data) | ![Available](https://img.shields.io/badge/Available-22C55E?style=for-the-badge) |
 | LLaVA-OneVision-2-VideoCaption     | [![HF / VideoCaption](https://img.shields.io/badge/%F0%9F%A4%97_HF-VideoCaption-FF9D00?style=for-the-badge&labelColor=2D2D2D)](https://huggingface.co/datasets/mvp-lab/LLaVA-OneVision-2-Data/tree/main/mid_training_video)                                                      | ![Available](https://img.shields.io/badge/Available-22C55E?style=for-the-badge)                                  |
 | LLaVA-OneVision-2-Spatial          | [![HF / Spatial](https://img.shields.io/badge/%F0%9F%A4%97_HF-Spatial-FF9D00?style=for-the-badge&labelColor=2D2D2D)](https://huggingface.co/datasets/mvp-lab/LLaVA-OneVision-2-Data/tree/main/spatial)                                                                           | ![Available](https://img.shields.io/badge/Available-22C55E?style=for-the-badge)                                  |
 | LLaVA-OneVision-1.5-Mid-Training-85M | [![HF / Mid-Training 85M](https://img.shields.io/badge/%F0%9F%A4%97_HF-Mid--Training_85M-FF9D00?style=for-the-badge&labelColor=2D2D2D)](https://huggingface.co/datasets/mvp-lab/LLaVA-OneVision-1.5-Mid-Training-85M)                                                            | ![Available](https://img.shields.io/badge/Available-22C55E?style=for-the-badge)                                  |
@@ -138,94 +186,142 @@ Training needs no runtime forking: offline and online samples are packed as stan
 
 ## Training
 
-All training launch scripts in this repository are **single-node demo scripts** (multi-node training is supported via `LIST_IP="ip1 ip2 ..."` or `NNODES`/`NODE_RANK`/`MASTER_ADDR`). For complete HF ↔ Megatron-Core weight conversion, architecture details, and multi-stage training notes, see **[README_ov25.md](README_ov25.md)**.
+The demos run on one node by default. See [README_ov25.md](README_ov25.md) for checkpoint conversion, architecture details, and multi-stage training.
 
-### 1. Environment
+### 1. Build the training environment
 
-Build the training container from the provided [dockerfile](dockerfile) (PyTorch 25.04 + `flash-linear-attention==0.5.1` + `transformers==5.7.0` + `megatron-energon==5.0.0`):
+Build the image from the repository root. The [Dockerfile](dockerfile) uses NVIDIA PyTorch 25.04 with `flash-linear-attention==0.5.1`, `transformers==5.7.0`, and `megatron-energon==5.0.0`.
 
 ```bash
 docker build -t llava_megatron:ov25 -f dockerfile .
 ```
 
-### 2. Prepare Demo Checkpoint & Data (4B / 9B)
+Mount the repository in the container and run the remaining commands from its root in the same Bash session.
 
-Download a released HuggingFace checkpoint and the packed quickstart demo dataset, then convert HF weights to Megatron-Core TP4 (`--gdn-head-parallel` layout):
+### 2. Prepare the 4B or 9B demo
+
+Set `SIZE` to `4B` or `9B`. Both models use the same packed demo dataset and conversion script. The final step shards the Gated DeltaNet (GDN) weights by attention head for `TP4 PP1` and copies the checkpoint marker into the new directory.
 
 ```bash
-# 4B example (replace 4B -> 9B and BUNDLE=./ov25_quickstart_9b for 9B)
-BUNDLE=./ov25_quickstart
-huggingface-cli download lmms-lab-encoder/LLaVA-OneVision-2.5-4B-Instruct \
-    --local-dir ${BUNDLE}/llava_onevision2_5_4b_streaming_tokenizer
-huggingface-cli download --repo-type dataset lmms-lab-encoder/ov2_quickstart \
-    --local-dir ${BUNDLE}
+export AIAK_TRAINING_PATH="$PWD"
+SIZE=4B
+case "$SIZE" in
+  4B)
+    BUNDLE=./ov25_quickstart
+    HF_DIR=$BUNDLE/llava_onevision2_5_4b_streaming_tokenizer
+    ;;
+  9B)
+    BUNDLE=./ov25_quickstart_9b
+    HF_DIR=$BUNDLE/llava_onevision2_5_9b_hf
+    ;;
+esac
+MCORE=$BUNDLE/llava_onevision2_5_${SIZE,,}_mcore_tp4pp1
 
-# HF -> Megatron-Core (TP=4, PP=1), then shard GDN weights head-parallel
+hf download "lmms-lab-encoder/LLaVA-OneVision-2.5-${SIZE}-Instruct" --local-dir "$HF_DIR"
+hf download --repo-type dataset lmms-lab-encoder/ov2_quickstart --local-dir "$BUNDLE"
+
 bash examples/llava_onevision2_5/convert/convert_4b_ov25_hf_to_mcore.sh \
-    ${BUNDLE}/llava_onevision2_5_4b_streaming_tokenizer \
-    ${BUNDLE}/llava_onevision2_5_4b_mcore_tp4pp1_raw 4 1
+    "$HF_DIR" "${MCORE}_raw" 4 1
 PYTHONPATH=aiak_megatron:. python \
     tools/convert_checkpoint/custom/llava_onevision2/qwen3_5_gdn_head_tp.py shard \
-    --src ${BUNDLE}/llava_onevision2_5_4b_mcore_tp4pp1_raw \
-    --dst ${BUNDLE}/llava_onevision2_5_4b_mcore_tp4pp1
+    "${MCORE}_raw/release" "$MCORE/release" && \
+    cp "${MCORE}_raw/latest_checkpointed_iteration.txt" "$MCORE/"
 ```
 
-### 3. Single-Node Demo Scripts (OV2.5)
+### 3. Choose a single-node OV2.5 training script
 
-| Model | Script | Setup (Single-Node Demo) |
-|---|---|---|
-| **OV2.5-4B** (Full SFT + Streaming) | [`quick_start_ov25.sh`](examples/llava_onevision2_5/quick_start/quick_start_ov25.sh) | 8 GPUs · `TP4 PP1 DP2` · Muon · SBFL · packed |
-| **OV2.5-9B** (Full SFT + Streaming) | [`quick_start_ov25_9b.sh`](examples/llava_onevision2_5/quick_start/quick_start_ov25_9b.sh) | 8 GPUs · `TP4 PP1 DP2` · `VISION_RECOMPUTE=1` · Muon · SBFL |
-| **OV2.5-35B-A3B** (MoE Stage-3 SFT) | [`quick_start_ov25_35b_a3b.sh`](examples/llava_onevision2_5/quick_start/quick_start_ov25_35b_a3b.sh) | 8 GPUs · `TP1 EP8 DP8` · 256 experts top-8 · Muon · packed |
-| **OV2.5-4B** (Stage 0 / Stage 1 / 64k) | [`ov25_stage_1_alignment_adapter_only.sh`](examples/llava_onevision2_5/quick_start/ov25_stage_1_alignment_adapter_only.sh), [`ov25_stage_vit_adapter_packed_muon.sh`](examples/llava_onevision2_5/quick_start/ov25_stage_vit_adapter_packed_muon.sh), [`ov25_packed64k_tp4_sp.sh`](examples/llava_onevision2_5/quick_start/ov25_packed64k_tp4_sp.sh) | 8 GPUs (`localhost`) · adapter-only / ViT+adapter / 64k packed |
-| **OV2.5-2B** (Stage 0 / Stage 1) | [`ov25_2b_stage_1_alignment_adapter_only.sh`](examples/llava_onevision2_5/quick_start/ov25_2b_stage_1_alignment_adapter_only.sh), [`ov25_2b_stage_vit_adapter_packed_muon.sh`](examples/llava_onevision2_5/quick_start/ov25_2b_stage_vit_adapter_packed_muon.sh) | 8 GPUs (`localhost`) · adapter-only / ViT+adapter packed |
-| **OV2.5-4B** (1-GPU Smoke) | [`smoke_stage1_ov25_1gpu.sh`](examples/llava_onevision2_5/quick_start/smoke_stage1_ov25_1gpu.sh), [`smoke_stage1_ov25_packed_1gpu.sh`](examples/llava_onevision2_5/quick_start/smoke_stage1_ov25_packed_1gpu.sh) | 1 GPU · 5-step smoke test (unpacked / packed) |
+#### Full fine-tuning on 8 GPUs
+
+For the demo, choose the 4B or 9B script that matches the checkpoint from step 2. All three scripts use Muon and packed offline data by default.
+
+| Model | Task | Default parallelism | Launch script |
+|---|---|---|---|
+| **4B** | SFT with streaming support | `TP4 PP1 DP2` | [`quick_start_ov25.sh`](examples/llava_onevision2_5/quick_start/quick_start_ov25.sh) |
+| **9B** | SFT with streaming support | `TP4 PP1 DP2` | [`quick_start_ov25_9b.sh`](examples/llava_onevision2_5/quick_start/quick_start_ov25_9b.sh) |
+| **35B-A3B** | Stage 3 MoE SFT | `TP1 PP1 DP8 EP8` | [`quick_start_ov25_35b_a3b.sh`](examples/llava_onevision2_5/quick_start/quick_start_ov25_35b_a3b.sh) |
+
+- **4B and 9B** enable SBFL by default. The demo contains only offline samples. For streaming training, set `DATA_PATH` to a packed dataset configuration that includes streaming samples.
+- **9B** enables vision recomputation by default (`VISION_RECOMPUTE=1`).
+- **35B-A3B** routes each token to 8 of 256 experts. Data parallelism (`DP8`) and expert parallelism (`EP8`) share the same 8 GPUs.
+
+#### Staged training and 64K sequences on 8 GPUs
+
+For 2B and 4B, run stage 0 first and load the resulting checkpoint for stage 1. The language model stays frozen in both stages.
+
+| Task | Model | Trainable parameters | Packed | Launch script |
+|---|---|---|---|---|
+| Stage 0 · Alignment | **2B** | Adapter only | No | [`ov25_2b_stage_1_alignment_adapter_only.sh`](examples/llava_onevision2_5/quick_start/ov25_2b_stage_1_alignment_adapter_only.sh) |
+| Stage 0 · Alignment | **4B** | Adapter only | No | [`ov25_stage_1_alignment_adapter_only.sh`](examples/llava_onevision2_5/quick_start/ov25_stage_1_alignment_adapter_only.sh) |
+| Stage 1 · Continued training | **2B** | ViT and adapter | Yes | [`ov25_2b_stage_vit_adapter_packed_muon.sh`](examples/llava_onevision2_5/quick_start/ov25_2b_stage_vit_adapter_packed_muon.sh) |
+| Stage 1 · Continued training | **4B** | ViT and adapter | Yes | [`ov25_stage_vit_adapter_packed_muon.sh`](examples/llava_onevision2_5/quick_start/ov25_stage_vit_adapter_packed_muon.sh) |
+| 64K sequences | **4B** | Adapter only | Yes | [`ov25_packed64k_tp4_sp.sh`](examples/llava_onevision2_5/quick_start/ov25_packed64k_tp4_sp.sh) |
+
+The separate **64K** example packs 65,536 tokens per sequence and uses tensor parallelism (`TP4`) with sequence parallelism (`SP`).
+
+#### 4B smoke tests on 1 GPU
+
+Use a `TP1 PP1` checkpoint to check the forward pass, backward pass, and loss over **5 steps**. Both scripts update only the adapter.
+
+| Data format | Default sequence length (tokens) | Launch script |
+|---|---:|---|
+| Unpacked | 4,096 | [`smoke_stage1_ov25_1gpu.sh`](examples/llava_onevision2_5/quick_start/smoke_stage1_ov25_1gpu.sh) |
+| Packed | 8,192 | [`smoke_stage1_ov25_packed_1gpu.sh`](examples/llava_onevision2_5/quick_start/smoke_stage1_ov25_packed_1gpu.sh) |
+
+#### Run the demo on 8 GPUs
+
+Run the command for the model you prepared in step 2.
 
 ```bash
-# Run the 4B or 9B single-node demo
+# 4B
 bash examples/llava_onevision2_5/quick_start/quick_start_ov25.sh
+```
+
+```bash
+# 9B
 bash examples/llava_onevision2_5/quick_start/quick_start_ov25_9b.sh
 ```
 
-After training, convert checkpoints back to HuggingFace format with `examples/llava_onevision2_5/convert/convert_4b_ov25_mcore_to_hf.sh` (auto-detects 2B/4B/9B/27B from embedding hidden size; see [README_ov25.md](README_ov25.md)).
+The 9B script reads the tokenizer from `./ov25_quickstart_9b/llava_onevision2_5_9b_hf` by default. If you downloaded it elsewhere, set `TOKENIZER_PATH`.
+
+For multi-node training, set `LIST_IP="ip1 ip2 ..."` for the staged and 64K scripts. The 9B and 35B-A3B launchers use `NNODES`, `NODE_RANK`, and `MASTER_ADDR`. The 4B full fine-tuning demo runs on one node only.
+
+After training, use [`convert_4b_ov25_mcore_to_hf.sh`](examples/llava_onevision2_5/convert/convert_4b_ov25_mcore_to_hf.sh) to export the checkpoint to Hugging Face format. The script identifies 2B, 4B, 9B, and 27B models by the embedding dimension. See [README_ov25.md](README_ov25.md) for details.
 
 ## Training Acceleration
 
-Opt-in training infrastructure optimizations by [ResearchBoost-Agent](https://github.com/DAGroup-PKU/ResearchBoost-Agent) accelerate both **LLaVA-OneVision-2.5** (`OV_2_5_PRESET` / `OV_2_5_OPT_*`) and **LLaVA-OneVision-2.0** (`OV2_PRESET` / `OV2_OPT_*`). Without a preset, training runs the baseline path unchanged.
+[ResearchBoost-Agent](https://github.com/DAGroup-PKU/ResearchBoost-Agent) optimizations are off by default. Choose an OV2.5 preset by model or an OV2.0 preset by GPU architecture.
 
-### LLaVA-OneVision-2.5 (4B Dense & 35B-A3B MoE)
+| Model | GPUs | Preset | Speedup | Peak memory per GPU |
+|---|---|---|---:|---:|
+| OV2.5-4B Dense (131K) | 8 × B200 | `OV_2_5_PRESET=ov25_4b` | **2.37×** | 45.8 GiB |
+| OV2.5-35B-A3B MoE (102K) | 8 × B200 | `OV_2_5_PRESET=ov25_35b_a3b` | **2.55×** | 141.2 GiB |
+| OV2.0-4B | 8 × Blackwell | `OV2_PRESET=blackwell` | **3.0×** | 157.6 GiB |
+| OV2.0-4B | 8 × Hopper 80 GB | `OV2_PRESET=hopper_80g` | **2.2×** | 74.8 GiB |
 
-The OV2.5 quick-start scripts under [`examples/llava_onevision2_5/quick_start/`](examples/llava_onevision2_5/quick_start/) (`quick_start_ov25.sh`, `quick_start_ov25_35b_a3b.sh`, `quick_start_ov25_9b.sh`) accept `OV_2_5_PRESET=<preset>`:
+[OV2.5 results](docs/faster_training_ov25.md) measure end-to-end speedup over 1,000 training steps. [OV2.0 results](docs/faster_training.md) use the 4B fine-tuning example.
 
-| Model | Preset (`OV_2_5_PRESET`) | Hardware | Peak HBM (Baseline → Preset) | Speed-up (Bench / 1k-iter E2E) |
-|---|---|---|---|---|
-| **OV2.5-4B Dense** (131k packed) | `ov25_4b` | 8× B200 | 48.2 → 45.8 GiB | **2.61× / 2.37×** |
-| **OV2.5-35B-A3B MoE** (102k packed) | `ov25_35b_a3b` | 8× B200 | 146.1 → 141.2 GiB | **2.53× / 2.55×** |
+<details>
+<summary>Launch commands in table order (choose one)</summary>
 
 ```bash
-# OV2.5-4B Dense long-sequence SFT
 OV_2_5_PRESET=ov25_4b bash examples/llava_onevision2_5/quick_start/quick_start_ov25.sh 4 1 131072 1 4
+```
 
-# OV2.5-35B-A3B MoE stage-3 SFT
+```bash
 OV_2_5_PRESET=ov25_35b_a3b bash examples/llava_onevision2_5/quick_start/quick_start_ov25_35b_a3b.sh
 ```
 
-See [docs/faster_training_ov25.md](docs/faster_training_ov25.md) for benchmark breakdowns, 1,000-iteration parity curves, and the full `OV_2_5_OPT_*` switch reference.
-
-### LLaVA-OneVision-2.0 (4B Quick-Start)
-
-Training infrastructure optimizations by [ResearchBoost-Agent](https://github.com/DAGroup-PKU/ResearchBoost-Agent) make the OV2.0 4B quick-start SFT (`llava-onevision2-4b-p14m2`) 2.2–3.0× faster. Pick the preset that matches your GPUs:
-
-| Preset (`OV2_PRESET`) | GPU Architecture | Peak memory per GPU | Speed-up |
-|---|---|---|---|
-| `blackwell` | Blackwell | 157.6 GiB | 3.0× |
-| `hopper_80g` | Hopper | 74.8 GiB | 2.2× |
+[Install `flash-attn-4`](docs/faster_training.md) before running either OV2.0 command.
 
 ```bash
 OV2_PRESET=blackwell bash examples/llava_onevision2/quick_start_4b/quick_start.sh
 ```
 
-See [docs/faster_training.md](docs/faster_training.md) for OV2.0 setup and switch details.
+```bash
+OV2_PRESET=hopper_80g bash examples/llava_onevision2/quick_start_4b/quick_start.sh
+```
+
+</details>
 
 ## Contributors
 Thanks so much to all of our amazing contributors!
