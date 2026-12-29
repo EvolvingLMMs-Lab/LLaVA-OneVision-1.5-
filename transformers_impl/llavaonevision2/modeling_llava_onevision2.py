@@ -1411,13 +1411,32 @@ class LlavaOnevision2Model(LlavaOnevision2PreTrainedModel):
                     )
                     if position_ids is not None:
                         self._mrope_deltas = mrope_deltas
+                        # Count padding once at prefill, not over the full mask on every decode step.
+                        self._mrope_padding = (
+                            (attention_mask == 0).sum(-1, keepdim=True).to(inputs_embeds.device)
+                            if attention_mask is not None
+                            else None
+                        )
                         position_ids = position_ids.to(inputs_embeds.device)
                 if position_ids is None:
                     self._mrope_deltas = None  # text-only / fallback prefill: stay 1D
+                    self._mrope_padding = None
             elif getattr(self, "_mrope_deltas", None) is not None:
                 # decode step after an mrope prefill: continue the text cursor
                 if given is not None and given.dim() == 2:
                     base = given[:, -seq_length:].to(inputs_embeds.device)
+                    # Deltas include left padding, but generate's 2D positions skip it.
+                    # Convert only rows matching the full mask-relative sequence.
+                    if (
+                        self._mrope_padding is not None
+                        and attention_mask is not None
+                        and attention_mask.ndim == 2
+                        and attention_mask.size(1) > seq_length
+                    ):
+                        end = attention_mask.size(1)
+                        slots = torch.arange(end - seq_length, end, device=base.device)
+                        relative = (base + self._mrope_padding == slots).all(dim=-1, keepdim=True)
+                        base = torch.where(relative, slots, base)
                 else:
                     base = (
                         torch.arange(past_len, past_len + seq_length, device=inputs_embeds.device)
