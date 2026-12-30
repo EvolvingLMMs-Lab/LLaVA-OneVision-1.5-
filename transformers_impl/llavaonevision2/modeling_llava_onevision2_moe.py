@@ -588,7 +588,7 @@ class LlavaOnevision2PreTrainedModel(PreTrainedModel):
     base_model_prefix = "model"
     input_modalities = ("image", "video", "text")
     supports_gradient_checkpointing = True
-    _no_split_modules = ["OneVisionEncoderEncoderLayer", "Qwen3DecoderLayer"]
+    _no_split_modules = ["OneVisionEncoderEncoderLayer", "Qwen3_5MoeDecoderLayer", "Qwen3MoeDecoderLayer", "Qwen3DecoderLayer"]
     _skip_keys_device_placement = "past_key_values"
     _supports_flash_attn = True
     _supports_sdpa = True
@@ -1021,7 +1021,7 @@ class LlavaOnevision2Model(LlavaOnevision2PreTrainedModel):
     # Reference: fix gemma3 grad acc #37208
     accepts_loss_kwargs = False
     config: LlavaOnevision2MoeConfig
-    _no_split_modules = ["OneVisionEncoderEncoderLayer", "Qwen3DecoderLayer"]
+    _no_split_modules = ["OneVisionEncoderEncoderLayer", "Qwen3_5MoeDecoderLayer", "Qwen3MoeDecoderLayer", "Qwen3DecoderLayer"]
 
     def __init__(self, config: LlavaOnevision2MoeConfig):
         super().__init__(config)
