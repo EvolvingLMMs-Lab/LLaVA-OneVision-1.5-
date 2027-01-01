@@ -118,14 +118,22 @@ We also provide encoder weights, training scripts, and configuration files to re
 
 ## Method
 
-<img src="asset/ov25_architecture.svg" width="1200" alt="APC assembles video frames into canvases. A vision transformer encodes each canvas and a projector sends visual tokens to Qwen3.5.">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="asset/ov25_architecture_dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="asset/ov25_architecture.svg">
+  <img src="asset/ov25_architecture.svg" width="1200" alt="APC assembles video frames into canvases. A vision transformer encodes each canvas and a projector sends visual tokens to Qwen3.5.">
+</picture>
 
 **Fig. 2.** How OV2.5 processes a video of a horse jumping a fence. The blue I-canvas keeps the entire anchor frame. The green P-canvas combines blocks from different frames, with border colors indicating the source frame. The vision transformer (ViT) encodes each canvas independently using the original coordinates of each block. The projector merges each 3 × 3 group of patches into one visual token. Qwen3.5 uses these tokens and the question to generate an answer.
 
 ### Adaptive Peak-Canvas (APC) tokenization
 
 <p align="left">
-  <img src="asset/method_apc.svg" alt="Overview of Adaptive Peak-Canvas (APC): adaptive temporal allocation, per-window peak selection, and P-canvas packing" width="1000">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="asset/method_apc_dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="asset/method_apc.svg">
+    <img src="asset/method_apc.svg" alt="Overview of Adaptive Peak-Canvas (APC): adaptive temporal allocation, per-window peak selection, and P-canvas packing" width="1000">
+  </picture>
 </p>
 
 **Fig. 3.** Both methods select 12 blocks in the first window. Global Top-K covers seven grid locations. APC covers all 12.
@@ -139,7 +147,11 @@ We also provide encoder weights, training scripts, and configuration files to re
 ### Duplex streaming with fork-and-commit
 
 <p align="left">
-  <img src="asset/method_duplex.svg" alt="Duplex streaming: codec canvases and fork-and-commit inference" width="1000">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="asset/method_duplex_dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="asset/method_duplex.svg">
+    <img src="asset/method_duplex.svg" alt="Duplex streaming: codec canvases and fork-and-commit inference" width="1000">
+  </picture>
 </p>
 
 **Fig. 4.** When the horse clears the fence, the child starts answering while the parent continues to process video. The parent inserts the completed answer as memory `M₁` before the next pair of canvases.
@@ -149,7 +161,11 @@ The parent processes one second of video at a time. It predicts `⟨s⟩` to sta
 ### Joint offline and streaming training
 
 <p align="left">
-  <img src="asset/method_training.svg" alt="Unified offline and online training in LLaVA-OneVision-2.5" width="1000">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="asset/method_training_dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="asset/method_training.svg">
+    <img src="asset/method_training.svg" alt="Unified offline and online training in LLaVA-OneVision-2.5" width="1000">
+  </picture>
 </p>
 
 **Fig. 5.** The offline sample (top) supervises only the answer. The streaming sample (bottom) also supervises the silence and response tokens in the current window.
